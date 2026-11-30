@@ -1,6 +1,6 @@
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
-import { FormQuestionFeature } from "@/features/form/types/form-feature.types";
-import { FormQuestionType } from "@/features/form/types/form-question-config.types";
+import { FormQuestionFeature } from "@/shared/types/form/form-feature.types";
+import { FormQuestionType } from "@/shared/types/form/form-question-config.types";
 import {
   LuCalendar,
   LuClock,

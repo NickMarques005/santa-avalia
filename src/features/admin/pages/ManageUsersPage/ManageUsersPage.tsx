@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from "react";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./ManageUsersPage.module.scss";
 import ManageHeader from "@/shared/components/composition/header/ManageHeader";

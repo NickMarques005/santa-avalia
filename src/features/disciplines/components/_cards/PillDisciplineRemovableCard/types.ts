@@ -1,4 +1,4 @@
-import { DisciplineItem } from "@/features/disciplines/types/discipline.types";
+import { DisciplineItem } from "@/shared/types/discipline/discipline.types";
 
 // Usado tanto com Discipline completo quanto com o DisciplineCreate mais
 // leve do wizard de criação de evento — só precisa de id/name/description/

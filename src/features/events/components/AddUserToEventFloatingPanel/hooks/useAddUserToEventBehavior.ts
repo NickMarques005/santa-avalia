@@ -4,7 +4,7 @@ import { useGetAddableEvents } from "@/features/events/services/useGetAddableEve
 import { useAddEventMembers } from "@/features/events/services/useAddEventMembers.api";
 import { useCreateEntryInvite } from "@/features/events/services/useCreateEntryInvite.api";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 import type { AddableEventItem } from "@/features/events/types/event.addable.types";
 
 const PAGE_SIZE = 6;

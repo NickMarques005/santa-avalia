@@ -1,4 +1,4 @@
-import { EventPeriod, EventPeriodSlot } from "@/shared/types/features/period/period.types";
+import { EventPeriod, EventPeriodSlot } from "@/shared/types/common/period/period.types";
 import { FieldArrayWithId } from "react-hook-form";
 
 export interface SlotRowProps {

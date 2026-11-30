@@ -1,9 +1,9 @@
 import { useMemo } from "react";
-import { FormSettings } from "@/features/form/types/form-settings.types";
+import { FormSettings } from "@/shared/types/form/form-settings.types";
 import {
   ResponseFormFeatures,
   extractResponseFormFeatures,
-} from "@/features/form/types/form.response.types";
+} from "@/shared/types/form/form.response.types";
 
 export interface UseResponseFormFeaturesOptions {
   settings?: FormSettings;

@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { EvaluationTimerContext } from "./EvaluationTimerContext";
 import { EvaluationTimerProviderProps } from "./types";
 import { useEvaluationData } from "../EvaluationDataContext";
-import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import type { EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
 
 const CRITICAL_THRESHOLD_MS = 5 * 60 * 1000;
 

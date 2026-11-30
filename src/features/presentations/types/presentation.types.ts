@@ -1,13 +1,13 @@
-import type { EvaluationTimer } from "@/features/evaluations/types/evaluationTimer.types";
+import type { EvaluationTimer } from "@/shared/types/evaluation/evaluationTimer.types";
 import type { ListPagerMeta } from "@/shared/components/navigation/pagination/ListPager";
 import type { ProjectPodiumItem } from "@/shared/components/display/ranking/ProjectPodium";
 // presentation.types.ts
 import { WithAudit } from "../../../shared/types/audit/audit.types";
 import { WithLifecycle } from "../../../shared/types/lifecycle/lifecycle.types";
-import { CompactAppUser } from "../../user/types/user.types";
-import { DynamicImage } from "../../../shared/types/features/image/image.types";
+import { CompactAppUser } from "../../../shared/types/user/user.types";
+import { DynamicImage } from "../../../shared/types/common/image/image.types";
 import type { EditDisciplineItem } from "../../events/types/edit/discipline/discipline.types";
-import type { FormThemeColor } from "@/features/form/types/form-theme.types";
+import type { FormThemeColor } from "@/shared/types/form/form-theme.types";
 
 // =================================
 // ENUMS / UNION TYPES

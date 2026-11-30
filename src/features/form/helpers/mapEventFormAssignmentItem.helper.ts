@@ -1,6 +1,6 @@
 import type { SessionFormAssignmentItem } from "@/features/events/types/edit/session/session-assignable-item.types";
 import type { ProjectFormAssignmentView } from "@/features/events/types/edit/project/edit-project.types";
-import type { FormAssignment } from "@/features/form/types/form-assignment.types";
+import type { FormAssignment } from "@/shared/types/form/form-assignment.types";
 
 // SessionFormAssignmentItem (GET events/:eventId/form-assignments) já carrega
 // tudo que ProjectFormAssignmentView e FormAssignment precisam — usado pela

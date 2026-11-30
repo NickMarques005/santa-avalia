@@ -1,4 +1,4 @@
-import type { FormAssignment } from "@/features/form/types/form-assignment.types";
+import type { FormAssignment } from "@/shared/types/form/form-assignment.types";
 import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
 import type { ProjectFormAssignmentView } from "@/features/events/types/edit/project/edit-project.types";
 

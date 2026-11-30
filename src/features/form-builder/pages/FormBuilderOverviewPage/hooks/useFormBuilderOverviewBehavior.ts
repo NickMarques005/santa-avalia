@@ -9,7 +9,7 @@ import { useTemplateFormService } from "@/features/templates/hooks/useTemplateFo
 import { mapFormTemplateToEditFormTemplateItem } from "@/features/templates/helpers/mapFormTemplateToEditFormTemplateItem.helper";
 import type { FormBuilderDraftItem } from "@/features/form-builder/pages/FormBuilderOverviewPage/types/form-builder-overview.types";
 import type { EditFormTemplateItem } from "@/features/templates/types/template-form.types";
-import type { FormOverviewItem } from "@/features/form/types/form.item.types";
+import type { FormOverviewItem } from "@/shared/types/form/form.item.types";
 
 const DRAFTS_DISPLAY_LIMIT = 8;
 // Sem sort "mostUsed" real no endpoint de templates — busca uma página

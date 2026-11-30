@@ -3,7 +3,7 @@ import { GridPaginationModel } from "@mui/x-data-grid";
 import MuiBaseTable from "@/shared/mui/components/table/MuiBaseTable";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { LuClipboardX, LuSearchX } from "react-icons/lu";
-import { FormOverviewItem, isProjectFormItem } from "@/features/form/types/form.item.types";
+import { FormOverviewItem, isProjectFormItem } from "@/shared/types/form/form.item.types";
 import { getFormsOverviewColumns, type FormsOverviewSelection } from "../FormsOverviewTableColumns";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import styles from "./FormsOverviewTable.module.scss";

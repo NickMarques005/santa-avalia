@@ -11,7 +11,7 @@ import type {
   ReportSortValue,
   ReportTypeFilterValue,
 } from "@/features/reports/types/reportList.types";
-import type { ReportStatus } from "@/features/reports/types/report.types";
+import type { ReportStatus } from "@/shared/types/report/report.types";
 import { resolvePeriodUnitInterval } from "@/features/activities/helpers/activityPeriod.helpers";
 import type { ActivityPeriodUnit } from "@/features/activities/constants/activity-period-unit.options";
 import type { ToggleOption } from "@/shared/types/components/toggle.types";

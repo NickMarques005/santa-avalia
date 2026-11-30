@@ -1,8 +1,8 @@
 import { GoogleAuthState } from "@/features/google-forms/types/google-auth.types";
-import { PickedGoogleForm } from "@/features/google-forms/types/google-picker.types";
+import { PickedGoogleForm } from "@/shared/types/google-forms/google-picker.types";
 import { FormSelectionTabType } from "@/features/form-builder/constants/importQuestionTab.options";
-import { BuilderEventFolder, FormSelectionOrigin } from "@/features/form-builder/types/form-builder-import.types";
-import { ImportableFormItem } from "@/features/form/types/form.item.types";
+import { BuilderEventFolder, FormSelectionOrigin } from "@/shared/types/form-builder/form-builder-import.types";
+import { ImportableFormItem } from "@/shared/types/form/form.item.types";
 
 // Estado de seleção de formulários
 export interface FormSelectionState {

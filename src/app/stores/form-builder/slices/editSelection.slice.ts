@@ -4,8 +4,8 @@ import type {
   EditSelectionSlice,
   EditSelectionActions,
 } from "../types";
-import type { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
-import { FormSection } from "@/features/form/types/form.types";
+import type { SelectedBuilderItem } from "@/shared/types/form-builder/form-builder-selection.types";
+import { FormSection } from "@/shared/types/form/form.types";
 
 const initialState: EditSelectionSlice = {
   mode: "single",

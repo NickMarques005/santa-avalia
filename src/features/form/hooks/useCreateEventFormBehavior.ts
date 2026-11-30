@@ -17,7 +17,7 @@ import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEdit
 import { buildNewFormCreationPayload } from "@/features/form/helpers/buildNewFormCreationPayload.helper";
 import { CompleteBuildFormPaths } from "@/shared/constants/paths/app/form-builder/buildFormSubPaths";
 import type { EditFormTemplateItem } from "@/features/templates/types/template-form.types";
-import type { SingleFormItem } from "@/features/form/types/form.item.types";
+import type { SingleFormItem } from "@/shared/types/form/form.item.types";
 import {
   eventFormBasicFieldsSchema,
   EventFormBasicFieldsValues,

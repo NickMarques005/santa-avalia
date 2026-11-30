@@ -1,4 +1,4 @@
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
 import type { CollaborationEntry } from "@/shared/types/collaboration/collaboration.types";
 import type {
   FormBuilderField,

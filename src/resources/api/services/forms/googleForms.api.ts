@@ -2,9 +2,9 @@ import { makeRequest } from "@/resources/api/MakeRequest";
 import { GOOGLE_FORMS_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import { GOOGLE_ACCESS_TOKEN_HEADER } from "@/resources/google/GoogleFormsConfig";
 import { Response } from "@/shared/types/api/response.types";
-import type { Form } from "@/features/form/types/form.types";
-import type { GoogleFormExportResult } from "@/features/google-forms/types/google-export.types";
-import type { GoogleFormImportDraftResult } from "@/features/google-forms/types/google-import.types";
+import type { Form } from "@/shared/types/form/form.types";
+import type { GoogleFormExportResult } from "@/shared/types/google-forms/google-export.types";
+import type { GoogleFormImportDraftResult } from "@/shared/types/google-forms/google-import.types";
 
 // Função assíncrona pura (não hook) — chamada de dentro de
 // useFormInsertion, que roda fora da árvore de queries do React Query, num

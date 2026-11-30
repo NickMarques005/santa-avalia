@@ -1,6 +1,6 @@
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
 import { BuilderQuestionConfig } from "@/features/form-builder/types/builder-config.types";
-import { QuestionResponseValue } from "@/features/form/types/form.response.types";
+import { QuestionResponseValue } from "@/shared/types/form/form.response.types";
 
 // Props base para todos os fields de resposta
 export interface ResponseFieldBaseProps {

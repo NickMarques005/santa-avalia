@@ -2,7 +2,7 @@ import React from "react";
 import NavigationCardToggleGroup from "@/shared/components/navigation/nav-bar/NavigationCardToggleGroup/NavigationCardToggleGroup";
 import type { NavigationCardOption } from "@/shared/types/components/navigation-card.types";
 import { FORMS_TAB_LABEL, FORMS_TAB_TYPES, FormsTabType } from "@/features/form/constants/formOverview.constants";
-import type { MyFormsCounts } from "@/features/form/types/form.item.types";
+import type { MyFormsCounts } from "@/shared/types/form/form.item.types";
 import images from "@/shared/utils/ui/images/images";
 
 interface OverviewFormTypeToggleProps {

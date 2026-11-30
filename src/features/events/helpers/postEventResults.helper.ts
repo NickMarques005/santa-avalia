@@ -1,4 +1,4 @@
-import { isEventFinished } from "@/features/events/types/event.structure.types";
+import { isEventFinished } from "@/shared/types/event/event.structure.types";
 import type { EventLifecycleInfo } from "@/features/events/types/event.lifecycle.types";
 
 // Funções PURAS da publicação dos resultados (Fase 6).

@@ -27,7 +27,7 @@ import type { EventProgressApiResponse } from "@/features/events/services/useGet
 import { eventGeneralKey } from "@/features/events/services/useGetEventGeneral.api";
 import { eventEvaluationsKey } from "@/features/evaluations/services/evaluationQueryKeys";
 import type { EventPresenceUpdatePayload } from "@/features/events/types/event.presence.types";
-import type { EventCompactMember } from "@/features/events/types/event.view.types";
+import type { EventCompactMember } from "@/shared/types/event/event.view.types";
 import { EditEventSocketContext } from "./EditEventSocketContext";
 import { EditEventSocketProviderProps } from "./types";
 

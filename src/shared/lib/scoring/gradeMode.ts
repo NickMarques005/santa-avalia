@@ -1,4 +1,4 @@
-import type { FormSettings } from "@/features/form/types/form-settings.types";
+import type { FormSettings } from "@/shared/types/form/form-settings.types";
 
 /**
  * Nota final da avaliação — espelho do `gradeMode.helper` do backend (a regra é do servidor; aqui só decide o que a

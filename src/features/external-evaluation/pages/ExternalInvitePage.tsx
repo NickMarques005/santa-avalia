@@ -11,7 +11,7 @@ import ContentContainer from "@/shared/components/layout/ContentContainer";
 import IconTile from "@/shared/components/primitives/icon/IconTile";
 import { AuthPaths } from "@/shared/constants/paths/authPaths";
 import { buildAuthAppUrl } from "@/shared/hooks/navigation/nav-types/useAuthAppNavigation";
-import { CompleteEvaluationsPaths } from "@/features/evaluations/constants/evaluationPaths";
+import { CompleteEvaluationsPaths } from "@/shared/constants/paths/evaluationPaths";
 import { useExternalInviteOverview } from "../services/externalEvaluation.api";
 import { externalTargetPath } from "../constants/externalEvaluationPaths";
 import ExternalStateScreen, { ExternalLoading } from "../components/ExternalStateScreen";

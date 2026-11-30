@@ -9,9 +9,9 @@ import {
   EventFormSettingsFields,
 } from "@/features/form/components/EventFormBasicFieldsForm";
 import ThemeSidebarColorContent from "@/features/form-builder/components/BuilderThemeSidebar/components/ThemeSidebarColorContent";
-import type { FormThemeColor } from "@/features/form/types/form-theme.types";
+import type { FormThemeColor } from "@/shared/types/form/form-theme.types";
 import { useEditMyFormBehavior } from "@/features/form/hooks/useEditMyFormBehavior";
-import type { FormOverviewItem } from "@/features/form/types/form.item.types";
+import type { FormOverviewItem } from "@/shared/types/form/form.item.types";
 import styles from "./EditMyFormSidebarPanel.module.scss";
 
 interface EditMyFormSidebarPanelContentProps {

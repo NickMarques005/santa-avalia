@@ -1,4 +1,4 @@
-import { AppUser } from "@/features/user/types/user.types";
+import { AppUser } from "@/shared/types/user/user.types";
 
 export type UserProfileCardProps = {
   user: AppUser;

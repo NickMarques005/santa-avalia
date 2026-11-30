@@ -1,4 +1,4 @@
-import type { AppUser, UserData } from "@/features/user/types/user.types";
+import type { AppUser, UserData } from "@/shared/types/user/user.types";
 
 /** A linha é a conta do admin logado? Ela nunca vai para a lixeira (o backend recusa com CANNOT_TRASH_SELF). */
 export const isSelfUser = (user: Pick<AppUser, "id" | "email">, me: Pick<UserData, "id" | "email"> | null | undefined) =>

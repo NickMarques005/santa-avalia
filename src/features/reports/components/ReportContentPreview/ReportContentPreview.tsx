@@ -5,7 +5,7 @@ import Pagination from "@/shared/components/navigation/pagination/BasePagination
 import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 import { formatReportCell } from "@/features/reports/helpers/formatReportCell";
-import type { ReportFormatType } from "@/features/reports/types/report.types";
+import type { ReportFormatType } from "@/shared/types/report/report.types";
 import type { ReportContent, ReportPart } from "@/features/reports/types/reportContent.types";
 import styles from "./ReportContentPreview.module.scss";
 

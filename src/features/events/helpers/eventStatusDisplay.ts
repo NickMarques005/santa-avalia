@@ -7,7 +7,7 @@ import {
   LuFlag,
   LuRadio,
 } from "react-icons/lu";
-import type { EventStatus } from "@/features/events/types/event.structure.types";
+import type { EventStatus } from "@/shared/types/event/event.structure.types";
 
 // Tom visual do status do evento — as folhas de estilo (cabeçalho, banner, jornada)
 // mapeiam cada tom pra uma cor; rótulo e ícone são únicos pra interface inteira.

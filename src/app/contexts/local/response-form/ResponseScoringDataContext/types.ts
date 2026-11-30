@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { FormScoringData, QuestionScoringData } from "@/features/form/types/form.response.types";
+import { FormScoringData, QuestionScoringData } from "@/shared/types/form/form.response.types";
 
 export interface ResponseScoringDataContextValue {
   scoringData: FormScoringData;

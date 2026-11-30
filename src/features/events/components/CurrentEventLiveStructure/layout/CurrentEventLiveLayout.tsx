@@ -1,4 +1,4 @@
-import { isEventFinished } from "@/features/events/types/event.structure.types";
+import { isEventFinished } from "@/shared/types/event/event.structure.types";
 import React from "react";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import styles from "./CurrentEventLiveLayout.module.scss";

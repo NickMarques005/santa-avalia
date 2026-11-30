@@ -1,4 +1,4 @@
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 import type { EditEventInfoFormValues } from "@/features/events/constants/editEventInfoSchema";
 
 // Constrói os defaultValues do EventInfoEditFloatingPanel a partir do evento atual —

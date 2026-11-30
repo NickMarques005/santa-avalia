@@ -6,7 +6,7 @@ import EventResourceStatusBadge from "@/features/events/components/EventResource
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import { getViewOnlyFormItemActions } from "@/features/form/constants/formItem.actions";
 import styles from "./RecentFormMiniCard.module.scss";
-import { RecentFormItemData } from "@/features/form/types/form.item.types";
+import { RecentFormItemData } from "@/shared/types/form/form.item.types";
 import {
   FORM_STATUS_LABEL,
   FORM_STATUS_VARIANT,

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { isValid, parseISO } from "date-fns";
-import { EVENT_PERMISSION_PRESETS } from "@/features/events/types/event.permissions.types";
+import { EVENT_PERMISSION_PRESETS } from "@/shared/types/event/event.permissions.types";
 
 export const eventVisibilityEnum = z.enum(["public", "internal", "unlisted", "private"]);
 

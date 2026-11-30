@@ -12,7 +12,7 @@ import {
   getEvaluationManageActions,
   type EvaluationRowActionType,
 } from "@/features/events/pages/edit/EditEventResourcesPages/EditEvaluationResourcePage/constants/evaluationItem.actions";
-import { isEventFinished } from "@/features/events/types/event.structure.types";
+import { isEventFinished } from "@/shared/types/event/event.structure.types";
 import { requestToastService } from "@/resources/toast/requestToastService";
 import getRequestErrorMessage from "@/shared/utils/server/getServerResponseErrorMessage";
 import stripApiErrorPrefix from "@/shared/utils/server/stripApiErrorPrefix";

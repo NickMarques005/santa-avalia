@@ -1,5 +1,5 @@
-import { FormSection } from "@/features/form/types/form.types";
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { FormSection } from "@/shared/types/form/form.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
 
 export interface SectionWeightCardProps {
   section: FormSection;

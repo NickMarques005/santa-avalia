@@ -1,4 +1,4 @@
-import { EventPeriod } from "@/shared/types/features/period/period.types";
+import { EventPeriod } from "@/shared/types/common/period/period.types";
 
 // Shape mínimo lido via useFormContext pelos hooks/subcomponentes deste
 // diretório — tanto CreateEventFormValues quanto EditEventInfoFormValues têm

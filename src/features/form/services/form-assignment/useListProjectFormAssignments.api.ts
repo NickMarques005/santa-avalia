@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { FORM_ASSIGNMENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { FormAssignment } from "@/features/form/types/form-assignment.types";
+import type { FormAssignment } from "@/shared/types/form/form-assignment.types";
 
 // GET events/:eventId/projects/:projectId/form-assignments — lista simples,
 // sem paginação (um projeto raramente tem mais que uns poucos forms

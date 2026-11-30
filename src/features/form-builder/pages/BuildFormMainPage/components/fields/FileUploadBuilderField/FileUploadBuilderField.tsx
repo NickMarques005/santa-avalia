@@ -1,7 +1,7 @@
 import React from "react";
 import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
 import { FileUploadBuilderFieldProps } from "./types";
-import type { QuestionFileConfig } from "@/features/form/types/form-question-config.types";
+import type { QuestionFileConfig } from "@/shared/types/form/form-question-config.types";
 import BuilderEditableFileUpload from "../_editable-fields/BuilderEditableFileUpload";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
 

@@ -1,5 +1,5 @@
 import { CardActionItem } from "@/features/form/components/_cards/FormOverviewGridCard/types";
-import { FormOverviewItem, isProjectFormItem, isSingleFormItem } from "@/features/form/types/form.item.types";
+import { FormOverviewItem, isProjectFormItem, isSingleFormItem } from "@/shared/types/form/form.item.types";
 import { LuPencil, LuCopy, LuTrash2, LuArchive, LuLink, LuShare2, LuFilePlus2, LuLayoutTemplate, LuExternalLink, LuArchiveRestore } from "react-icons/lu";
 
 export interface FormItemActionHandlers {

@@ -6,7 +6,7 @@ import {
   FORM_STATUS_FILTER_VALUES,
   FormStatusFilterValue,
 } from "@/features/form/constants/formOverview.constants";
-import type { FormStatus } from "@/features/form/types/form.types";
+import type { FormStatus } from "@/shared/types/form/form.types";
 
 interface FormsStatusTabsProps {
   selected: FormStatusFilterValue;

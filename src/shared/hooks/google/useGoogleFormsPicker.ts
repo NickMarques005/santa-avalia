@@ -5,7 +5,7 @@ import {
   GOOGLE_CLOUD_PROJECT_NUMBER,
   GOOGLE_PICKER_API_KEY,
 } from "@/resources/google/GoogleFormsConfig";
-import { PickedGoogleForm } from "@/features/google-forms/types/google-picker.types";
+import { PickedGoogleForm } from "@/shared/types/google-forms/google-picker.types";
 
 export interface UseGoogleFormsPickerResult {
   openPicker: (accessToken: string, multiselect?: boolean) => Promise<PickedGoogleForm[]>;

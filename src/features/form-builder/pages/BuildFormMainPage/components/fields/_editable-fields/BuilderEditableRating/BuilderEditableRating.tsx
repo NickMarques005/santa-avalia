@@ -6,7 +6,7 @@ import styles from "./BuilderEditableRating.module.scss";
 import { BuilderEditableRatingProps } from "./types";
 import MiniPreviewContainer from "../MiniPreviewContainer";
 import BuilderConfigDropdown from "../BuilderConfigDropdown";
-import { RatingIconType } from "@/shared/types/features/rating/rating.types";
+import { RatingIconType } from "@/shared/types/common/rating/rating.types";
 import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
 
 const RATING_ICON_MAP: Record<string, IconType> = {

@@ -1,6 +1,6 @@
-import type { FormHeader, FormSection } from "@/features/form/types/form.types";
-import type { FormThemeColor } from "@/features/form/types/form-theme.types";
-import type { FormSettings } from "@/features/form/types/form-settings.types";
+import type { FormHeader, FormSection } from "@/shared/types/form/form.types";
+import type { FormThemeColor } from "@/shared/types/form/form-theme.types";
+import type { FormSettings } from "@/shared/types/form/form-settings.types";
 
 // Um form inteiro pronto para aplicar no form aberto (template ou Google Form).
 export interface ApplyFormSource {

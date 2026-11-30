@@ -1,4 +1,4 @@
-import { EventLocation } from "@/features/events/types/event.structure.types";
+import { EventLocation } from "@/shared/types/event/event.structure.types";
 
 export type LocationSectionProps = {
   location: EventLocation;

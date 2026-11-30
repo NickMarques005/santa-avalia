@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { REPORT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { ReportCatalog, ReportContext, ReportType, ReportTypeDefinition } from "@/features/reports/types/report.types";
+import type { ReportCatalog, ReportContext, ReportType, ReportTypeDefinition } from "@/shared/types/report/report.types";
 import type { Response } from "@/shared/types/api/response.types";
 
 // Catálogo fixo do back (tipos e peças por contexto). Não muda em tempo de execução: uma busca por sessão.

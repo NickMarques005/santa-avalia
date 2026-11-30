@@ -1,4 +1,4 @@
-import { FileValidationConfig, FileValidationError } from "@/shared/types/features/file/file.validation.types";
+import { FileValidationConfig, FileValidationError } from "@/shared/types/common/file/file.validation.types";
 import { IconType } from "react-icons";
 import { LuArchive, LuFile, LuFileText, LuFileType, LuImage, LuMusic, LuPresentation, LuTable, LuVideo } from "react-icons/lu";
 

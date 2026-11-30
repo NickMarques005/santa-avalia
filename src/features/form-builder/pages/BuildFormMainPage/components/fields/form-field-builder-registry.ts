@@ -15,7 +15,7 @@ import LinearScaleBuilderField from "./LinearScaleBuilderField";
 import RatingBuilderField from "./RatingBuilderField";
 import SignatureBuilderField from "./SignatureBuilderField";
 import { BuilderFieldBaseProps } from "@/features/form-builder/types/builder-config.types";
-import { FormQuestionType } from "@/features/form/types/form-question-config.types";
+import { FormQuestionType } from "@/shared/types/form/form-question-config.types";
 
 // Cada campo recebe a config do próprio tipo; quem consulta indexa pelo questionType da questão, então o genérico fica aberto.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -6,7 +6,7 @@ import {
 } from "@/shared/constants/paths/app/event/currentEventResourcePaths";
 import { CompleteCurrentEventEditPaths } from "@/shared/constants/paths/app/event/currentEventEditPaths";
 import { getEventLivePath, getEventPostEventPath } from "@/shared/constants/paths/app/event/eventPaths";
-import { CompleteEvaluationsPaths } from "@/features/evaluations/constants/evaluationPaths";
+import { CompleteEvaluationsPaths } from "@/shared/constants/paths/evaluationPaths";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import { CompleteSettingsPaths } from "@/shared/constants/paths/app/settings/settingsPaths";
 import type { Activity, EventActivity } from "@/features/activities/types/activity.types";

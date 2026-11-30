@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useOverlayPanelToggle } from "@/shared/hooks/toggle/useOverlayPanelToggle";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useUpdateAdminUser } from "@/features/admin/services/userManagement/useUpdateAdminUser.api";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 import type { EditUserFormValues } from "@/features/admin/components/EditUserFloatingPanel/types";
 
 /** Editar um usuário (nome, cargo, status) num painel. Serve ao Painel e a Gerenciar usuários. */

@@ -1,4 +1,4 @@
-import type { Occurrence } from "@/shared/types/features/period/period.types";
+import type { Occurrence } from "@/shared/types/common/period/period.types";
 
 export interface OccurrenceCounts {
   total: number;

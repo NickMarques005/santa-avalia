@@ -16,7 +16,7 @@ import { useFinishedEvents } from "@/features/reports/hooks/useFinishedEvents";
 import { buildReportMenuOptions } from "@/features/reports/helpers/buildReportMenuOptions";
 import ReportListControls from "@/features/reports/components/ReportListControls";
 import ReportShareLinkFloatingPanel from "@/features/reports/components/ReportShareLinkFloatingPanel";
-import type { ReportItem } from "@/features/reports/types/report.types";
+import type { ReportItem } from "@/shared/types/report/report.types";
 import ReportsRenderer from "./components/ReportsRenderer";
 import HelpButton from "@/features/documentation/components/HelpButton";
 

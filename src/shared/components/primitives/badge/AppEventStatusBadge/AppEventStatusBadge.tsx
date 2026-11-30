@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { LuRadio } from "react-icons/lu";
-import { EventStatus } from "@/features/events/types/event.structure.types";
+import { EventStatus } from "@/shared/types/event/event.structure.types";
 import styles from "./AppEventStatusBadge.module.scss";
 import {
   APP_EVENT_STATUS_BADGE_CONFIG,

@@ -1,7 +1,7 @@
 import React from "react";
 import MobileMainPageSidebar from "@/features/main/components/MobileMainPageSidebar";
 import MobileUserSidebar from "@/features/main/components/MobileUserSidebar/MobileUserSidebar";
-import AwaitingApprovalPopover from "@/shared/components/overlay/popover/AwaitingApprovalPopover";
+import AwaitingApprovalPopover from "@/features/access/components/AwaitingApprovalPopover";
 import { mainPageSidebarOptions } from "@/features/main/constants/MainPageSidebar.options";
 import { MainMobileOverlaysContainerProps } from "./types";
 

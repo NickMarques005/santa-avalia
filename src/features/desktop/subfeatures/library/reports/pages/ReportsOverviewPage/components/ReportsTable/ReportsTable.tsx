@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { GridPaginationModel } from "@mui/x-data-grid";
 import MuiBaseTable from "@/shared/mui/components/table/MuiBaseTable";
-import type { ReportItem } from "@/features/reports/types/report.types";
+import type { ReportItem } from "@/shared/types/report/report.types";
 import { getReportsTableColumns } from "../ReportsTableColumns";
 import EmptyReportFallback from "../EmptyReportsFallback";
 import type { ReportsTableProps } from "./types";

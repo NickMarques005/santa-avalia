@@ -9,7 +9,7 @@ import { useCurrentBuildForm } from "@/features/form-builder/contexts/CurrentBui
 import { isCoveredByEvent, resolveFormBuilderPrefs } from "@/features/form/helpers/resolveFormBuilderPrefs.helper";
 import { CompleteSettingsPaths } from "@/shared/constants/paths/app/settings/settingsPaths";
 import { findGlobalSettingOption } from "@/features/settings/constants/formGlobalSettings.config";
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
 
 // "Configurações globais" (Settings > Form Builder) resumidas aqui pra quem
 // está dentro do builder não precisar sair pra alterá-las — mesmo hook

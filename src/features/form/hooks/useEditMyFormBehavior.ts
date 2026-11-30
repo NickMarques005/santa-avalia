@@ -4,8 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useUpdateEventForm } from "@/features/form/services/useUpdateEventForm.api";
 import { useUpdateMyForm } from "@/features/form/services/useUpdateMyForm.api";
-import { isProjectFormItem, FormOverviewItem } from "@/features/form/types/form.item.types";
-import { DEFAULT_FORM_SETTINGS } from "@/features/form/types/form-settings.types";
+import { isProjectFormItem, FormOverviewItem } from "@/shared/types/form/form.item.types";
+import { DEFAULT_FORM_SETTINGS } from "@/shared/types/form/form-settings.types";
 import {
   eventFormBasicFieldsSchema,
   EventFormBasicFieldsValues,

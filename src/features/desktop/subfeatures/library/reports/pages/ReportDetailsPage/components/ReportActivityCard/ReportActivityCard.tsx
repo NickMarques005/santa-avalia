@@ -5,7 +5,7 @@ import styles from "./ReportActivityCard.module.scss";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import { formatScheduledDateTime } from "@/shared/utils/date/formatDate";
 import type { ReportShareItem } from "@/features/reports/services/useListReportShares.api";
-import type { ReportItem } from "@/features/reports/types/report.types";
+import type { ReportItem } from "@/shared/types/report/report.types";
 
 interface ActivityEntry {
   id: string;

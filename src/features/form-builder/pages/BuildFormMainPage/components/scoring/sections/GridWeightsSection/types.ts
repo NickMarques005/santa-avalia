@@ -1,5 +1,5 @@
-import { QuestionGridConfig } from "@/features/form/types/form-question-config.types";
-import { GridWeightConfig } from "@/features/form/types/form-scoring.types";
+import { QuestionGridConfig } from "@/shared/types/form/form-question-config.types";
+import { GridWeightConfig } from "@/shared/types/form/form-scoring.types";
 
 export interface GridWeightsSectionProps {
   sectionId: string;

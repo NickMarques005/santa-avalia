@@ -3,7 +3,7 @@ import {
   RequestStatusFilterType,
   RequestType,
   RequestData,
-} from "../../request/types/request.types";
+} from "../../../shared/types/request/request.types";
 import { InvitationSortType } from "./adminRequest.filters.types";
 
 export type AdminRequest = RequestData;

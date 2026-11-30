@@ -1,4 +1,4 @@
-import { ReportType } from "./report.types";
+import { ReportType } from "../../../shared/types/report/report.types";
 
 export interface ReportTypeCount {
   type: ReportType;

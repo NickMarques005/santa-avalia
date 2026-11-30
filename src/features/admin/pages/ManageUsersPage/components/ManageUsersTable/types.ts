@@ -1,4 +1,4 @@
-import { AppUser } from "@/features/user/types/user.types";
+import { AppUser } from "@/shared/types/user/user.types";
 import { GridColDef, GridColumnVisibilityModel } from "@mui/x-data-grid";
 
 export interface ManageUsersTableProps {

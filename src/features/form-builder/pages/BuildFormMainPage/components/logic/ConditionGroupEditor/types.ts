@@ -1,4 +1,4 @@
-import type { ConditionGroup } from "@/features/form/types/form-question-config.types";
+import type { ConditionGroup } from "@/shared/types/form/form-question-config.types";
 import type { LogicSourceQuestion } from "@/features/form-builder/helpers/question/conditionalLogic.helpers";
 
 export interface ConditionGroupEditorProps {

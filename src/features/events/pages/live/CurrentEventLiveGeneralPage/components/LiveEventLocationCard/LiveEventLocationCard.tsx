@@ -5,7 +5,7 @@ import PageSectionCard from "@/shared/components/composition/section/PageSection
 import CustomMapPreview from "@/shared/components/media/map/CustomMapPreview/CustomMapPreview";
 import { useCopyToClipboard } from "@/shared/hooks/ui/useCopyToClipboard";
 import { useInfoToast } from "@/shared/hooks/toast/useInfoToast";
-import type { EventLocation } from "@/features/events/types/event.structure.types";
+import type { EventLocation } from "@/shared/types/event/event.structure.types";
 import styles from "./LiveEventLocationCard.module.scss";
 
 interface LiveEventLocationCardProps {

@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { LuGraduationCap } from "react-icons/lu";
-import type { DisciplineItem } from "@/features/disciplines/types/discipline.types";
+import type { DisciplineItem } from "@/shared/types/discipline/discipline.types";
 import HoverOverflowListWrap from "@/shared/components/overlay/popover/HoverOverflowListWrap";
 import styles from "./LiveEventDisciplinePills.module.scss";
 

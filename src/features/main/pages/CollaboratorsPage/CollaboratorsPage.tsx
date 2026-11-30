@@ -12,7 +12,7 @@ import SkeletonCardList from "@/shared/components/feedback/skeleton/list/Skeleto
 import SkeletonProfileCard from "@/shared/components/feedback/skeleton/card/SkeletonProfileCard";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { FiSearch, FiUsers } from "react-icons/fi";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 import HeaderCollaboratorsContainer from "./components/HeaderCollaboatorsContainer";
 import MidSection from "../../../../shared/components/composition/section/MidSection";
 import CustomAnimatedSlider from "@/shared/components/media/slider/CustomAnimatedSlider";

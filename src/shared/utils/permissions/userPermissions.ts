@@ -1,6 +1,6 @@
 import { AppRolePermission } from "@/shared/constants/permissions/appRolePermissions";
 import { UserRole } from "@/shared/types/auth/userRole.types";
-import { UserData } from "@/features/user/types/user.types";
+import { UserData } from "@/shared/types/user/user.types";
 
 export const rolePermissions: Record<AppRolePermission, UserRole[]> = {
   CREATE_EVENT: ["gerente", "administrador"],

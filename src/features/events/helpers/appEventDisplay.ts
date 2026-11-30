@@ -1,5 +1,5 @@
-import type { AppEventItem } from "@/features/events/types/event.item.types";
-import { EventStatus } from "@/features/events/types/event.structure.types";
+import type { AppEventItem } from "@/shared/types/event/event.item.types";
+import { EventStatus } from "@/shared/types/event/event.structure.types";
 import {
   formatDateRange,
   getStartDayAndMonth,
@@ -10,7 +10,7 @@ import {
   formatEventSlotsSummary,
   SlotSummaryLine,
 } from "./eventPeriodFormat";
-import { EventPeriod } from "@/shared/types/features/period/period.types";
+import { EventPeriod } from "@/shared/types/common/period/period.types";
 
 export interface EventCardDisplayData {
   hasValidImage: boolean;

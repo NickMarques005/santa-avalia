@@ -1,5 +1,5 @@
 import type { QueryClient } from "@tanstack/react-query";
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 import { findItemInQueryCache } from "@/resources/api/helper/findItemInQueryCache";
 
 /**

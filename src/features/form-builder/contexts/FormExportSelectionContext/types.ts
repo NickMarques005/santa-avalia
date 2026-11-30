@@ -1,7 +1,7 @@
 import { FormSelectionState } from "@/features/form-builder/contexts/BuilderFormSelectionContext/types";
 import { FormSelectionTabType } from "@/features/form-builder/constants/importQuestionTab.options";
-import { BuilderEventFolder } from "@/features/form-builder/types/form-builder-import.types";
-import { ImportableFormItem } from "@/features/form/types/form.item.types";
+import { BuilderEventFolder } from "@/shared/types/form-builder/form-builder-import.types";
+import { ImportableFormItem } from "@/shared/types/form/form.item.types";
 
 // Estado do painel de seleção
 export interface FormExportPanelState {

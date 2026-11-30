@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./MakeEvaluationNotices.module.scss";
 import { EvaluationDetailBundle } from "@/features/evaluations/types/evaluation.detail.types";
 import { useEvaluationLock } from "@/app/contexts/local/evaluation-answering/EvaluationLockContext";
-import { CompleteEvaluationsPaths } from "@/features/evaluations/constants/evaluationPaths";
+import { CompleteEvaluationsPaths } from "@/shared/constants/paths/evaluationPaths";
 import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
 import CustomFeatureMessage from "@/shared/components/feedback/message/CustomFeatureMessage";
 import images from "@/shared/utils/ui/images/images";

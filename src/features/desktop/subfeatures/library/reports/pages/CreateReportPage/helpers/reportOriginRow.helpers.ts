@@ -1,11 +1,11 @@
 import type { IconType } from "react-icons";
 import { LuCalendarDays, LuPresentation } from "react-icons/lu";
 import { getEventStatusDisplay } from "@/features/events/helpers/eventStatusDisplay";
-import type { MyEventItem } from "@/features/events/types/event.item.types";
+import type { MyEventItem } from "@/shared/types/event/event.item.types";
 import type { ResourceBadgeVariant } from "@/features/events/types/edit/resource/resource-overview.types";
 import { getPresentationStatusDisplay } from "@/features/presentations/helpers/presentationStatusDisplay";
 import type { CompactPresentation } from "@/features/presentations/types/presentation.types";
-import type { ReportContext } from "@/features/reports/types/report.types";
+import type { ReportContext } from "@/shared/types/report/report.types";
 import { formatDateBR } from "@/shared/utils/date/formatDate";
 import { formatCount } from "@/shared/utils/string/pluralize";
 

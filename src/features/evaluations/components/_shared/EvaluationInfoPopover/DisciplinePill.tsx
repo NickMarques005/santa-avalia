@@ -1,7 +1,7 @@
 import React from "react";
 import { LuBookOpen } from "react-icons/lu";
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
-import { DisciplineItem } from "@/features/disciplines/types/discipline.types";
+import { DisciplineItem } from "@/shared/types/discipline/discipline.types";
 import styles from "./EvaluationInfoPopover.module.scss";
 
 interface DisciplinePillProps {

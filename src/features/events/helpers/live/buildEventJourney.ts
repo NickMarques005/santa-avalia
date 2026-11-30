@@ -1,4 +1,4 @@
-import { isEventFinished } from "@/features/events/types/event.structure.types";
+import { isEventFinished } from "@/shared/types/event/event.structure.types";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
 import type { EventJourneyStep, EventJourneyStepState } from "@/features/events/types/event.live.overview.types";
 

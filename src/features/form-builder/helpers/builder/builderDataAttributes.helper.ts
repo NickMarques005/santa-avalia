@@ -1,4 +1,4 @@
-import type { BuilderItemType } from "@/features/form-builder/types/form-builder-selection.types";
+import type { BuilderItemType } from "@/shared/types/form-builder/form-builder-selection.types";
 import { DataAttributes } from "@/shared/types/ui/data.types";
 import { createDataAttributes, findElementByMultipleDataAttributes, findElementsByDataAttribute, getDataAttributes } from "@/shared/utils/ui/data/dataAttributes";
 

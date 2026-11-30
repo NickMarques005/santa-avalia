@@ -2,7 +2,7 @@ import { useCallback, useRef } from "react";
 import { useFormBuilderEditSelection } from "@/features/form-builder/contexts/FormBuilderEditSelectionContext";
 import { useFormBuilderSelection } from "@/features/form-builder/contexts/FormBuilderSelectionContext";
 import { useLongPress } from "@/shared/hooks/ui/selection/useLongPress";
-import { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
+import { SelectedBuilderItem } from "@/shared/types/form-builder/form-builder-selection.types";
 
 export interface UseMobileEditSelectionGestureArgs {
   item: SelectedBuilderItem;

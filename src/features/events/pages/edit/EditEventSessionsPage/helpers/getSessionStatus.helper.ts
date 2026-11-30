@@ -1,5 +1,5 @@
 import type { EventSession } from "@/features/events/types/edit/session/event-session.types";
-import type { EventStatus } from "@/features/events/types/event.structure.types";
+import type { EventStatus } from "@/shared/types/event/event.structure.types";
 import { isEventClosedStatus } from "@/features/events/helpers/eventStatusHandler";
 
 export type SessionStatus = "upcoming" | "ongoing" | "ended";

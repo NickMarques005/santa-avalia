@@ -1,5 +1,5 @@
-import { AppEventItem } from "@/features/events/types/event.item.types";
-import { UserData } from "@/features/user/types/user.types";
+import { AppEventItem } from "@/shared/types/event/event.item.types";
+import { UserData } from "@/shared/types/user/user.types";
 
 export interface AppEventGridCardProps {
   event: AppEventItem;

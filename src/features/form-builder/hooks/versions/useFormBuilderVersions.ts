@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useInfiniteRequestQuery } from "@/resources/api/useInfiniteRequestQuery";
 import { fetchFormVersionsPage } from "@/resources/api/services/forms/formBuilder.api";
-import type { FormBuilderVersionEntry } from "@/features/form-builder/types/form-builder-version.types";
+import type { FormBuilderVersionEntry } from "@/shared/types/form-builder/form-builder-version.types";
 
 // Histórico de versões restauráveis. `eventId` só pra forms
 // `type:"event"` (ver `fetchFormVersionsPage`) — sem ele, a chamada cairia

@@ -3,7 +3,7 @@ import { Controller, useFormContext } from "react-hook-form";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
 import StandaloneMuiDatePicker from "@/shared/mui/components/picker/StandaloneMuiDatePicker";
-import { EventSettings } from "@/features/events/types/event.settings.types";
+import { EventSettings } from "@/shared/types/event/event.settings.types";
 
 export const SettingSubmissionsDeadline: React.FC = () => {
   const { control } = useFormContext<EventSettings>();

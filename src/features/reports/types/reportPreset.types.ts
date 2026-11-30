@@ -5,7 +5,7 @@ import type {
   ReportContext,
   ReportFormatType,
   ReportType,
-} from "@/features/reports/types/report.types";
+} from "@/shared/types/report/report.types";
 
 // Ponto de partida do painel/página de geração: tipo + formato + peças (+ agrupar/aparência) já escolhidos.
 // Vem de um template salvo (`templateId` presente — o servidor conta o uso ao gerar) ou de um dos modelos

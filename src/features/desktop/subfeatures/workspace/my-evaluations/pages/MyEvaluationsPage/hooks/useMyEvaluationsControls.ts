@@ -3,7 +3,7 @@ import useFilter from "@/shared/hooks/controls/useFilter";
 import useSorter from "@/shared/hooks/controls/useSorter";
 import { useViewToggle } from "@/shared/hooks/controls/useViewToggle";
 import type { BaseEvaluationItem } from "@/features/evaluations/types/evaluation.item.types";
-import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import type { EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
 import type { RenderViewType } from "@/shared/types/controls/view.types";
 
 export type MyEvaluationSortOrder = "recent" | "oldest";

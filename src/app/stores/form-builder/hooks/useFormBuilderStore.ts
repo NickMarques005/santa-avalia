@@ -1,6 +1,6 @@
 import { useFormBuilderStore as useStore } from "../index";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { AutoSaveStatus } from "@/features/form/types/form.response.types";
+import type { AutoSaveStatus } from "@/shared/types/form/form.response.types";
 import { formatHourFromISOString } from "@/shared/utils/date/formatDate";
 
 // Hook padrão de acesso ao Form Builder Store

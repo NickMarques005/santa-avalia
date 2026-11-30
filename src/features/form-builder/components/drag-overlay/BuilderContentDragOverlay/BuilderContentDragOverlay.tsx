@@ -2,7 +2,7 @@ import React from "react";
 import BuilderQuestionCard from "@/features/form-builder/pages/BuildFormMainPage/components/cards/BuilderQuestionCard";
 import BuilderTitleDescriptionCard from "@/features/form-builder/pages/BuildFormMainPage/components/cards/BuilderTitleDescriptionCard";
 import { FormFieldBuilderRegistry } from "@/features/form-builder/pages/BuildFormMainPage/components/fields/form-field-builder-registry";
-import { FormQuestion } from "@/features/form/types/form-content.types";
+import { FormQuestion } from "@/shared/types/form/form-content.types";
 import styles from "./BuilderContentDragOverlay.module.scss";
 import { BuilderContentDragOverlayProps } from "./types";
 import clsx from "clsx";

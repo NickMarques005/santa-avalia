@@ -6,7 +6,7 @@ import { isDefaultRequestError } from "@/shared/types/type-guards/isRequestError
 import { useLoading } from "@/shared/hooks/loading/useLoading";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
-import { UserData } from "@/features/user/types/user.types";
+import { UserData } from "@/shared/types/user/user.types";
 
 type EditProfileErrors = Partial<Record<keyof EditProfileValues, string>>;
 

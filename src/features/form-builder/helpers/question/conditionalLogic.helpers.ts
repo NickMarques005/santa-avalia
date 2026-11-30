@@ -6,10 +6,10 @@ import type {
   ConditionOperator,
   FormCondition,
   FormQuestionType,
-} from "@/features/form/types/form-question-config.types";
-import type { FormSection } from "@/features/form/types/form.types";
-import { isFormQuestion } from "@/features/form/types/form-content.types";
-import type { FormQuestion } from "@/features/form/types/form-content.types";
+} from "@/shared/types/form/form-question-config.types";
+import type { FormSection } from "@/shared/types/form/form.types";
+import { isFormQuestion } from "@/shared/types/form/form-content.types";
+import type { FormQuestion } from "@/shared/types/form/form-content.types";
 import type { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
 
 export const OTHER_OPTION_ID = "__other__";

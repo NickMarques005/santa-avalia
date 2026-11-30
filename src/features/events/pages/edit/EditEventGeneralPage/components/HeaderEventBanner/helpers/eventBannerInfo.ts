@@ -1,6 +1,6 @@
 import { format, isSameDay, isSameMonth, isSameYear, isValid, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 
 type EventPeriodInput = AcademicEvent["period"];
 type EventLocationInput = AcademicEvent["location"];

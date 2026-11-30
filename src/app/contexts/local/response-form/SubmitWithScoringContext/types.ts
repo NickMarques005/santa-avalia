@@ -1,5 +1,5 @@
-import { FormScoreResult } from "@/features/form/types/form-scoring-response.types";
-import { FormSection } from "@/features/form/types/form.types";
+import { FormScoreResult } from "@/shared/types/form/form-scoring-response.types";
+import { FormSection } from "@/shared/types/form/form.types";
 import type { GradeMode } from "@/shared/lib/scoring/gradeMode";
 
 export interface SubmitWithScoringProviderProps {
@@ -16,7 +16,7 @@ export interface SubmitWithScoringProviderProps {
   clearAutoSave?: () => void;
   markAsSaved?: () => void;
   /** Envio real substituível (avaliador externo); ausente = PATCH /evaluations/:id/submit. */
-  onSubmit?: import("@/shared/hooks/app-form/useAppFormSubmission").SubmitResponseFormHandler;
+  onSubmit?: import("@/features/evaluations/hooks/useAppFormSubmission").SubmitResponseFormHandler;
   children: React.ReactNode;
 }
 

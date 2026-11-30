@@ -10,7 +10,7 @@ import useUpdateReportSchedule from "@/features/reports/services/useUpdateReport
 import useDeleteReportSchedule from "@/features/reports/services/useDeleteReportSchedule.api";
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import { REPORT_FORMAT_OPTIONS } from "@/features/reports/components/GenerateReportFloatingPanel/constants/generateReportPanel.constants";
-import type { ReportSchedule } from "@/features/reports/types/report.types";
+import type { ReportSchedule } from "@/shared/types/report/report.types";
 
 interface EventReportSchedulesSectionProps {
   eventId: string;

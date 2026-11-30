@@ -4,7 +4,7 @@ import { useAddEventMembers } from "@/features/events/services/useAddEventMember
 import { useCreateEntryInvite } from "@/features/events/services/useCreateEntryInvite.api";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useSelection } from "@/shared/hooks/ui/selection/useSelection";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 
 export interface SelectedAddMember {
   user: AppUser;

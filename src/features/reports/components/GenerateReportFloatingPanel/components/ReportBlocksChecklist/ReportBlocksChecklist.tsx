@@ -6,7 +6,7 @@ import HintMessage from "@/shared/components/feedback/message/HintMessage";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { REPORT_BLOCK_ICON } from "../../constants/generateReportPanel.constants";
-import type { ReportBlockDefinition } from "@/features/reports/types/report.types";
+import type { ReportBlockDefinition } from "@/shared/types/report/report.types";
 
 interface ReportBlocksChecklistProps {
   blocks: ReportBlockDefinition[];

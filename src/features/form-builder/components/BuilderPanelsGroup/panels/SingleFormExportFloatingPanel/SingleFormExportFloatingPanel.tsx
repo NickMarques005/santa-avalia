@@ -5,7 +5,7 @@ import FloatingPanelHeader from "@/shared/components/overlay/floating-panel/Floa
 import FloatingPanelContent from "@/shared/components/overlay/floating-panel/FloatingPanelContent";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import ExportDestinationStep from "../FormExportSelectionFloatingPanel/components/ExportDestinationStep";
-import type { FormWithSections } from "@/features/form-builder/types/form-builder-import.types";
+import type { FormWithSections } from "@/shared/types/form-builder/form-builder-import.types";
 import { SingleFormExportFloatingPanelProps } from "./types";
 
 const SingleFormExportFloatingPanel: React.FC<SingleFormExportFloatingPanelProps> = ({

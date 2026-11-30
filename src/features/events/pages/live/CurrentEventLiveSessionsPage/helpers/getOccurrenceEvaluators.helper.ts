@@ -1,5 +1,5 @@
 import type { OccurrenceEvaluationGroup } from "@/features/events/types/event.live.evaluation.types";
-import type { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evaluator.types";
+import type { FormAssignedEvaluator } from "@/shared/types/form/form-assigned-evaluator.types";
 
 // Avaliadores designados a QUALQUER vínculo desta sessão, sem repetir —
 // mesma técnica usada em CurrentEventLiveEvaluationsPage pro banner da

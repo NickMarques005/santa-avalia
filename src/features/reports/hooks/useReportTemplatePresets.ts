@@ -3,7 +3,7 @@ import { builtinReportPresets } from "@/features/reports/constants/reportPresets
 import { presetFromTemplate } from "@/features/reports/helpers/reportPreset.helpers";
 import { useListReportTemplates } from "@/features/templates/services/report/reportTemplateApi";
 import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
-import type { ReportContext } from "@/features/reports/types/report.types";
+import type { ReportContext } from "@/shared/types/report/report.types";
 
 const SAVED_PRESETS_LIMIT = 6;
 

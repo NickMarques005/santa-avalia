@@ -8,11 +8,11 @@ import images from "@/shared/utils/ui/images/images";
 import { resolveStatusBanner } from "./helpers/resolveStatusBanner";
 import { getEventStatusDisplay } from "@/features/events/helpers/eventStatusDisplay";
 import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
-import { AcademicEvent } from "@/features/events/types/event.types";
+import { AcademicEvent } from "@/shared/types/event/event.types";
 import {
   EventStatus,
   EventVisibility,
-} from "@/features/events/types/event.structure.types";
+} from "@/shared/types/event/event.structure.types";
 import {
   MdOutlineDonutLarge,
   MdEditSquare,

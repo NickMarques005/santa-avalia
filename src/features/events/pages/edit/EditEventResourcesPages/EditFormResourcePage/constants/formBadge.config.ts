@@ -1,4 +1,4 @@
-import { FormStatus } from "@/features/form/types/form.types";
+import { FormStatus } from "@/shared/types/form/form.types";
 import {
   FORM_STATUS_ICON,
   FORM_STATUS_LABEL,

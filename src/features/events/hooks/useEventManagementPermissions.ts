@@ -3,8 +3,8 @@ import { useUser } from "@/app/contexts/global/user/UserContext";
 import { isUserOrganizerInEvent } from "@/shared/utils/permissions/eventOrganizerPermissions";
 import { userHasPermissionBasedOnRole } from "@/shared/utils/permissions/userPermissions";
 import { getEffectiveEventPermission } from "@/shared/utils/permissions/getEffectiveEventPermission";
-import type { AcademicEvent } from "@/features/events/types/event.types";
-import type { EventRole } from "@/features/events/types/event.structure.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
+import type { EventRole } from "@/shared/types/event/event.structure.types";
 import { isEventClosedStatus, isEventStartedStatus } from "@/features/events/helpers/eventStatusHandler";
 
 export interface UseEventManagementPermissionsResult {

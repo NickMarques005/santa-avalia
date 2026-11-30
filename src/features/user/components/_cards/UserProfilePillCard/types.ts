@@ -1,4 +1,4 @@
-import { CompactAppUser } from "@/features/user/types/user.types";
+import { CompactAppUser } from "@/shared/types/user/user.types";
 
 export type UserProfilePillCardProps = {
     // Só o que o card exibe (a lista pública de colaboradores não traz papel).

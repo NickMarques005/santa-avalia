@@ -6,7 +6,7 @@ import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import ToggleGroup from "@/shared/components/controls/toggle/group/ToggleGroup/index";
 import type { ViewToggleOption } from "@/shared/types/controls/view.types";
-import type { ReportContext } from "@/features/reports/types/report.types";
+import type { ReportContext } from "@/shared/types/report/report.types";
 import type { ReportOriginRowItem } from "../../helpers/reportOriginRow.helpers";
 import CreateReportOriginRow from "../CreateReportOriginRow/CreateReportOriginRow";
 import styles from "./CreateReportOriginPicker.module.scss";

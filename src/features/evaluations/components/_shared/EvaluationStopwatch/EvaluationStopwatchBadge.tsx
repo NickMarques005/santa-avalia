@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 import clsx from "clsx";
 import { LuCheck, LuPause, LuPlay, LuTimer } from "react-icons/lu";
 import { formatTimerMs, useEvaluationTimerClock } from "@/features/evaluations/hooks/useEvaluationTimerClock";
-import type { EvaluationTimer, EvaluationTimerAction } from "@/features/evaluations/types/evaluationTimer.types";
+import type { EvaluationTimer, EvaluationTimerAction } from "@/shared/types/evaluation/evaluationTimer.types";
 import EvaluationStopwatchPopover from "./EvaluationStopwatchPopover";
 import TimerDigits from "@/shared/components/display/text/TimerDigits";
 import styles from "./EvaluationStopwatchBadge.module.scss";

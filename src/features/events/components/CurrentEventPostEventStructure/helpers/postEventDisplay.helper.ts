@@ -1,4 +1,4 @@
-import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import type { EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
 import type { EventLiveDashboardStats } from "@/features/events/types/event.live.types";
 import type { PostEventProjectCoverage, PostEventProjectFlag } from "@/features/events/types/event.postEvent.types";
 import { summarizeLiveWork } from "@/features/events/helpers/live/summarizeLiveWork";

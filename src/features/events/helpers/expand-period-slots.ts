@@ -4,7 +4,7 @@ import type {
   SingleSlot,
   DailySlot,
   WeeklySlot,
-} from "@/shared/types/features/period/period.types";
+} from "@/shared/types/common/period/period.types";
 
 export interface SlotOccurrence {
   startTime: string;

@@ -3,7 +3,7 @@ import type {
   EventPeriodSlot,
   SingleSlot,
   WeeklySlot,
-} from "@/shared/types/features/period/period.types";
+} from "@/shared/types/common/period/period.types";
 import { expandSlotDates } from "@/shared/utils/period/formatPeriod";
 
 type PeriodInput = EventPeriod | null | undefined;

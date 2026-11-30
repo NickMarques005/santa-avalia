@@ -1,4 +1,4 @@
-import { ANSWER_SPACE_HEIGHTS, FormPrintOptions } from "@/features/form/types/form-print.types";
+import { ANSWER_SPACE_HEIGHTS, FormPrintOptions } from "@/shared/types/form/form-print.types";
 
 /**
  * Gera CSS customizado para impressão de formulário

@@ -9,11 +9,11 @@ import { useFormBuilderStore } from "@/app/stores/form-builder";
 import { getFormSettingsMaxScore } from "@/app/stores/form-builder/helpers/form-query.helpers";
 import { syncSectionsWeightUpdatedToYDoc } from "@/app/stores/form-builder/middlewares/yjsSync.middleware";
 import { recordHistory } from "@/app/stores/form-builder/middlewares/history.middleware";
-import { isFormQuestion } from "@/features/form/types/form-content.types";
+import { isFormQuestion } from "@/shared/types/form/form-content.types";
 import {
   questionHasChoiceWeights,
   questionHasGridWeights,
-} from "@/features/form/types/form-question-config.types";
+} from "@/shared/types/form/form-question-config.types";
 import {
   canQuestionHaveWeight,
   getQuestionScoringType,

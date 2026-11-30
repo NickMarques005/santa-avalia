@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useUpdateEventForm } from "@/features/form/services/useUpdateEventForm.api";
 import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
-import { DEFAULT_FORM_SETTINGS } from "@/features/form/types/form-settings.types";
+import { DEFAULT_FORM_SETTINGS } from "@/shared/types/form/form-settings.types";
 import {
   eventFormBasicFieldsSchema,
   EventFormBasicFieldsValues,

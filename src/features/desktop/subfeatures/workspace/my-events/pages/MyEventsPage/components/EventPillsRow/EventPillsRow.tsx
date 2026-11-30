@@ -3,7 +3,7 @@ import EventPillCard from "../EventPillCard/EventPillCard";
 import { EventPillsRowProps } from "./types";
 import SkeletonInlinePillList from "@/shared/components/feedback/skeleton/list/SkeletonInlinePillList";
 import HorizontalScrollSlider from "@/shared/components/media/slider/HorizontalScrollSlider";
-import { EventPillItem } from "@/features/events/types/event.item.types";
+import { EventPillItem } from "@/shared/types/event/event.item.types";
 
 function EventPillsRow<T extends EventPillItem>({
   events,

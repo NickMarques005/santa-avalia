@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
-import { FormQuestionType } from "@/features/form/types/form-question-config.types";
-import { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
+import { FormQuestionType } from "@/shared/types/form/form-question-config.types";
+import { SelectedBuilderItem } from "@/shared/types/form-builder/form-builder-selection.types";
 
 export interface UseFormDropFieldBehaviorReturn {
   /**

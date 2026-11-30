@@ -8,7 +8,7 @@ import { makeRequest } from "@/resources/api/MakeRequest";
 import { EVALUATION_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
 import type { Response } from "@/shared/types/api/response.types";
-import type { EvaluationAttachment } from "@/features/evaluations/types/evaluation.types";
+import type { EvaluationAttachment } from "@/shared/types/evaluation/evaluation.types";
 import type { EvaluationDetailBundle } from "@/features/evaluations/types/evaluation.detail.types";
 import { evaluationDetailKey } from "@/features/evaluations/services/evaluationQueryKeys";
 

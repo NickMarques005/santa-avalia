@@ -1,5 +1,5 @@
-import type { TimelinePeriodKey } from "@/shared/types/features/period/period.types";
-import type { AdminEventItem } from "@/features/events/types/event.item.types";
+import type { TimelinePeriodKey } from "@/shared/types/common/period/period.types";
+import type { AdminEventItem } from "@/shared/types/event/event.item.types";
 
 /** GET /admin/dashboard/stats */
 export interface AdminDashboardStats {

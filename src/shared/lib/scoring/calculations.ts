@@ -1,8 +1,8 @@
 // CÁLCULO DE PONTOS
 
-import { isFormQuestion } from "@/features/form/types/form-content.types";
-import { ScoringMode, SectionWeight } from "@/features/form/types/form-scoring.types";
-import { FormSection } from "@/features/form/types/form.types";
+import { isFormQuestion } from "@/shared/types/form/form-content.types";
+import { ScoringMode, SectionWeight } from "@/shared/types/form/form-scoring.types";
+import { FormSection } from "@/shared/types/form/form.types";
 import { applyQuestionMaxPoints } from "./rescale";
 
 /**

@@ -9,7 +9,7 @@ import type { PaginatedResult } from "@/shared/types/api/pagination.types";
 import type {
   EventCompactResourceItemMap,
   EventCompactResourceType,
-} from "@/features/events/types/event.compact.resources.types";
+} from "@/shared/types/event/event.compact.resources.types";
 
 export const EVENT_VIEW_RESOURCES_PAGE_SIZE = 5;
 

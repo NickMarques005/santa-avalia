@@ -10,13 +10,13 @@ import {
   ClipboardMenuPosition,
   ClipboardMenuState,
   ClipboardMenuTarget,
-} from "@/features/form-builder/types/form-builder-clipboard.types";
+} from "@/shared/types/form-builder/form-builder-clipboard.types";
 import {
   buildClipboardMenuActions,
   determineContextType,
   getClipboardItemType,
 } from "@/features/form-builder/constants/builderClipboardMenu.options";
-import { FormContentType } from "@/features/form/types/form-content.types";
+import { FormContentType } from "@/shared/types/form/form-content.types";
 import { useMoveToSection } from "../../hooks/builder-item/useMoveToSection";
 
 // Estado inicial do clipboard menu

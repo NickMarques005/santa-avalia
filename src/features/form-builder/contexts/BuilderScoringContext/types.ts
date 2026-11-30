@@ -1,4 +1,4 @@
-import { FormScoringConfig } from "@/features/form/types/form-scoring.types";
+import { FormScoringConfig } from "@/shared/types/form/form-scoring.types";
 
 // Estado de UI para o editor de rubricas
 export interface RubricEditorState {

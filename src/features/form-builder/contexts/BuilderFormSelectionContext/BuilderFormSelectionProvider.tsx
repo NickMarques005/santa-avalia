@@ -12,7 +12,7 @@ import { useImportableEventFolders } from "../../hooks/form-selection/useImporta
 import { useGoogleFormsIntegration } from "../../hooks/form-selection/useGoogleFormsIntegration";
 import { useFormInsertion } from "../../hooks/import-questions/useFormInsertion";
 import useDebouncedValue from "@/shared/hooks/time/delay/useDebounceValue";
-import { PickedGoogleForm } from "@/features/google-forms/types/google-picker.types";
+import { PickedGoogleForm } from "@/shared/types/google-forms/google-picker.types";
 import { useFormBuilderStore } from "@/app/stores/form-builder";
 
 const BuilderFormSelectionProvider: React.FC<BuilderFormSelectionProviderProps> = ({

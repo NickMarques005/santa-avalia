@@ -1,11 +1,11 @@
 // ---------------------------------------------------------------------
 // Forms — item usado na gestão (Visão Geral / lista de forms)
 
-import { FormattedEvaluation } from "@/features/evaluations/types/evaluation.types";
-import { FormOverviewItem } from "@/features/form/types/form.item.types";
-import { FormUser } from "@/features/form/types/form.types";
-import { FormQuestionType } from "@/features/form/types/form-question-config.types";
-import { ReportItem } from "@/features/reports/types/report.types";
+import { FormattedEvaluation } from "@/shared/types/evaluation/evaluation.types";
+import { FormOverviewItem } from "@/shared/types/form/form.item.types";
+import { FormUser } from "@/shared/types/form/form.types";
+import { FormQuestionType } from "@/shared/types/form/form-question-config.types";
+import { ReportItem } from "@/shared/types/report/report.types";
 import { DisciplineProjectLink } from "@/features/events/types/edit/discipline/discipline.types";
 import type { IconType } from "react-icons";
 

@@ -17,7 +17,7 @@ import type {
   WeeklySlot,
   Occurrence,
   DateString,
-} from "@/shared/types/features/period/period.types"; // ajuste path conforme sua árvore
+} from "@/shared/types/common/period/period.types"; // ajuste path conforme sua árvore
 
 export type PeriodCountResult = {
   count: number;

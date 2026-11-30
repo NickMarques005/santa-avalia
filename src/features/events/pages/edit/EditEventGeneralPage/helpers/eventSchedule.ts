@@ -1,5 +1,5 @@
 import { getScheduledEndAt } from "@/features/events/helpers/getScheduledEndAt.helper";
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 
 export interface EventScheduleDates {
   // Início/fim que valem agora: o real (quando a transição já aconteceu), senão o agendado.

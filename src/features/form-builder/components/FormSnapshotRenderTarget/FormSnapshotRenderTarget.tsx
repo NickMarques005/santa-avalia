@@ -3,8 +3,8 @@ import clsx from "clsx";
 import FormResponseRenderer from "@/features/form-engine/components/response/FormResponseRenderer";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { registerSnapshotRenderTarget } from "@/features/form-builder/helpers/snapshot/snapshotRenderTargetController";
-import type { FormHeader, FormSection } from "@/features/form/types/form.types";
-import type { FormThemeColor } from "@/features/form/types/form-theme.types";
+import type { FormHeader, FormSection } from "@/shared/types/form/form.types";
+import type { FormThemeColor } from "@/shared/types/form/form-theme.types";
 import styles from "./FormSnapshotRenderTarget.module.scss";
 
 const noop = () => {};

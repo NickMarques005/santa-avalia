@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { EVENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 
 export function useGetEventById(

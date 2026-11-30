@@ -6,7 +6,7 @@ import FloatingPanelHeader from "@/shared/components/overlay/floating-panel/Floa
 import FloatingPanelContent from "@/shared/components/overlay/floating-panel/FloatingPanelContent";
 import FloatingPanelFooter from "@/shared/components/overlay/floating-panel/FloatingPanelFooter";
 import { useFormBuilderStore } from "@/app/stores/form-builder";
-import { isFormQuestion } from "@/features/form/types/form-content.types";
+import { isFormQuestion } from "@/shared/types/form/form-content.types";
 import FormInputField from "@/shared/components/controls/input/FormInputField";
 import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
 import { GridWeightsEditorFloatingPanelProps } from "./types";

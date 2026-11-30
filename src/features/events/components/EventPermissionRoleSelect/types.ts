@@ -1,4 +1,4 @@
-import { EventPermissionPreset } from "@/features/events/types/event.permissions.types";
+import { EventPermissionPreset } from "@/shared/types/event/event.permissions.types";
 
 export interface EventPermissionPresetSelectProps {
   value?: EventPermissionPreset;

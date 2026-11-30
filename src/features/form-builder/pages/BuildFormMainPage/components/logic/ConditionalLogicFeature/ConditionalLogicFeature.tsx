@@ -6,8 +6,8 @@ import { ConditionalLogicFeatureProps } from "./types";
 import ConditionGroupEditor from "../ConditionGroupEditor";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
-import { isFormQuestion } from "@/features/form/types/form-content.types";
-import type { ConditionGroup } from "@/features/form/types/form-question-config.types";
+import { isFormQuestion } from "@/shared/types/form/form-content.types";
+import type { ConditionGroup } from "@/shared/types/form/form-question-config.types";
 import {
   emptyConditionGroup,
   getLogicSources,

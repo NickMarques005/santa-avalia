@@ -1,7 +1,7 @@
-import { isEventFinished } from "@/features/events/types/event.structure.types";
+import { isEventFinished } from "@/shared/types/event/event.structure.types";
 import React from "react";
 import styles from "./EventStatsSection.module.scss";
-import type { EventViewData } from "@/features/events/types/event.view.types";
+import type { EventViewData } from "@/shared/types/event/event.view.types";
 import useEventCountdown from "@/features/events/hooks/useEventCountdown";
 import {
   formatDateCompactLabel,

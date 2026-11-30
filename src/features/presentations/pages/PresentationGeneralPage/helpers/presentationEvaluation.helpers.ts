@@ -1,4 +1,4 @@
-import { CompleteEvaluationsPaths } from "@/features/evaluations/constants/evaluationPaths";
+import { CompleteEvaluationsPaths } from "@/shared/constants/paths/evaluationPaths";
 import type { Presentation, PresentationEvaluationItem } from "@/features/presentations/types/presentation.types";
 
 // Ainda dá para responder (o servidor confere a janela e a vez).

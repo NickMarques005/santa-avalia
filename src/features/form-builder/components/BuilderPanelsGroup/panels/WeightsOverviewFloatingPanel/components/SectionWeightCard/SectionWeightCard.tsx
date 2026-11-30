@@ -11,7 +11,7 @@ import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.
 import { getThemeGradient } from "@/features/form-builder/constants/form.theme.map.gradient";
 import { formatPoints } from "@/shared/utils/points/formatPoints";
 import { canQuestionHaveWeight } from "@/shared/lib/scoring/compability";
-import { isFormQuestion } from "@/features/form/types/form-content.types";
+import { isFormQuestion } from "@/shared/types/form/form-content.types";
 import { SectionWeightCardProps } from "./types";
 import styles from "./SectionWeightCard.module.scss";
 

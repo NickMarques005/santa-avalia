@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import type { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
+import type { SelectedBuilderItem } from "@/shared/types/form-builder/form-builder-selection.types";
 import { findBuilderElement } from "@/features/form-builder/helpers/builder/builderDataAttributes.helper";
 import { useScrollToElement } from "@/shared/hooks/ui/scroll/useScrollToElement";
 import { UseScrollToElementOptions } from "@/shared/types/ui/scroll.types";

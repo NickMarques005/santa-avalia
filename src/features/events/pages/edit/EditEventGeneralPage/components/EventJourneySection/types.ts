@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 
 export interface EventJourneySectionProps {
   event: AcademicEvent;

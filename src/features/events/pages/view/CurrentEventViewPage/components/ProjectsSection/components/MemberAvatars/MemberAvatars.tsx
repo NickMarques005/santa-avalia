@@ -1,7 +1,7 @@
 import React from "react";
 import { LuUsers } from "react-icons/lu";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
-import type { CompactProjectViewItemData } from "@/features/projects/types/project.item.types";
+import type { CompactProjectViewItemData } from "@/shared/types/project/project.item.types";
 import styles from "./MemberAvatars.module.scss";
 import clsx from "clsx";
 

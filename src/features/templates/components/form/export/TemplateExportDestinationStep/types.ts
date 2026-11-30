@@ -1,4 +1,4 @@
-import type { FormWithSections } from "@/features/form-builder/types/form-builder-import.types";
+import type { FormWithSections } from "@/shared/types/form-builder/form-builder-import.types";
 
 export interface TemplateExportDestinationStepProps {
   /** Ids dos templates a exportar — só usados no destino Google Forms. */

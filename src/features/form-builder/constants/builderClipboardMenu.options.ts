@@ -1,10 +1,10 @@
-import type { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
+import type { SelectedBuilderItem } from "@/shared/types/form-builder/form-builder-selection.types";
 import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import {
   ClipboardItemType,
   ClipboardMenuActionType,
   ClipboardMenuContextType,
-} from "@/features/form-builder/types/form-builder-clipboard.types";
+} from "@/shared/types/form-builder/form-builder-clipboard.types";
 
 // Mapeamento de ícones por ação
 import {

@@ -1,5 +1,5 @@
 import { LuCalendarDays, LuClipboardCheck, LuFolderOpen, LuPresentation, LuSheet, LuTable, LuTrophy } from "react-icons/lu";
-import type { ReportContext } from "@/features/reports/types/report.types";
+import type { ReportContext } from "@/shared/types/report/report.types";
 import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
 
 // Modelos prontos do app (não são entidades salvas — os do usuário são os templates de relatório,

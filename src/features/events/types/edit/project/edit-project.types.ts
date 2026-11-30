@@ -1,10 +1,10 @@
 import {
   ProjectGroupMember,
   ProjectStatus,
-} from "@/features/projects/types/project.types";
+} from "@/shared/types/project/project.types";
 import { WithAudit } from "@/shared/types/audit/audit.types";
-import { FormStatus } from "@/features/form/types/form.types";
-import { AcademicResponsible, DisciplineItem } from "@/features/disciplines/types/discipline.types";
+import { FormStatus } from "@/shared/types/form/form.types";
+import { AcademicResponsible, DisciplineItem } from "@/shared/types/discipline/discipline.types";
 import { AttentionMessage } from "@/shared/types/ui/attentionMessage.types";
 import type { ProjectPublishReadiness } from "@/features/projects/helpers/computeProjectPublishReadiness.helper";
 

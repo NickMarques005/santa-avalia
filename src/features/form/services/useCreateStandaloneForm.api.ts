@@ -2,8 +2,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { MY_FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { Response } from "@/shared/types/api/response.types";
-import type { FormOverviewItem } from "@/features/form/types/form.item.types";
-import type { CreateStandaloneFormDto } from "@/features/form/types/form.dto.types";
+import type { FormOverviewItem } from "@/shared/types/form/form.item.types";
+import type { CreateStandaloneFormDto } from "@/shared/types/form/form.dto.types";
 
 // POST forms — cria form avulso type:"single" (status "draft"), fora de
 // qualquer evento. Usado pelo painel global "Criar Formulário" (RDN-3G)

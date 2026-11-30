@@ -3,7 +3,7 @@ import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { EVALUATION_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
 import type { Response } from "@/shared/types/api/response.types";
-import type { EvaluationTimer, EvaluationTimerAction } from "@/features/evaluations/types/evaluationTimer.types";
+import type { EvaluationTimer, EvaluationTimerAction } from "@/shared/types/evaluation/evaluationTimer.types";
 import type { EvaluationDetailResponse } from "./useGetEvaluationDetail.api";
 import { evaluationDetailKey } from "./evaluationQueryKeys";
 

@@ -1,12 +1,12 @@
-import type { FormWithSections } from "@/features/form-builder/types/form-builder-import.types";
-import { getSectionContent } from "@/features/form/types/form.types";
+import type { FormWithSections } from "@/shared/types/form-builder/form-builder-import.types";
+import { getSectionContent } from "@/shared/types/form/form.types";
 import {
   isFormImage,
   isFormQuestion,
   isFormTitleDescription,
   isFormVideo,
   type FormContent,
-} from "@/features/form/types/form-content.types";
+} from "@/shared/types/form/form-content.types";
 import {
   questionHasFileConfig,
   questionHasGrid,
@@ -14,7 +14,7 @@ import {
   questionHasOptions,
   questionHasRating,
   type QuestionValidationConfig,
-} from "@/features/form/types/form-question-config.types";
+} from "@/shared/types/form/form-question-config.types";
 import { builderFieldTypeSelectDropdownOptions } from "@/features/form-builder/constants/builderFieldTypeSelectDropdown.options";
 import type {
   CsvExportPayload,

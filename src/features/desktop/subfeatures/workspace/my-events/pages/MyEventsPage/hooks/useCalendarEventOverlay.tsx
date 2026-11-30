@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { CalendarEventItem } from "@/features/events/types/event.item.types";
+import { CalendarEventItem } from "@/shared/types/event/event.item.types";
 import useIsTouchDevice from "@/shared/hooks/ui/useIsTouchDevice";
 import CalendarEventDrawer from "../components/MyEventsCalendar/components/CalendarEventDrawer";
 import CalendarEventCard from "../components/MyEventsCalendar/components/CalendarEventCard";

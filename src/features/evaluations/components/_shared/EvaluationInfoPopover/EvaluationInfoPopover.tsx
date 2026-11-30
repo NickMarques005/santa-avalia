@@ -25,7 +25,7 @@ import {
   formatDateLongLabel,
 } from "@/shared/utils/date/formatDate";
 import { ResourceStatusTone } from "@/shared/constants/component/resource-status-tone.config";
-import { isEventFinished } from "@/features/events/types/event.structure.types";
+import { isEventFinished } from "@/shared/types/event/event.structure.types";
 import {
   ROLE_LABELS_SHORT,
   AppRoles,

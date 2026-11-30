@@ -21,10 +21,10 @@ import {
   formatMonthShort,
   formatDateCustom,
 } from "@/shared/utils/date/formatDate";
-import type { FeaturedEventItem } from "@/features/events/types/event.item.types";
+import type { FeaturedEventItem } from "@/shared/types/event/event.item.types";
 import images from "@/shared/utils/ui/images/images";
 import { getEventStatusDisplay } from "@/features/events/helpers/eventStatusDisplay";
-import { isEventFinished } from "@/features/events/types/event.structure.types";
+import { isEventFinished } from "@/shared/types/event/event.structure.types";
 
 const getDateRangeLabel = (startDate: string, endDate?: string | null) => {
   if (!endDate || endDate === startDate) return formatDateCustom(startDate);

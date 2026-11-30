@@ -1,6 +1,6 @@
-import type { Form } from "@/features/form/types/form.types";
-import type { EvaluationAnswer } from "@/features/evaluations/types/evaluation.types";
-import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import type { Form } from "@/shared/types/form/form.types";
+import type { EvaluationAnswer } from "@/shared/types/evaluation/evaluation.types";
+import type { EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
 
 /** Contratos de `/public/evaluations/:token…` (backend: externalEvaluationPublic.service.ts). */
 

@@ -18,7 +18,7 @@ import {
 } from "@/shared/constants/paths/app/event/currentEventLivePaths";
 import { CompleteSettingsPaths } from "@/shared/constants/paths/app/settings/settingsPaths";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
-import { CompleteEvaluationsPaths } from "@/features/evaluations/constants/evaluationPaths";
+import { CompleteEvaluationsPaths } from "@/shared/constants/paths/evaluationPaths";
 
 export type NotificationRoute =
   | { type: "internal"; path: string; state?: typeof LIVE_OR_VIEW_STATE }

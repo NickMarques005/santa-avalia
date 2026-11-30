@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./BinUsersTable.module.scss";
 import MuiBaseTable from "@/shared/mui/components/table/MuiBaseTable";
 import { BinUsersTableProps } from "./types";
-import { AppUser } from "@/features/user/types/user.types";
+import { AppUser } from "@/shared/types/user/user.types";
 import NoBinUsersFoundFallback from "../NoBinUsersFoundFallback";
 import { GridPaginationModel } from "@mui/x-data-grid";
 

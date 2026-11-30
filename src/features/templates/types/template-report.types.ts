@@ -5,7 +5,7 @@ import type {
   ReportContext,
   ReportFormatType,
   ReportType,
-} from "@/features/reports/types/report.types";
+} from "@/shared/types/report/report.types";
 
 // Receita reutilizável de relatório (GET templates/reports): tipo, formato padrão, peças,
 // agrupamento e aparência. Nada de evento/origem — isso o usuário escolhe ao aplicar.

@@ -3,7 +3,7 @@ import { LuUserCheck, LuUserCog } from "react-icons/lu";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import CollapsibleActionGroup from "@/shared/components/composition/action-bar/CollapsibleActionGroup";
-import { AcademicResponsible } from "@/features/disciplines/types/discipline.types";
+import { AcademicResponsible } from "@/shared/types/discipline/discipline.types";
 import DisciplineResponsibleCard from "../DisciplineResponsibleCard";
 import styles from "./DisciplineResponsibleSection.module.scss";
 import { FaRegUser } from "react-icons/fa";

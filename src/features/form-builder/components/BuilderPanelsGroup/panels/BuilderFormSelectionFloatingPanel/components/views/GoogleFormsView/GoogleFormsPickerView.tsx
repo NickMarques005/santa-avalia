@@ -11,7 +11,7 @@ import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { LuLogOut, LuSearch } from "react-icons/lu";
 import { SiGoogleforms } from "react-icons/si";
 import ControlsRow from "@/shared/components/composition/control/ControlsRow/ControlsRow";
-import type { PickedGoogleForm } from "@/features/google-forms/types/google-picker.types";
+import type { PickedGoogleForm } from "@/shared/types/google-forms/google-picker.types";
 
 // Seleção inteira já vive em memória (vem do Picker) — paginação é só
 // cosmética/client-side, sem busca ao backend.

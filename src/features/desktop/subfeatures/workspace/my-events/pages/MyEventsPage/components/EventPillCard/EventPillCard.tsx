@@ -2,7 +2,7 @@ import { LuCalendar } from "react-icons/lu";
 import styles from "./EventPillCard.module.scss";
 import { EventPillCardProps } from "./types";
 import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
-import { EventPillItem } from "@/features/events/types/event.item.types";
+import { EventPillItem } from "@/shared/types/event/event.item.types";
 
 function EventPillCard<T extends EventPillItem>({
   event,

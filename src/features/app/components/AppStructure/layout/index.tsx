@@ -16,7 +16,7 @@ import {
 import { useAppSidebar } from "@/features/app/contexts/AppSidebarContext";
 import { useFallbackAnchorRef } from "@/shared/hooks/ui/popover/useFallbackAnchorRef";
 import PublicMenuPopover from "@/shared/components/overlay/popover/PublicMenuPopover";
-import MobileAppHeader from "@/shared/components/navigation/header/MobileAppHeader";
+import MobileAppHeader from "@/features/app/components/headers/MobileAppHeader";
 import useScrollbarWidth from "@/shared/hooks/ui/scroll/useScrollbarWidth";
 import {
   AccountInfo,

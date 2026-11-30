@@ -5,7 +5,7 @@ import type {
   AdminEventCardActionContext,
   AdminEventMenuAction,
 } from "@/features/admin/components/_cards/adminEventCard.types";
-import type { AdminEventItem } from "@/features/events/types/event.item.types";
+import type { AdminEventItem } from "@/shared/types/event/event.item.types";
 
 export interface UseAdminEventsBinManagementActionsParams {
   restoreEvent: (id: string) => Promise<unknown>;

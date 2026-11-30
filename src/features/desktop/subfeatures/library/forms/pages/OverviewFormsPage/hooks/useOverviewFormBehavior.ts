@@ -7,7 +7,7 @@ import { useDeleteMyForm } from "@/features/form/services/useDeleteMyForm.api";
 import { useArchiveMyForm } from "@/features/form/services/useArchiveMyForm.api";
 import { useRestoreMyForm } from "@/features/form/services/useRestoreMyForm.api";
 import { useRestoreEventForm } from "@/features/form/services/useRestoreEventForm.api";
-import { isProjectFormItem, type FormOverviewItem, type MyFormScope } from "@/features/form/types/form.item.types";
+import { isProjectFormItem, type FormOverviewItem, type MyFormScope } from "@/shared/types/form/form.item.types";
 import type { FormStatusFilterValue } from "@/features/form/constants/formOverview.constants";
 
 interface UseOverviewFormBehaviorOptions {

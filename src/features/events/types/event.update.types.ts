@@ -1,5 +1,5 @@
-import { AcademicEvent } from "./event.types";
-import { EventPeriod } from "@/shared/types/features/period/period.types";
+import { AcademicEvent } from "../../../shared/types/event/event.types";
+import { EventPeriod } from "@/shared/types/common/period/period.types";
 
 // Payload de PATCH /events/:id/info — nomes de location divergem de propósito do
 // tipo de domínio EventLocation (latitude/longitude): o backend espera lat/lng.

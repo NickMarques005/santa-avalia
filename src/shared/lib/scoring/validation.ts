@@ -1,11 +1,11 @@
 // scoring-validation.helpers.ts
-import { FormSection } from "@/features/form/types/form.types";
-import { Form } from "@/features/form/types/form.types";
-import { FormQuestion, isFormQuestion } from "@/features/form/types/form-content.types";
+import { FormSection } from "@/shared/types/form/form.types";
+import { Form } from "@/shared/types/form/form.types";
+import { FormQuestion, isFormQuestion } from "@/shared/types/form/form-content.types";
 import {
   questionHasChoiceWeights,
   questionHasGridWeights,
-} from "@/features/form/types/form-question-config.types";
+} from "@/shared/types/form/form-question-config.types";
 import { withOtherAsOption } from "./rescale";
 import { validateRubricLevels } from "./rubrics";
 import { calculateFormTotalPoints } from "./calculations";

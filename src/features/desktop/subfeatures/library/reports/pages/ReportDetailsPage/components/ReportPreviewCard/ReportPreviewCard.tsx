@@ -8,7 +8,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import ReportContentPreview from "@/features/reports/components/ReportContentPreview";
 import { REPORT_FORMAT_CONFIG } from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage/constants/reportFormat.config";
 import { canDownloadReport } from "@/features/reports/hooks/useReportActions";
-import type { ReportItem } from "@/features/reports/types/report.types";
+import type { ReportItem } from "@/shared/types/report/report.types";
 import type { ReportContent } from "@/features/reports/types/reportContent.types";
 
 interface ReportPreviewCardProps {

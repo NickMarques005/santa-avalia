@@ -10,7 +10,7 @@ import {
 } from "react-icons/lu";
 import Sparkline from "@/shared/components/display/chart/Sparkline";
 import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
-import type { FormsOverview } from "@/features/form/types/form.item.types";
+import type { FormsOverview } from "@/shared/types/form/form.item.types";
 import styles from "./FormsKpiCards.module.scss";
 
 interface FormsKpiCardsProps {

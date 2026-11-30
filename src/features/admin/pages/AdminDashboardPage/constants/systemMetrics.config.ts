@@ -1,6 +1,6 @@
 import { LuActivity, LuHardDrive, LuTriangleAlert } from "react-icons/lu";
 import type { IconType } from "react-icons";
-import type { SystemHealthStatus } from "@/shared/types/features/system/system-overview.types";
+import type { SystemHealthStatus } from "@/shared/types/common/system/system-overview.types";
 
 export const METRIC_ICON: Record<string, IconType> = {
   logs: LuActivity,

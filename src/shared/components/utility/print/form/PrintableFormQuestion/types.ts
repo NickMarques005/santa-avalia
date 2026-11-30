@@ -1,4 +1,4 @@
-import { FormPrintOptions, PrintableQuestion } from "@/features/form/types/form-print.types";
+import { FormPrintOptions, PrintableQuestion } from "@/shared/types/form/form-print.types";
 
 export interface PrintableFormQuestionProps {
   question: PrintableQuestion;

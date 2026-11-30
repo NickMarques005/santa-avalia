@@ -8,7 +8,7 @@ import {
   formatSessionTimeRange,
 } from "@/features/events/helpers/live/formatSessionIdle";
 import type { SessionIdleState } from "@/features/events/helpers/live/resolveSessionIdleState";
-import type { Occurrence } from "@/shared/types/features/period/period.types";
+import type { Occurrence } from "@/shared/types/common/period/period.types";
 import styles from "./SessionIdleBanner.module.scss";
 import { formatCount } from "@/shared/utils/string/pluralize";
 

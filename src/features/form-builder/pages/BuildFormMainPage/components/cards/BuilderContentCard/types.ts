@@ -1,5 +1,5 @@
-import { FormContent } from "@/features/form/types/form-content.types";
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { FormContent } from "@/shared/types/form/form-content.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
 import { ReactNode } from "react";
 
 export interface BuilderContentCardProps {

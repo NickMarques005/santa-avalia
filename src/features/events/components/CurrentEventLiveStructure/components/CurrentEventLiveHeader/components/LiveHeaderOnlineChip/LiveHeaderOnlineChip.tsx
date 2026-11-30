@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 import { TbUsers } from "react-icons/tb";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import OnlineMembersPopover from "@/features/events/components/OnlineMembersPopover";
-import type { EventCompactMember } from "@/features/events/types/event.view.types";
+import type { EventCompactMember } from "@/shared/types/event/event.view.types";
 import LiveHeaderChip, { type LiveHeaderChipSize } from "../LiveHeaderChip/LiveHeaderChip";
 
 interface LiveHeaderOnlineChipProps {

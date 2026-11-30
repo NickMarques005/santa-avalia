@@ -1,6 +1,6 @@
 import type { EventLiveData } from "@/features/events/types/event.live.types";
 import type { CountdownMode, CountdownResult } from "@/shared/types/time/countdown.types";
-import type { Occurrence } from "@/shared/types/features/period/period.types";
+import type { Occurrence } from "@/shared/types/common/period/period.types";
 import type { LiveSessionOverview } from "@/features/events/types/event.live.overview.types";
 
 export type CurrentEventLiveHeaderProps = {

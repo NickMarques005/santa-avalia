@@ -12,7 +12,7 @@ import { getReportSubject } from "@/features/reports/helpers/getReportSubject";
 import { REPORT_FORMAT_CONFIG } from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage/constants/reportFormat.config";
 import { REPORT_ORIGIN_BADGE } from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage/constants/reportOrigin.config";
 import { getReportOrigin } from "@/features/events/pages/edit/EditEventResourcesPages/EditReportResourcePage/helpers/getReportOrigin.helper";
-import type { ReportItem } from "@/features/reports/types/report.types";
+import type { ReportItem } from "@/shared/types/report/report.types";
 
 const EMPTY = "—";
 

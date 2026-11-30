@@ -1,5 +1,5 @@
-import { FormSection, FormType } from "@/features/form/types/form.types";
-import { FormContent, FormContentType } from "@/features/form/types/form-content.types";
+import { FormSection, FormType } from "@/shared/types/form/form.types";
+import { FormContent, FormContentType } from "@/shared/types/form/form-content.types";
 
 // Tipo estrutural (section ou content)
 export type MappedItemStructureType = "section" | "content";

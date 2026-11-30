@@ -11,9 +11,9 @@ import {
   EVENT_MEMBERS_LIST_PAGE_SIZE,
   useGetEventMembersList,
 } from "@/features/events/services/useGetEventMembersList.api";
-import type { EventMember } from "@/features/events/types/event.types";
-import type { AppUser } from "@/features/user/types/user.types";
-import type { EventRole } from "@/features/events/types/event.structure.types";
+import type { EventMember } from "@/shared/types/event/event.types";
+import type { AppUser } from "@/shared/types/user/user.types";
+import type { EventRole } from "@/shared/types/event/event.structure.types";
 import styles from "./EventMembersSection.module.scss";
 
 const ROLE_LABELS: Record<EventRole, string> = {

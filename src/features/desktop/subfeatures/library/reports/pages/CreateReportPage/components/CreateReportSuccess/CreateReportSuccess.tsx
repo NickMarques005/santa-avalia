@@ -5,7 +5,7 @@ import type { IconType } from "react-icons";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import { useNavigationHelper } from "@/shared/hooks/navigation/helper/useNavigationHelper";
 import ReportGenerationResult from "@/features/reports/components/GenerateReportFloatingPanel/components/ReportGenerationResult";
-import type { ReportFormatType } from "@/features/reports/types/report.types";
+import type { ReportFormatType } from "@/shared/types/report/report.types";
 import styles from "./CreateReportSuccess.module.scss";
 
 interface CreateReportSuccessProps {

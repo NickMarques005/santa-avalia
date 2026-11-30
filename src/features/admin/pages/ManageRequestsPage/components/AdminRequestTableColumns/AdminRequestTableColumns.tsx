@@ -10,7 +10,7 @@ import {
   RequestStatus,
   RequestStatusFilterType,
   RequestType,
-} from "@/features/request/types/request.types";
+} from "@/shared/types/request/request.types";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { IconType } from "react-icons";

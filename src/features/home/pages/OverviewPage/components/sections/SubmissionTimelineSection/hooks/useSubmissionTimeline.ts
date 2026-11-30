@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { TimelinePeriodKey } from "@/shared/types/features/period/period.types";
+import { TimelinePeriodKey } from "@/shared/types/common/period/period.types";
 import { SubmissionChartPoint, SubmissionRecord } from "@/features/evaluations/types/evaluation-submission.types";
 import { groupSubmissionsByPeriod } from "@/features/home/helpers/groupSubmissionsByPeriod";
 import { useInsightSubmissions } from "@/features/home/services/homeInsights.api";

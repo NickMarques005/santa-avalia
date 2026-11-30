@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { format, parseISO, isValid } from "date-fns";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useUpdateFormAssignment } from "@/features/form/services/form-assignment/useUpdateFormAssignment.api";
-import type { FormAssignment } from "@/features/form/types/form-assignment.types";
-import type { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evaluator.types";
-import type { EventMember } from "@/features/events/types/event.types";
+import type { FormAssignment } from "@/shared/types/form/form-assignment.types";
+import type { FormAssignedEvaluator } from "@/shared/types/form/form-assigned-evaluator.types";
+import type { EventMember } from "@/shared/types/event/event.types";
 import type { EventSession } from "@/features/events/types/edit/session/event-session.types";
-import type { EventPeriod } from "@/shared/types/features/period/period.types";
+import type { EventPeriod } from "@/shared/types/common/period/period.types";
 import { DEFAULT_OPEN_EVALUATORS_LIMIT } from "@/features/form/constants/openEvaluatorsLimit.constants";
 import { getEvaluatorsOutsideWindow } from "@/features/events/helpers/session/evaluatorScheduleConsistency.helper";
 

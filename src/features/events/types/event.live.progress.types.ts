@@ -1,4 +1,4 @@
-import type { EvaluationTimer } from "@/features/evaluations/types/evaluationTimer.types";
+import type { EvaluationTimer } from "@/shared/types/evaluation/evaluationTimer.types";
 import type { EventLiveDashboardStats } from "./event.live.types";
 import type { EventPendingEvaluationsSummary } from "./event.lifecycle.types";
 import type { LiveEvaluationSummary } from "./event.live.evaluation.types";

@@ -1,5 +1,5 @@
-import type { DisciplineItem } from "@/features/disciplines/types/discipline.types";
-import type { ProjectGroupMember } from "@/features/projects/types/project.types";
+import type { DisciplineItem } from "@/shared/types/discipline/discipline.types";
+import type { ProjectGroupMember } from "@/shared/types/project/project.types";
 import type { LiveSessionProjectState } from "./event.live.overview.types";
 
 // Tipos da aba "Projetos" do evento em andamento. O projeto aqui é uma

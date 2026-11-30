@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
-import type { FormSection } from "@/features/form/types/form.types";
+import type { FormSection } from "@/shared/types/form/form.types";
 
 interface PendingGoogleImportLocationState {
   pendingGoogleImportSections?: FormSection[];

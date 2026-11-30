@@ -7,7 +7,7 @@ import { determineContextType } from "@/features/form-builder/constants/builderC
 import {
   ClipboardMenuActionType,
   ClipboardMenuTarget,
-} from "@/features/form-builder/types/form-builder-clipboard.types";
+} from "@/shared/types/form-builder/form-builder-clipboard.types";
 import styles from "./BuilderMobileSelectionToolbar.module.scss";
 
 // Toolbar dedicada pra seleção múltipla em mobile - ocupa o mesmo espaço da

@@ -2,7 +2,7 @@ import React from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
-import { EventSettings } from "@/features/events/types/event.settings.types";
+import { EventSettings } from "@/shared/types/event/event.settings.types";
 
 export const SettingDisplayShowProjects: React.FC = () => {
   const { control } = useFormContext<EventSettings>();

@@ -6,7 +6,7 @@ import type { EditProjectItem } from "@/features/events/types/edit/project/edit-
 import type { EditDisciplineItem } from "@/features/events/types/edit/discipline/discipline.types";
 import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
 import type { EvaluationApiListItem } from "@/features/evaluations/types/evaluation.item.types";
-import type { ReportItem } from "@/features/reports/types/report.types";
+import type { ReportItem } from "@/shared/types/report/report.types";
 import type { ResourceTypeFilterValue } from "../constants/resourceTypeFilter.options";
 import type { ResourcesTableSortValue } from "../hooks/useEventResourcesControls";
 

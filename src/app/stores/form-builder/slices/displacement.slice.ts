@@ -1,6 +1,6 @@
 import type { StateCreator } from "zustand";
 import type { DisplacementActions, FormBuilderStore } from "../types";
-import type { FormQuestion } from "@/features/form/types/form-content.types";
+import type { FormQuestion } from "@/shared/types/form/form-content.types";
 import { findSectionIdForQuestion } from "../helpers/form-query.helpers";
 import { reorderArrayItem } from "@/shared/utils/array/array.displacement";
 

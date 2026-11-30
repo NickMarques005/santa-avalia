@@ -11,7 +11,7 @@ import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptySt
 import { CompleteAdminManageUserPaths } from "@/shared/constants/paths/app/admin/adminPaths";
 import { profileViewPath } from "@/shared/constants/paths/main/profilePaths";
 import { useUser } from "@/app/contexts/global/user/UserContext";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 import { isSelfUser } from "@/features/admin/helpers/isSelfUser";
 import { useListAdminUsers } from "@/features/admin/services/userManagement/useListAdminUsers.api";
 import AdminUserTableCard from "@/features/admin/components/_cards/AdminUserInlineCard";

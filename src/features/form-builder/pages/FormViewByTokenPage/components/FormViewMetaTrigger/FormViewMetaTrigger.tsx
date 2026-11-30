@@ -3,7 +3,7 @@ import styles from "./FormViewMetaTrigger.module.scss";
 import ProfileAvatar from "@/shared/components/primitives/avatar/ProfileAvatar";
 import FormViewMetaPopover from "./FormViewMetaPopover";
 import images from "@/shared/utils/ui/images/images";
-import { FormUser } from "@/features/form/types/form.types";
+import { FormUser } from "@/shared/types/form/form.types";
 
 interface FormViewMetaTriggerProps {
   formTitle?: string;

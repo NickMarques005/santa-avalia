@@ -1,4 +1,4 @@
-import type { EventCompactMember } from "@/features/events/types/event.view.types";
+import type { EventCompactMember } from "@/shared/types/event/event.view.types";
 
 // Presença online do evento atual — mesma room event:{id} que este provider
 // já assina para sincronizar o cache. onlineCount/onlineMembers já vêm

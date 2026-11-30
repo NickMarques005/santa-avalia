@@ -12,8 +12,8 @@ import { useGoogleFormsAuthentication } from "@/shared/hooks/google/useGoogleFor
 import { GOOGLE_FORMS_BODY_SCOPE } from "@/resources/google/GoogleFormsConfig";
 import { exportFormsToGoogleFormsApi } from "@/resources/api/services/forms/googleForms.api";
 import { getGoogleFormsExportWarnings } from "@/features/export/helpers/googleFormsExportWarnings.helper";
-import type { GoogleFormExportResult } from "@/features/google-forms/types/google-export.types";
-import type { FormWithSections } from "@/features/form-builder/types/form-builder-import.types";
+import type { GoogleFormExportResult } from "@/shared/types/google-forms/google-export.types";
+import type { FormWithSections } from "@/shared/types/form-builder/form-builder-import.types";
 import styles from "./ExportDestinationStep.module.scss";
 import { ExportDestinationStepProps } from "./types";
 import clsx from "clsx";

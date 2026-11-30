@@ -1,4 +1,4 @@
-import { UserData } from "@/features/user/types/user.types";
+import { UserData } from "@/shared/types/user/user.types";
 import { z } from "zod";
 
 export const settingsAccountValidationSchema = z.object({

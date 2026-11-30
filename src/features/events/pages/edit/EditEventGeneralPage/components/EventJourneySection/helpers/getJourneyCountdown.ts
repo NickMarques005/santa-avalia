@@ -1,6 +1,6 @@
 import { format, isValid, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 import { resolveEventSchedule } from "../../../helpers/eventSchedule";
 import { formatTimeSpan } from "../../../helpers/formatTimeSpan";
 import type { JourneyCountdownInfo } from "../types";

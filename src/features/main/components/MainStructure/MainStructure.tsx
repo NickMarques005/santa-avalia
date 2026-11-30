@@ -1,8 +1,8 @@
 import { Outlet } from "react-router-dom";
-import MainPageHeader from "@/shared/components/navigation/header/MainPageHeader";
+import MainPageHeader from "@/features/app/components/headers/MainPageHeader";
 import MainPageFooter from "@/shared/components/navigation/footer/MainPageFooter";
 import useScrollHandling from "@/shared/hooks/ui/scroll/useScrollHandling";
-import MobileMainPageHeader from "@/shared/components/navigation/header/MobileMainPageHeader";
+import MobileMainPageHeader from "@/features/app/components/headers/MobileMainPageHeader";
 import styles from "./MainStructure.module.scss";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import ScrollToTopButton from "@/shared/components/controls/toggle/button/ScrollToTopButton/ScrollToTopButton";

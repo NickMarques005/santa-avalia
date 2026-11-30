@@ -1,4 +1,4 @@
-import type { EventPeriod } from "@/shared/types/features/period/period.types";
+import type { EventPeriod } from "@/shared/types/common/period/period.types";
 import { resolveSessionDisplayFields } from "./resolveSessionDisplayFields.helper";
 import type { SessionWithStatus } from "../hooks/useSessionsWithStatus";
 import type { SessionStatusFilterValue } from "../hooks/useSessionsFilterControls";

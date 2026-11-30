@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { DisciplineItem } from "@/features/disciplines/types/discipline.types";
+import { DisciplineItem } from "@/shared/types/discipline/discipline.types";
 import { usePublicEventDisciplines } from "@/features/events/services/public";
 import { getPublicErrorKind } from "@/shared/utils/server/publicRequestError";
 

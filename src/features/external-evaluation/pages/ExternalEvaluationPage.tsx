@@ -17,15 +17,15 @@ import { useResponseFormValidation } from "@/app/contexts/local/response-form/Re
 import { useResponseFormCleaning } from "@/app/contexts/local/response-form/ResponseFormCleaningContext";
 import { useSubmitWithScoring } from "@/app/contexts/local/response-form/SubmitWithScoringContext";
 import { useSubmitConfirmation } from "@/app/contexts/local/response-form/SubmitConfirmationContext";
-import type { SubmitResponseFormParams } from "@/shared/hooks/app-form/useAppFormSubmission";
+import type { SubmitResponseFormParams } from "@/features/evaluations/hooks/useAppFormSubmission";
 import { useResponseFormFeatures } from "@/shared/hooks/app-form/useResponseFormFeatures";
 import { useResponseAppFormNavigation } from "@/shared/hooks/app-form/useResponseAppFormNavigation";
 import { countQuestionProgress } from "@/shared/lib/validation/response-form-validation";
 import { syncScoringWithSettings } from "@/shared/lib/scoring/sync";
 import { parseManualFinalGrade } from "@/shared/lib/scoring/gradeMode";
-import { DEFAULT_FORM_SETTINGS } from "@/features/form/types/form-settings.types";
-import { DEFAULT_FORM_SCORING_CONFIG } from "@/features/form/types/form-scoring.types";
-import type { FormResponses, FormScoringData } from "@/features/form/types/form.response.types";
+import { DEFAULT_FORM_SETTINGS } from "@/shared/types/form/form-settings.types";
+import { DEFAULT_FORM_SCORING_CONFIG } from "@/shared/types/form/form-scoring.types";
+import type { FormResponses, FormScoringData } from "@/shared/types/form/form.response.types";
 import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
 import FormResponseRenderer from "@/features/form-engine/components/response/FormResponseRenderer";
 import {

@@ -5,7 +5,7 @@ import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
 import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown";
 import HoverRevealWrapper from "@/shared/components/composition/wrapper/HoverRevealWrapper";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
-import { AcademicResponsible } from "@/features/disciplines/types/discipline.types";
+import { AcademicResponsible } from "@/shared/types/discipline/discipline.types";
 import styles from "./DisciplinePillCard.module.scss";
 import { FaUser } from "react-icons/fa";
 

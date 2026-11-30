@@ -8,9 +8,9 @@ import {
   LuGitBranch,
 } from "react-icons/lu";
 import { FaRegUser } from "react-icons/fa";
-import { FormOverviewItem, MyFormScope } from "@/features/form/types/form.item.types";
+import { FormOverviewItem, MyFormScope } from "@/shared/types/form/form.item.types";
 import { ResourceBadgeVariant } from "@/features/events/types/edit/resource/resource-overview.types";
-import { FormStatus } from "../types/form.types";
+import { FormStatus } from "../../../shared/types/form/form.types";
 
 // Abas da Biblioteca de formulários — cada uma é uma rota/coleção própria (não um filtro), como em Templates:
 // público (publicados com visibilidade pública, de qualquer dono — nunca rascunho), meus (formulários avulsos que sou dono)

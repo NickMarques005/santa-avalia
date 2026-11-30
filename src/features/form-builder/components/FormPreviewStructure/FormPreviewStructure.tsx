@@ -5,7 +5,7 @@ import { useResponseFormFeatures } from "@/shared/hooks/app-form/useResponseForm
 import { ResponseFormProviderGroup } from "@/app/contexts/local/response-form/ResponseFormProviderGroup/ResponseFormProviderGroup";
 import { usePreviewAutoSaveManager } from "../../hooks/saving/usePreviewAutoSaveManager";
 import { usePreviewInitializeUnsavedData } from "../../hooks/saving/usePreviewInitializeUnsavedData";
-import { DEFAULT_FORM_SETTINGS } from "@/features/form/types/form-settings.types";
+import { DEFAULT_FORM_SETTINGS } from "@/shared/types/form/form-settings.types";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { syncScoringWithSettings } from "@/shared/lib/scoring/sync";
 import PreviewPanelsGroup from "../PreviewPanelsGroup";

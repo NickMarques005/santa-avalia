@@ -1,11 +1,11 @@
-import type { EvaluationTimer } from "@/features/evaluations/types/evaluationTimer.types";
-import { Occurrence } from "@/shared/types/features/period/period.types";
-import { FormAssignment } from "@/features/form/types/form-assignment.types";
-import { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evaluator.types";
-import { Evaluation, EvaluationLockReason, EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
-import type { ProjectGroupMember } from "@/features/projects/types/project.types";
+import type { EvaluationTimer } from "@/shared/types/evaluation/evaluationTimer.types";
+import { Occurrence } from "@/shared/types/common/period/period.types";
+import { FormAssignment } from "@/shared/types/form/form-assignment.types";
+import { FormAssignedEvaluator } from "@/shared/types/form/form-assigned-evaluator.types";
+import { Evaluation, EvaluationLockReason, EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
+import type { ProjectGroupMember } from "@/shared/types/project/project.types";
 import type { LiveEventProjectFacets, LiveFilterTargets } from "@/features/events/types/event.live.project.types";
-import { DisciplineItem } from "@/features/disciplines/types/discipline.types";
+import { DisciplineItem } from "@/shared/types/discipline/discipline.types";
 
 // A sessão NÃO possui projetos: quem é designado a ela é o FormAssignment
 // (vínculo form×projeto) via ProjectSessionAssignment (ver

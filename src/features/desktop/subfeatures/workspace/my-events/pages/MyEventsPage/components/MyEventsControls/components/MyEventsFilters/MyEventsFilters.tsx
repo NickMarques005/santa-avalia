@@ -4,7 +4,7 @@ import type {
   FilterOption,
 } from "@/shared/types/components/filter.types";
 import type { MyEventStatusFilterValue } from "@/shared/constants/controls/filter/eventTypeFilterMap";
-import type { MyEventLifecycleCounts, MyEventsCounts } from "@/features/events/types/event.item.types";
+import type { MyEventLifecycleCounts, MyEventsCounts } from "@/shared/types/event/event.item.types";
 import type {
   PublicationStatusFilter,
 } from "@/features/events/types/event-controls.types";

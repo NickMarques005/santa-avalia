@@ -1,11 +1,11 @@
-import type { EvaluationTimer } from "@/features/evaluations/types/evaluationTimer.types";
+import type { EvaluationTimer } from "@/shared/types/evaluation/evaluationTimer.types";
 import type { NotificationData } from "@/features/notifications/types/notification.types";
 import type { FormPresenceUpdatePayload } from "@/features/form-builder/types/form-presence.types";
 import type { EventSocketUpdatePayload } from "@/features/events/types/event.update.types";
 import type { EventPresenceUpdatePayload } from "@/features/events/types/event.presence.types";
 import type { EvaluationRealtimePayload } from "@/features/evaluations/helpers/evaluationRealtime.helpers";
 import type { EventProgressSocketPayload } from "@/features/events/types/event.live.progress.types";
-import type { ReportStatus } from "@/features/reports/types/report.types";
+import type { ReportStatus } from "@/shared/types/report/report.types";
 import type {
   CollabAnnouncePayload,
   CollabPresencePayload,

@@ -2,13 +2,13 @@ import { useCallback, useMemo } from "react";
 import {
   FormQuestion,
   isFormQuestion,
-} from "@/features/form/types/form-content.types";
+} from "@/shared/types/form/form-content.types";
 import {
   FormScoreResult,
   QuestionScoreResult,
   SectionScoreResult,
   AverageScoreValidation,
-} from "@/features/form/types/form-scoring-response.types";
+} from "@/shared/types/form/form-scoring-response.types";
 import {
   calculateCheckboxesPoints,
   calculateCheckboxGridPoints,
@@ -20,16 +20,16 @@ import {
   withOtherOption,
 } from "@/shared/lib/scoring/auto-scoring-calculations";
 import { toOptionId } from "@/shared/lib/validation/question-answer-validation";
-import { LinearScaleConfig } from "@/features/form/types/form-question-config.types";
-import { FormSection } from "@/features/form/types/form.types";
+import { LinearScaleConfig } from "@/shared/types/form/form-question-config.types";
+import { FormSection } from "@/shared/types/form/form.types";
 import {
   FormResponses,
   FormScoringData,
   QuestionResponseValue,
   QuestionScoringData,
-} from "@/features/form/types/form.response.types";
-import { FormSettings } from "@/features/form/types/form-settings.types";
-import { FormScoringConfig } from "@/features/form/types/form-scoring.types";
+} from "@/shared/types/form/form.response.types";
+import { FormSettings } from "@/shared/types/form/form-settings.types";
+import { FormScoringConfig } from "@/shared/types/form/form-scoring.types";
 import {
   resolveFormFlow,
   toAnswersByQuestionId,

@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { useOverlayPanelToggle } from "@/shared/hooks/toggle/useOverlayPanelToggle";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 
 interface UseBinDeleteActionsParams {
   permanentDelete: (id: string) => Promise<unknown>;

@@ -5,7 +5,7 @@ import { validateEventPeriod } from "@/features/events/helpers/eventPeriodValida
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
 import { useUpdateEventSchedule } from "./useUpdateEventSchedule";
-import type { EventPeriod } from "@/shared/types/features/period/period.types";
+import type { EventPeriod } from "@/shared/types/common/period/period.types";
 import type { EventPeriodFormFields } from "@/features/events/components/forms/EventPeriodFormSection/types";
 
 interface UseEventScheduleHandlerArgs {

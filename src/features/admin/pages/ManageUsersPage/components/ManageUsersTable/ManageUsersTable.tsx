@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./ManageUsersTable.module.scss";
 import MuiBaseTable from "@/shared/mui/components/table/MuiBaseTable";
 import { ManageUsersTableProps } from "./types";
-import { AppUser } from "@/features/user/types/user.types";
+import { AppUser } from "@/shared/types/user/user.types";
 import NoAppUsersFoundFallback from "../NoAppUsersFoundFallback/NoAppUsersFoundFallback";
 import { GridPaginationModel } from "@mui/x-data-grid";
 

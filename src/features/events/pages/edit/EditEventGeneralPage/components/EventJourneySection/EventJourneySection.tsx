@@ -7,7 +7,7 @@ import JourneyProgress from "./components/JourneyProgress";
 import JourneyTimeline from "./components/JourneyTimeline";
 import { buildJourneySteps } from "./helpers/buildJourneySteps";
 import SectionViewAllLink from "../SectionViewAllLink";
-import { isEventFinished } from "@/features/events/types/event.structure.types";
+import { isEventFinished } from "@/shared/types/event/event.structure.types";
 import { getEventPostEventPath } from "@/shared/constants/paths/app/event/eventPaths";
 
 const EventJourneySection: React.FC<EventJourneySectionProps> = ({

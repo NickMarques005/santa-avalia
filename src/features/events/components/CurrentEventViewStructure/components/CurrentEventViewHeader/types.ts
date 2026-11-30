@@ -1,4 +1,4 @@
-import type { EventViewData } from "@/features/events/types/event.view.types";
+import type { EventViewData } from "@/shared/types/event/event.view.types";
 import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import type {
   CurrentEventPrimaryAction,

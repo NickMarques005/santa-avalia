@@ -1,4 +1,4 @@
-import { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import { EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
 import { ResourceStatusEntry } from "@/shared/constants/component/resource-status-tone.config";
 
 // Mesmos rótulos de useEvaluationStatusLabel — só o tom muda, pra alinhar com a paleta do EventStatusBadge/ResourceStatusBadge.

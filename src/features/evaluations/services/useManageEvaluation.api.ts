@@ -4,7 +4,7 @@ import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { EVALUATION_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
 import type { Response } from "@/shared/types/api/response.types";
-import type { Evaluation } from "@/features/evaluations/types/evaluation.types";
+import type { Evaluation } from "@/shared/types/evaluation/evaluation.types";
 import {
   EVALUATIONS_OVERVIEW_KEY,
   MY_EVALUATIONS_KEY,

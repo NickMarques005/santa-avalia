@@ -9,7 +9,7 @@ import ComputeEventPeriodSummary from "@/features/events/components/ComputeEvent
 import SlotRow from "@/features/events/components/forms/EventPeriodFormSection/components/SlotRow/SlotRow";
 import { usePeriodSlotsBehavior } from "@/features/events/components/forms/EventPeriodFormSection/hooks/usePeriodSlotsBehavior";
 import { useSlotControls } from "@/features/events/components/forms/EventPeriodFormSection/hooks/useSlotControls";
-import { EventPeriod, EventPeriodSlot } from "@/shared/types/features/period/period.types";
+import { EventPeriod, EventPeriodSlot } from "@/shared/types/common/period/period.types";
 import { formatPeriodLabel } from "@/shared/utils/date/formatDate";
 import styles from "./EventScheduleFormSection.module.scss";
 

@@ -6,7 +6,7 @@ import {
   MarqueeSelectionRect,
 } from "@/shared/hooks/ui/selection/useMarqueeSelection";
 import { BUILDER_DATA_ATTRIBUTES } from "@/features/form-builder/helpers/builder/builderDataAttributes.helper";
-import { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
+import { SelectedBuilderItem } from "@/shared/types/form-builder/form-builder-selection.types";
 
 export interface UseBuilderMarqueeSelectionResult {
   rect: MarqueeSelectionRect | null;

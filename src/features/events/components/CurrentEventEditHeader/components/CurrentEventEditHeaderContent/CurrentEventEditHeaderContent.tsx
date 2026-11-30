@@ -18,7 +18,7 @@ import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown"
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import styles from "./CurrentEventEditHeaderContent.module.scss";
 import type { CurrentEventEditHeaderContentProps } from "./types";
-import type { EventCompactMember } from "@/features/events/types/event.view.types";
+import type { EventCompactMember } from "@/shared/types/event/event.view.types";
 import { useEventPresence } from "@/features/events/contexts/edit/EditEventSocketContext";
 import OnlineMembersPopover from "@/features/events/components/OnlineMembersPopover";
 import {
@@ -51,7 +51,7 @@ import { useEventProjectCount } from "@/features/events/hooks/useEventProjectCou
 import EventSetupPopover from "./components/EventSetupPopover";
 import { getEventStatusDisplay } from "@/features/events/helpers/eventStatusDisplay";
 import { useEventChecklistProgress } from "@/features/events/pages/edit/EditEventGeneralPage/hooks/useEventChecklistProgress";
-import type { EventStatus } from "@/features/events/types/event.structure.types";
+import type { EventStatus } from "@/shared/types/event/event.structure.types";
 import { getUnpublishLockReason } from "@/features/events/helpers/eventStatusHandler";
 
 // Rótulo e tom vêm do mesmo helper do banner, só o formato muda (pill, sem dot)

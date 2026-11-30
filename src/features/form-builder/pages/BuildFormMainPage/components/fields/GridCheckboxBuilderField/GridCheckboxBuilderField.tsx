@@ -3,7 +3,7 @@ import { QuestionValidationSlot } from "../_features/AnswerValidationFeature";
 import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
 import { GridCheckboxBuilderFieldProps } from "./types";
 import BuilderEditableGrid from "../_editable-fields/BuilderEditableOptionGrid";
-import { QuestionGridConfig } from "@/features/form/types/form-question-config.types";
+import { QuestionGridConfig } from "@/shared/types/form/form-question-config.types";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
 
 const GridCheckboxBuilderField: React.FC<GridCheckboxBuilderFieldProps> = ({

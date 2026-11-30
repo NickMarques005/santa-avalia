@@ -5,7 +5,7 @@ import {
   FormSectionEndActionContextValue,
   FormSectionEndActionProviderProps,
 } from "./types";
-import { FormSection } from "@/features/form/types/form.types";
+import { FormSection } from "@/shared/types/form/form.types";
 
 export const FormSectionEndActionProvider: React.FC<
   FormSectionEndActionProviderProps

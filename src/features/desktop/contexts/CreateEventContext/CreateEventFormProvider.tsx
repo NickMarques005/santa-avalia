@@ -13,7 +13,7 @@ import {
 } from "@/features/events/constants/createEventSchema";
 import { CreateEventFormContextValue } from "./types";
 import { CreateEventFormContext } from "./CreateEventFormContext";
-import { EventMember } from "@/features/events/types/event.types";
+import { EventMember } from "@/shared/types/event/event.types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { DefaultEventForm } from "@/features/events/constants/defaultEventForm";
 import { useCancelEventCreationBehavior } from "../../subfeatures/workspace/my-events/hooks/useCancelCreationEventBehavior";

@@ -1,8 +1,8 @@
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
-import { FormContentType } from "@/features/form/types/form-content.types";
-import { FormContentFeature } from "@/features/form/types/form-feature.types";
-import { FormQuestionType } from "@/features/form/types/form-question-config.types";
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { FormContentType } from "@/shared/types/form/form-content.types";
+import { FormContentFeature } from "@/shared/types/form/form-feature.types";
+import { FormQuestionType } from "@/shared/types/form/form-question-config.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
 
 export interface BuilderContentItemBaseCardProps<
   TFeature extends FormContentFeature = FormContentFeature

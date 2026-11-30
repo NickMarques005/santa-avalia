@@ -8,7 +8,7 @@ import {
   FORM_STATUS_VARIANT,
   FORM_STATUS_ICON,
 } from "@/features/form/constants/formOverview.constants";
-import type { SingleFormItem } from "@/features/form/types/form.item.types";
+import type { SingleFormItem } from "@/shared/types/form/form.item.types";
 import styles from "./UsableOwnFormCard.module.scss";
 
 interface UsableOwnFormCardProps {

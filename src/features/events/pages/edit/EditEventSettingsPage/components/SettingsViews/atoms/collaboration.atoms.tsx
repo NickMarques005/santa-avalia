@@ -2,7 +2,7 @@ import React from "react";
 import { useFormContext } from "react-hook-form";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import SettingsCheckboxMatrix from "@/shared/components/composition/settings/SettingsCheckboxMatrix";
-import { EventSettings } from "@/features/events/types/event.settings.types";
+import { EventSettings } from "@/shared/types/event/event.settings.types";
 
 const PRESENCE_SURFACES = [
   { key: "live", title: "Evento em andamento", description: "Quem está acompanhando o evento agora." },

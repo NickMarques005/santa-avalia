@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { TimelinePeriodKey } from "@/shared/types/features/period/period.types";
+import { TimelinePeriodKey } from "@/shared/types/common/period/period.types";
 import { PERIOD_TOTAL_LABEL } from "@/features/home/constants/timelinePeriodOptions";
 import { useGetAdminUserActivity } from "@/features/admin/services/dashboard/adminDashboard.api";
 import { dashboardBucketLabel } from "../helpers/dashboardBucketLabel";

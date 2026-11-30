@@ -8,7 +8,7 @@ import type {
   ReportContext,
   ReportGenerateRequest,
   ReportType,
-} from "@/features/reports/types/report.types";
+} from "@/shared/types/report/report.types";
 
 const TOP_N_BLOCK_ID = "top_n_highlight";
 const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{6}$/;

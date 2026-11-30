@@ -4,7 +4,7 @@ import { ptBR } from "date-fns/locale";
 import { useGetMyEvents } from "@/features/events/services/useGetMyEvents.api";
 import { getEventStatusDisplay } from "@/features/events/helpers/eventStatusDisplay";
 import { formatEventDateRange } from "@/features/events/helpers/eventData.helpers";
-import type { MyEventItem } from "@/features/events/types/event.item.types";
+import type { MyEventItem } from "@/shared/types/event/event.item.types";
 import {
   getEventEditPath,
   getEventLivePath,

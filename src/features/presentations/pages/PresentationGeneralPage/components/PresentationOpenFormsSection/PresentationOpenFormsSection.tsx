@@ -7,7 +7,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import ListPager from "@/shared/components/navigation/pagination/ListPager";
 import { useNavigationHelper } from "@/shared/hooks/navigation/helper/useNavigationHelper";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
-import { CompleteEvaluationsPaths } from "@/features/evaluations/constants/evaluationPaths";
+import { CompleteEvaluationsPaths } from "@/shared/constants/paths/evaluationPaths";
 import ProjectThumb from "@/features/projects/components/ProjectThumb";
 import EvaluationStatusPill from "@/features/evaluations/components/_shared/EvaluationStatusPill";
 import { useClaimPresentationForm, useListOpenPresentationForms } from "@/features/presentations/services/presentation.api";

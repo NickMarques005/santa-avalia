@@ -9,7 +9,7 @@ import {
   LuGlobe,
 } from "react-icons/lu";
 import { ResourceBadgeVariant } from "@/features/events/types/edit/resource/resource-overview.types";
-import type { ProjectStatus } from "@/features/projects/types/project.types";
+import type { ProjectStatus } from "@/shared/types/project/project.types";
 
 export interface ProjectStatusBadge {
   label: string;

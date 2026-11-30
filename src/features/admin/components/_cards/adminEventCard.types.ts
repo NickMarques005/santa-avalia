@@ -1,4 +1,4 @@
-import type { AdminEventItem } from "@/features/events/types/event.item.types";
+import type { AdminEventItem } from "@/shared/types/event/event.item.types";
 import type { BinEventItem } from "@/features/admin/types/adminEvent.types";
 
 export type AdminEventCardMode = "manage" | "bin";

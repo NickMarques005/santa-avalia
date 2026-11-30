@@ -8,7 +8,7 @@ import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptySt
 import Button from "@/shared/components/controls/toggle/button/Button";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
 import { textHighlight } from "@/shared/utils/string/textHighlight";
-import type { FormBinItem, FormBinStats } from "@/features/form/types/formBin.types";
+import type { FormBinItem, FormBinStats } from "@/shared/types/form/formBin.types";
 import { useFormBinBehavior } from "./hooks/useFormBinBehavior";
 import { useFormBinActions } from "./hooks/useFormBinActions";
 import FormBinControls from "./components/FormBinControls";

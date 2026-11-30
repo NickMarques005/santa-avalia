@@ -12,7 +12,7 @@ import SearchMemberOptionCard from "@/features/user/components/_cards/SearchMemb
 import { useImageHandling } from "@/shared/hooks/ui/image/useImageHandling";
 import { useOptionalCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useGetEventMembers } from "@/features/events/services/useGetEventMembers.api";
-import { AcademicResponsible } from "@/features/disciplines/types/discipline.types";
+import { AcademicResponsible } from "@/shared/types/discipline/discipline.types";
 import { AcademicResponsiblesFieldProps } from "./types";
 import styles from "./AcademicResponsiblesField.module.scss";
 import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";

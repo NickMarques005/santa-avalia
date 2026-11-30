@@ -1,4 +1,4 @@
-import { FormSettings } from "@/features/form/types/form-settings.types";
+import { FormSettings } from "@/shared/types/form/form-settings.types";
 
 export interface BuilderSettingsContextValue {
   formSettings: FormSettings;

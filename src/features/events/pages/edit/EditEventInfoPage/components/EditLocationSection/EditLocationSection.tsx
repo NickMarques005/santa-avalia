@@ -7,7 +7,7 @@ import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptySt
 import Button from "@/shared/components/controls/toggle/button/Button/Button";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
 import SetCoordinatesFloatingPanel from "./components/SetCoordinatesFloatingPanel";
-import { EventLocation } from "@/features/events/types/event.structure.types";
+import { EventLocation } from "@/shared/types/event/event.structure.types";
 import { FaMapLocationDot } from "react-icons/fa6";
 import {
   MdOutlineLocationOn,

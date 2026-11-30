@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { TbPresentation } from "react-icons/tb";
-import type { Occurrence } from "@/shared/types/features/period/period.types";
+import type { Occurrence } from "@/shared/types/common/period/period.types";
 import type { LiveSessionOverview } from "@/features/events/types/event.live.overview.types";
 import LiveHeaderChip, { type LiveHeaderChipSize } from "../LiveHeaderChip/LiveHeaderChip";
 import LiveHeaderSessionPopover from "../LiveHeaderSessionPopover/LiveHeaderSessionPopover";

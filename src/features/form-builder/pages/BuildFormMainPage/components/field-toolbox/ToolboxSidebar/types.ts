@@ -1,4 +1,4 @@
-import { FormQuestionType } from "@/features/form/types/form-question-config.types";
+import { FormQuestionType } from "@/shared/types/form/form-question-config.types";
 
 export interface FieldToolItem {
   type: FormQuestionType;

@@ -1,5 +1,5 @@
 import { IconType } from "react-icons";
-import { FormStatus } from "@/features/form/types/form.types";
+import { FormStatus } from "@/shared/types/form/form.types";
  
 // Direção só decide a seta (↑/↓); "tone" decide a cor — as duas coisas são
 // independentes de propósito. "Bounce rate subiu" é ↑ mas é ruim (negative);

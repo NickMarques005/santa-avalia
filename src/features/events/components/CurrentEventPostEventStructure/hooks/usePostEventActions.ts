@@ -12,7 +12,7 @@ import { publicEventUrl } from "@/features/main/constants/publicEventPaths";
 import { useOpenGenerateReport } from "@/features/reports/hooks/useOpenGenerateReport";
 import { eventReportOrigin } from "@/features/reports/helpers/reportOrigin.helpers";
 import useEventLifecycleService from "@/features/events/hooks/useEventLifecycleService";
-import type { ReportFormatType, ReportType } from "@/features/reports/types/report.types";
+import type { ReportFormatType, ReportType } from "@/shared/types/report/report.types";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
 
 export interface OpenReportOptions {

@@ -4,7 +4,7 @@ import BasePopover from "@/shared/components/overlay/popover/BasePopover";
 import BaseList from "@/shared/components/display/list/BaseList";
 import SearchDynamicInputField from "@/shared/components/controls/input/SearchDynamicInputField";
 import SkeletonContainer from "@/shared/components/feedback/skeleton/container/BaseSkeletonContainer";
-import type { EventCompactMember } from "@/features/events/types/event.view.types";
+import type { EventCompactMember } from "@/shared/types/event/event.view.types";
 import { OnlineMembersPopoverProps } from "./types";
 import styles from "./OnlineMembersPopover.module.scss";
 

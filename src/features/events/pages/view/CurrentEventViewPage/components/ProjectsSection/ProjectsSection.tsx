@@ -7,7 +7,7 @@ import { useProjectsCarousel } from "./hooks/useProjectsCarousel";
 import ProjectsSectionHeader from "./components/ProjectsSectionHeader";
 import ProjectCard from "./components/ProjectCard";
 import MoreProjectsCard from "./components/MoreProjectsCard";
-import type { CompactProjectViewItemData } from "@/features/projects/types/project.item.types";
+import type { CompactProjectViewItemData } from "@/shared/types/project/project.item.types";
 
 interface ProjectsSectionProps {
   projects?: CompactProjectViewItemData[];

@@ -6,7 +6,7 @@ import type { ActionDropdownOption } from "@/shared/types/components/dropdown.ty
 import { evaluationStatusColors } from "@/features/evaluations/constants/evaluationStatusColor.config";
 import { EVALUATION_STATUS_ICON } from "@/features/evaluations/constants/evaluationStatusIcon.config";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
-import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import type { EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
 import type { EvaluationRowActionType } from "@/features/events/pages/edit/EditEventResourcesPages/EditEvaluationResourcePage/constants/evaluationItem.actions";
 import type { LiveEvaluationSummary } from "@/features/events/types/event.live.evaluation.types";
 

@@ -1,6 +1,6 @@
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import type { EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
 import type { MyEvaluationsSection as Section, MyEvaluationsSectionItem } from "@/features/evaluations/types/my-evaluations-section.types";
 import useEvaluationNavigation from "@/shared/hooks/navigation/nav-types/useEvaluationNavigation";
 import useNow from "@/shared/hooks/time/now/useNow";

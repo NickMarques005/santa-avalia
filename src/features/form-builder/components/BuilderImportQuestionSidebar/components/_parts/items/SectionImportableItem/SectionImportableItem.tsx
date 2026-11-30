@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./SectionImportableItem.module.scss";
 import { SectionImportableItemProps } from "./types";
 import DefaultCheckbox from "@/shared/components/controls/input/DefaultCheckbox";
-import { FormSection } from "@/features/form/types/form.types";
+import { FormSection } from "@/shared/types/form/form.types";
 
 const SectionImportableItem: React.FC<SectionImportableItemProps> = ({
   item,

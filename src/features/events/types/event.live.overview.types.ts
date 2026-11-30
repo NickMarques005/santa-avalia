@@ -1,6 +1,6 @@
-import type { Occurrence } from "@/shared/types/features/period/period.types";
-import type { CompactDefaultUser } from "@/features/user/types/user.types";
-import type { ProjectGroupMember } from "@/features/projects/types/project.types";
+import type { Occurrence } from "@/shared/types/common/period/period.types";
+import type { CompactDefaultUser } from "@/shared/types/user/user.types";
+import type { ProjectGroupMember } from "@/shared/types/project/project.types";
 
 // Tipos da aba "Geral" do evento em andamento. Tudo aqui é derivável dos
 // dados que o backend já entrega pra aba Avaliações (OccurrenceEvaluationGroup

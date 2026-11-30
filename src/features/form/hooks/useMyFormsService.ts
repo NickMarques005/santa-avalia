@@ -5,7 +5,7 @@ import {
   MyFormScope,
   MyFormsCounts,
   MyFormsMeta,
-} from "@/features/form/types/form.item.types";
+} from "@/shared/types/form/form.item.types";
 import { useGetMyForms } from "@/features/form/services/useGetMyForms.api";
 import { useRetainedValue } from "@/shared/hooks/data/useRetainedValue";
 

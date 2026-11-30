@@ -16,10 +16,10 @@ import {
   type PublishFormRevisionResult,
 } from "@/resources/api/services/forms/formRevision.api";
 import { fetchFormByIdApi } from "@/resources/api/services/forms/formBuilder.api";
-import { DEFAULT_FORM_SCORING_CONFIG } from "@/features/form/types/form-scoring.types";
-import type { Form } from "@/features/form/types/form.types";
-import type { FormSettings } from "@/features/form/types/form-settings.types";
-import type { FormScoringConfig } from "@/features/form/types/form-scoring.types";
+import { DEFAULT_FORM_SCORING_CONFIG } from "@/shared/types/form/form-scoring.types";
+import type { Form } from "@/shared/types/form/form.types";
+import type { FormSettings } from "@/shared/types/form/form-settings.types";
+import type { FormScoringConfig } from "@/shared/types/form/form-scoring.types";
 import { requestToastService } from "@/resources/toast/requestToastService";
 import getRequestErrorMessage from "@/shared/utils/server/getServerResponseErrorMessage";
 import stripApiErrorPrefix from "@/shared/utils/server/stripApiErrorPrefix";

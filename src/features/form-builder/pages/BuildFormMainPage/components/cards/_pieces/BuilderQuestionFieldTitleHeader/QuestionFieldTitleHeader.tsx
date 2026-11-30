@@ -8,7 +8,7 @@ import { builderFieldTypeSelectDropdownOptions } from "@/features/form-builder/c
 import AutoExpandTextarea from "@/shared/components/controls/textarea/AutoExpandTextArea";
 import { getRequiredIcon } from "@/features/form-builder/helpers/question/requiredQuestionHelpers";
 import { useFormContentFeature } from "@/features/form-builder/contexts/FormContentFeatureContext";
-import { FormQuestionType } from "@/features/form/types/form-question-config.types";
+import { FormQuestionType } from "@/shared/types/form/form-question-config.types";
 import { useInlineEditableField } from "@/shared/hooks/controls/useInlineEditableField";
 import { LuListTree, LuImage } from "react-icons/lu";
 import { useQuestionHasScoring } from "@/features/form-builder/hooks/scoring/useItemHasScoring";

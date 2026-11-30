@@ -1,5 +1,5 @@
 import { UseFormReturn } from "react-hook-form";
-import { EventSettings } from "@/features/events/types/event.settings.types";
+import { EventSettings } from "@/shared/types/event/event.settings.types";
 
 export interface EditEventSettingsContextValue {
   methods: UseFormReturn<EventSettings>;

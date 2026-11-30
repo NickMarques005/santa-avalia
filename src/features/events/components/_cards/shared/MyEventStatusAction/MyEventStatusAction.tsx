@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { LuChartNoAxesColumn, LuEye, LuRadio } from "react-icons/lu";
-import type { MyEventItem } from "@/features/events/types/event.item.types";
-import { isEventFinished } from "@/features/events/types/event.structure.types";
+import type { MyEventItem } from "@/shared/types/event/event.item.types";
+import { isEventFinished } from "@/shared/types/event/event.structure.types";
 import {
   getEventLivePath,
   getEventPostEventPath,

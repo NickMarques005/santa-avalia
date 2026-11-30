@@ -1,6 +1,6 @@
-import { FormScoreResult } from "@/features/form/types/form-scoring-response.types";
-import { FormPreviewResult } from "@/features/form/types/form.draft.types";
-import { FormResponses, FormScoringData } from "@/features/form/types/form.response.types";
+import { FormScoreResult } from "@/shared/types/form/form-scoring-response.types";
+import { FormPreviewResult } from "@/shared/types/form/form.draft.types";
+import { FormResponses, FormScoringData } from "@/shared/types/form/form.response.types";
 
 export interface ResponseFormResultContextValue {
   /** Resultado do último submit. Null se ainda não houve submit. */

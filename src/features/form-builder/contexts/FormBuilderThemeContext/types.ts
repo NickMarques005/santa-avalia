@@ -1,4 +1,4 @@
-import { FormThemeColor, FormThemeConfig } from "@/features/form/types/form-theme.types";
+import { FormThemeColor, FormThemeConfig } from "@/shared/types/form/form-theme.types";
 import type { CollaborationActor, CollaborationEntry } from "@/shared/types/collaboration/collaboration.types";
 
 export type FormBuilderThemeTargetType = "theme-sidebar" | "theme-block";

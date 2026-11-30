@@ -1,4 +1,4 @@
-import { EventStatus, isEventFinished } from "@/features/events/types/event.structure.types";
+import { EventStatus, isEventFinished } from "@/shared/types/event/event.structure.types";
 
 export const isEventLiveStatus = (status: EventStatus) => {
     return status === "in_progress";

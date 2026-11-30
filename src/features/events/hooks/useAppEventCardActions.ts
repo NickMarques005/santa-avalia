@@ -6,7 +6,7 @@ import useUnarchiveEvent from "@/features/events/services/useUnarchiveEvent.api"
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useInfoToast } from "@/shared/hooks/toast/useInfoToast";
 import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
-import type { AppEventItem } from "@/features/events/types/event.item.types";
+import type { AppEventItem } from "@/shared/types/event/event.item.types";
 import type { EventMenuAction } from "@/features/events/components/_cards/shared/AppEventCardDropdown/types";
 
 // Router state lido por EditEventInfoPage — sinaliza pra abrir o painel de

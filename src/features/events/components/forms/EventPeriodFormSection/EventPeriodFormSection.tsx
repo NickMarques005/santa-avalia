@@ -10,7 +10,7 @@ import ComputeEventPeriodSummary from "@/features/events/components/ComputeEvent
 import {
   EventPeriod,
   EventPeriodSlot,
-} from "@/shared/types/features/period/period.types";
+} from "@/shared/types/common/period/period.types";
 import { usePeriodSlotsBehavior } from "./hooks/usePeriodSlotsBehavior";
 import { useSlotControls } from "./hooks/useSlotControls";
 import { useSyncSlotsWithPeriodDates } from "./hooks/useSyncSlotsWithPeriodDates";

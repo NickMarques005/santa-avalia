@@ -3,7 +3,7 @@ import { REPORT_TYPE_ORIGIN } from "@/features/reports/constants/reportTypeVisua
 import { REPORT_CONTEXT_CONFIG } from "@/features/reports/constants/reportContext.constants";
 import { useReportConfigDraft } from "@/features/reports/hooks/useReportConfigDraft";
 import { useReportTypeDefinition } from "@/features/reports/services/useReportCatalog.api";
-import type { ReportFilters, ReportGenerateRequest, ReportType } from "@/features/reports/types/report.types";
+import type { ReportFilters, ReportGenerateRequest, ReportType } from "@/shared/types/report/report.types";
 import type { ReportOriginSource } from "@/features/reports/types/reportOrigin.types";
 import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
 

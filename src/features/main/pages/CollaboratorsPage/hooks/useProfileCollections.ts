@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AppUser } from "@/features/user/types/user.types";
+import { AppUser } from "@/shared/types/user/user.types";
 
 export type FetchCollectionFn = (signal?: AbortSignal) => Promise<AppUser[]>;
 

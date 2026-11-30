@@ -1,4 +1,4 @@
-import { TimelinePeriodKey } from "@/shared/types/features/period/period.types";
+import { TimelinePeriodKey } from "@/shared/types/common/period/period.types";
 
 /**
  * A single evaluation submission record as returned by the backend.

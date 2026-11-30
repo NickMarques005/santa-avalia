@@ -6,7 +6,7 @@ import BuilderEditableOptions from "../_editable-fields/BuilderEditableOptions";
 import {
   ChoiceOptionItem,
   QuestionOptionsConfig,
-} from "@/features/form/types/form-question-config.types";
+} from "@/shared/types/form/form-question-config.types";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
 
 const CheckboxesBuilderField: React.FC<CheckboxesBuilderFieldProps> = ({

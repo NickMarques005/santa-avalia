@@ -1,4 +1,4 @@
-import type { MemberEngagementSummary } from "@/features/events/types/event.types";
+import type { MemberEngagementSummary } from "@/shared/types/event/event.types";
 
 export type MemberEngagementTone =
   | "excellent"

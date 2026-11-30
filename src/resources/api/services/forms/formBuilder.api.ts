@@ -13,18 +13,18 @@ import type {
   FormHeader,
   FormSection,
   FormStatus,
-} from "@/features/form/types/form.types";
-import type { FormSettings } from "@/features/form/types/form-settings.types";
-import type { FormScoringConfig } from "@/features/form/types/form-scoring.types";
-import type { FormThemeConfig } from "@/features/form/types/form-theme.types";
-import type { AcademicEvent } from "@/features/events/types/event.types";
+} from "@/shared/types/form/form.types";
+import type { FormSettings } from "@/shared/types/form/form-settings.types";
+import type { FormScoringConfig } from "@/shared/types/form/form-scoring.types";
+import type { FormThemeConfig } from "@/shared/types/form/form-theme.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 import type {
   FormBuilderVersionEntry,
   FormBuilderVersionDetail,
   FormBuilderVersionSnapshot,
   FormBuilderVersionTrigger,
-} from "@/features/form-builder/types/form-builder-version.types";
-import type { FormWithSections } from "@/features/form-builder/types/form-builder-import.types";
+} from "@/shared/types/form-builder/form-builder-version.types";
+import type { FormWithSections } from "@/shared/types/form-builder/form-builder-import.types";
 
 /**
  * Funções assíncronas simples (não hooks) — consumidas de dentro das

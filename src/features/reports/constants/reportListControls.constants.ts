@@ -1,6 +1,6 @@
 import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
-import type { ReportType } from "@/features/reports/types/report.types";
+import type { ReportType } from "@/shared/types/report/report.types";
 import type {
   ReportFormatFilterValue,
   ReportOriginFilterValue,

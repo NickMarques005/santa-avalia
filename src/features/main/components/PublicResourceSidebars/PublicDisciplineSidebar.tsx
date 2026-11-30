@@ -3,7 +3,7 @@ import { LuEye } from "react-icons/lu";
 import { MdSchool } from "react-icons/md";
 import RetractableSidebar from "@/shared/components/overlay/sidebar/RetractableSidebar";
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
-import type { DisciplineItem } from "@/features/disciplines/types/discipline.types";
+import type { DisciplineItem } from "@/shared/types/discipline/discipline.types";
 import styles from "./PublicResourceSidebars.module.scss";
 
 interface PublicDisciplineSidebarProps {

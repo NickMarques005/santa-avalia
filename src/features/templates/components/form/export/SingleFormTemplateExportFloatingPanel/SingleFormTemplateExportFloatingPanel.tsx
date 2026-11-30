@@ -4,7 +4,7 @@ import BaseFloatingPanel from "@/shared/components/overlay/floating-panel/BaseFl
 import FloatingPanelHeader from "@/shared/components/overlay/floating-panel/FloatingPanelHeader";
 import FloatingPanelContent from "@/shared/components/overlay/floating-panel/FloatingPanelContent";
 import TemplateExportDestinationStep from "../TemplateExportDestinationStep";
-import type { FormWithSections } from "@/features/form-builder/types/form-builder-import.types";
+import type { FormWithSections } from "@/shared/types/form-builder/form-builder-import.types";
 import { SingleFormTemplateExportFloatingPanelProps } from "./types";
 
 // Mesma estrutura de SingleFormExportFloatingPanel (form-builder), pra

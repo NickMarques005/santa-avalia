@@ -2,7 +2,7 @@ import React, { useState, useCallback, useMemo } from "react";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { BuilderSearchItemContext } from "./BuilderSearchItemContext";
 import { BuilderSearchItemContextValue, BuilderSearchItemProviderProps } from "./types";
-import { FormContent } from "@/features/form/types/form-content.types";
+import { FormContent } from "@/shared/types/form/form-content.types";
 import { BuilderSearchResultItem } from "../../types/builder-search.types";
 
 const BuilderSearchItemProvider: React.FC<BuilderSearchItemProviderProps> = ({ children }) => {

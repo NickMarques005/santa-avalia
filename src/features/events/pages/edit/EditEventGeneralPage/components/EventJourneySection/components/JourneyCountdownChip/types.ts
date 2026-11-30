@@ -1,4 +1,4 @@
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 
 export interface JourneyCountdownChipProps {
   event: AcademicEvent;

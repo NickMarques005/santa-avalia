@@ -3,7 +3,7 @@ import { REPORT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type {
   ReportGenerateRequest,
   ReportGenerateResponse,
-} from "@/features/reports/types/report.types";
+} from "@/shared/types/report/report.types";
 import type { Response } from "@/shared/types/api/response.types";
 import { UseMutationOptions, useQueryClient } from "@tanstack/react-query";
 

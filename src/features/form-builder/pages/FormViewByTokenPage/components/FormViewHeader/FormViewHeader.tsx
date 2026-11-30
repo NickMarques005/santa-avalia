@@ -7,7 +7,7 @@ import { useNavigationHelper } from "@/shared/hooks/navigation/helper/useNavigat
 import { CompleteFormBuilderPaths } from "@/shared/constants/paths/app/form-builder/formBuilderPaths";
 import images from "@/shared/utils/ui/images/images";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
-import { FormUser } from "@/features/form/types/form.types";
+import { FormUser } from "@/shared/types/form/form.types";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext/useResponsive";
 import FormViewMetaTrigger from "../FormViewMetaTrigger";
 

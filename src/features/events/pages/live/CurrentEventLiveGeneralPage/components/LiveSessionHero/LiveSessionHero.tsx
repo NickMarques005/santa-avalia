@@ -7,7 +7,7 @@ import {
   formatLiveClockTime,
   formatLiveTimeRange,
 } from "@/features/events/helpers/live/formatLiveClock";
-import type { Occurrence } from "@/shared/types/features/period/period.types";
+import type { Occurrence } from "@/shared/types/common/period/period.types";
 import styles from "./LiveSessionHero.module.scss";
 
 interface LiveSessionHeroProps {

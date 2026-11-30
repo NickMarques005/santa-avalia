@@ -1,4 +1,4 @@
-import { AcademicEvent } from "./event.types";
+import { AcademicEvent } from "../../../shared/types/event/event.types";
 
 // Agregado consumido pela página de edição do evento. Presença online (quem
 // está no evento agora) não faz parte disso — vem de useEventPresence()

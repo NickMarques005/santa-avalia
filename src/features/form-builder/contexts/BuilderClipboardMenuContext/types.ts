@@ -1,5 +1,5 @@
-import { ClipboardMenuActionType, ClipboardMenuPosition, ClipboardMenuState, ClipboardMenuTarget } from "@/features/form-builder/types/form-builder-clipboard.types";
-import { FormContentType } from "@/features/form/types/form-content.types";
+import { ClipboardMenuActionType, ClipboardMenuPosition, ClipboardMenuState, ClipboardMenuTarget } from "@/shared/types/form-builder/form-builder-clipboard.types";
+import { FormContentType } from "@/shared/types/form/form-content.types";
 import { MoveToSectionHookReturn } from "../../hooks/builder-item/useMoveToSection";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 

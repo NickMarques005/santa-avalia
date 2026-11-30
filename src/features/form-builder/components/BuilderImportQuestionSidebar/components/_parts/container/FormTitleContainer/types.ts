@@ -1,4 +1,4 @@
-import { FormType } from "@/features/form/types/form.types";
+import { FormType } from "@/shared/types/form/form.types";
 
 export interface FormTitleContainerProps {
   formTitle: string;

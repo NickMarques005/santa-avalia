@@ -1,5 +1,5 @@
-import type { FormSettings } from "@/features/form/types/form-settings.types";
-import type { FormScoringConfig } from "@/features/form/types/form-scoring.types";
+import type { FormSettings } from "@/shared/types/form/form-settings.types";
+import type { FormScoringConfig } from "@/shared/types/form/form-scoring.types";
 
 /**
  * Pontuação/configurações do RASCUNHO da revisão ficam fora do Y.Doc: vão por PATCH …/revision. Para várias pessoas

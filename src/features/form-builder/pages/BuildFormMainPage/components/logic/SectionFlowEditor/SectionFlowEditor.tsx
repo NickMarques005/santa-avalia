@@ -10,7 +10,7 @@ import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderF
 import type {
   SectionAction,
   SectionFlow,
-} from "@/features/form/types/form.types";
+} from "@/shared/types/form/form.types";
 import {
   buildDefaultCondition,
   getLogicSources,

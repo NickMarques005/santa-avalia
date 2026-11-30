@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { useGetCollaborators } from "@/features/user/services/useGetCollaborators.api";
 import { useGetSuggestedCollaborators } from "@/features/user/services/useGetSuggestedCollaborators.api";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 import { PaginatedResult } from "@/shared/types/api/pagination.types";
 
 type UseCollaboratorsServiceArgs = {

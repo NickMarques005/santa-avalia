@@ -10,7 +10,7 @@ import {
   USER_STATUS_CONFIG,
 } from "@/features/admin/constants/user-status.map.labels";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
-import { AppUser } from "@/features/user/types/user.types";
+import { AppUser } from "@/shared/types/user/user.types";
 import { ROLE_LABELS_SHORT } from "@/shared/types/auth/userRole.types";
 import styles from "./AdminUserTableCard.module.scss";
 import { getInitials } from "@/shared/utils/string/getInitials";

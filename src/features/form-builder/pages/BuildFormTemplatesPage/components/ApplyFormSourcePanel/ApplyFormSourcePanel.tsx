@@ -11,8 +11,8 @@ import MidSection from "@/shared/components/composition/section/MidSection";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { useIsFormStructureLocked } from "@/features/form-builder/hooks/useIsFormStructureLocked";
 import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
-import { isFormQuestion } from "@/features/form/types/form-content.types";
-import type { FormHeader } from "@/features/form/types/form.types";
+import { isFormQuestion } from "@/shared/types/form/form-content.types";
+import type { FormHeader } from "@/shared/types/form/form.types";
 import type { ApplyFormSourceInput } from "@/app/stores/form-builder/types";
 import styles from "./ApplyFormSourcePanel.module.scss";
 import {

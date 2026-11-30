@@ -1,6 +1,6 @@
-import type { FormWithSections } from "@/features/form-builder/types/form-builder-import.types";
-import { getSectionContent } from "@/features/form/types/form.types";
-import { isFormImage, isFormQuestion } from "@/features/form/types/form-content.types";
+import type { FormWithSections } from "@/shared/types/form-builder/form-builder-import.types";
+import { getSectionContent } from "@/shared/types/form/form.types";
+import { isFormImage, isFormQuestion } from "@/shared/types/form/form-content.types";
 
 /**
  * Prévia client-side de "isto será convertido/simplificado" mostrada antes

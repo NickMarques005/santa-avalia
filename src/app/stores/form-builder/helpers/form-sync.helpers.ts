@@ -2,7 +2,7 @@ import type { FormBuilderStore, UISlice } from "../types";
 import type {
   Form,
   FormSection,
-} from "@/features/form/types/form.types";
+} from "@/shared/types/form/form.types";
 
 /**
  * HELPER: Flags de dirty para mutações de sections/content.

@@ -3,9 +3,9 @@ import { PaginatedResult } from "@/shared/types/api/pagination.types";
 import {
   MyEventItem,
   MyEventsMeta,
-} from "@/features/events/types/event.item.types";
+} from "@/shared/types/event/event.item.types";
 import { fetchMyEventsPage } from "./helpers/fetchMyEventsPage.helper.api";
-import type { EventStatus } from "@/features/events/types/event.structure.types";
+import type { EventStatus } from "@/shared/types/event/event.structure.types";
 
 const DEFAULT_LIMIT = 10;
 

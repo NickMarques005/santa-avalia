@@ -3,7 +3,7 @@ import clsx from "clsx";
 import { FaUser } from "react-icons/fa6";
 import { LuCrown } from "react-icons/lu";
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
-import { ProjectGroupMember } from "@/features/projects/types/project.types";
+import { ProjectGroupMember } from "@/shared/types/project/project.types";
 import styles from "./ProjectTeamMemberCard.module.scss";
 
 interface ProjectTeamMemberCardProps {

@@ -9,7 +9,7 @@ import {
 } from "react-icons/lu";
 import { BsFileEarmark } from "react-icons/bs";
 import { FaRegFileExcel, FaRegFilePdf, FaRegFileWord } from "react-icons/fa";
-import type { EventCompactResourceItemMap } from "@/features/events/types/event.compact.resources.types";
+import type { EventCompactResourceItemMap } from "@/shared/types/event/event.compact.resources.types";
 import type { PillItem, ResourceType } from "../types";
 
 const FORMAT_ICON: Record<string, React.ComponentType<{ size?: number }>> = {

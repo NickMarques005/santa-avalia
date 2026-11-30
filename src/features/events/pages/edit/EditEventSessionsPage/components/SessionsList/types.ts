@@ -1,5 +1,5 @@
-import type { EventPeriod } from "@/shared/types/features/period/period.types";
-import type { EventStatus } from "@/features/events/types/event.structure.types";
+import type { EventPeriod } from "@/shared/types/common/period/period.types";
+import type { EventStatus } from "@/shared/types/event/event.structure.types";
 import type {
   EventSession,
   UpdateEventSessionPayload,

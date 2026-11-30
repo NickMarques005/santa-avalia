@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useBuilderSettings } from "@/features/form-builder/contexts/BuilderSettingsContext/useBuilderSettings";
-import type { SettingOption } from "@/features/form/types/form-settings.types";
+import type { SettingOption } from "@/shared/types/form/form-settings.types";
 import {
   DEFAULT_FORM_MAX_SCORE,
   averageScoreError,

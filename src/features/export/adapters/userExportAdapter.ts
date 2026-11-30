@@ -1,4 +1,4 @@
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 import { ROLE_LABELS } from "@/shared/types/auth/userRole.types";
 import { formatMessageTime } from "@/shared/utils/date/formatDate";
 import type {

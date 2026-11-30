@@ -1,4 +1,4 @@
-import { CompactDefaultUser } from "../../user/types/user.types";
+import { CompactDefaultUser } from "../../../shared/types/user/user.types";
 
 export type TaskPriority = "low" | "medium" | "high" | "critical";
 

@@ -1,7 +1,7 @@
 import type { IconType } from "react-icons";
 import { LuAlarmClock, LuClipboardPen, LuHand, LuRefreshCw, LuSettings2, LuUserPlus } from "react-icons/lu";
 import { presentationPath } from "@/features/presentations/constants/presentationPaths";
-import { CompleteEvaluationsPaths } from "@/features/evaluations/constants/evaluationPaths";
+import { CompleteEvaluationsPaths } from "@/shared/constants/paths/evaluationPaths";
 import { formatCount } from "@/shared/utils/string/pluralize";
 import type { HomePresentationAction, HomePresentationActionKind, HomeReadinessKey } from "../types";
 

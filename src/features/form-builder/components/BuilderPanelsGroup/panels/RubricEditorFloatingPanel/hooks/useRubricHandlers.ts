@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { RubricLevel } from "@/features/form/types/form-scoring.types";
+import { RubricLevel } from "@/shared/types/form/form-scoring.types";
 
 export interface UseRubricHandlersOptions {
   updateLevel: (levelId: string, updates: Partial<RubricLevel>) => void;

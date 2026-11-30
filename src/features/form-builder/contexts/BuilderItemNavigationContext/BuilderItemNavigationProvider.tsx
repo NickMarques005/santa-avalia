@@ -6,7 +6,7 @@ import {
   BuilderItemNavigationContextValue,
   BuilderItemNavigationProviderProps
 } from "./types";
-import { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
+import { SelectedBuilderItem } from "@/shared/types/form-builder/form-builder-selection.types";
 import { isNonSelectableBuilderItemType, MappedBuilderItem } from "../../types/builder-drag.types";
 import { scrollBuilderItemIntoView } from "../../helpers/builder/builderDataAttributes.helper";
 

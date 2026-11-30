@@ -7,7 +7,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import ResourceToolbar from "@/shared/components/composition/toolbar/ResourceToolbar";
 import SearchMemberOptionCard from "@/features/user/components/_cards/SearchMemberOptionCard";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 import { SearchMembersSectionProps } from "./types";
 
 const SearchMembersSection: React.FC<SearchMembersSectionProps> = ({

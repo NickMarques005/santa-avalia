@@ -1,4 +1,4 @@
-import type { FormQuestionType } from "@/features/form/types/form-question-config.types";
+import type { FormQuestionType } from "@/shared/types/form/form-question-config.types";
 import { OTHER_OPTION_ID } from "@/shared/lib/validation/question-answer-validation";
 
 type ScorableOption = {

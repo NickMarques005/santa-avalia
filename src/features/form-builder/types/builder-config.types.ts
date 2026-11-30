@@ -1,5 +1,5 @@
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
-import { FormQuestion } from "@/features/form/types/form-content.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
+import { FormQuestion } from "@/shared/types/form/form-content.types";
 import {
   QuestionValidationConfig,
   ChoiceOptionItem,
@@ -8,7 +8,7 @@ import {
   RatingScaleConfig,
   QuestionGridConfig,
   QuestionFileConfig,
-} from "@/features/form/types/form-question-config.types";
+} from "@/shared/types/form/form-question-config.types";
 
 // Configuração base de questão do builder
 // Tudo de FormQuestion menos questionType, que cada config específica sobrescreve.

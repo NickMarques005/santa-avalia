@@ -7,7 +7,7 @@ import {
 } from "react-icons/lu";
 import DefaultDrawer from "@/shared/components/overlay/drawer/DefaultDrawer";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink/ButtonLink";
-import { CalendarEventItem } from "@/features/events/types/event.item.types";
+import { CalendarEventItem } from "@/shared/types/event/event.item.types";
 import {
   getEventEditPath,
   getEventViewPath,

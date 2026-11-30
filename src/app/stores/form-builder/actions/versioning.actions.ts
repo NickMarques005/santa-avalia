@@ -7,7 +7,7 @@ import {
 } from "@/resources/api/services/forms/formBuilder.api";
 import type {
   FormBuilderVersionSnapshot,
-} from "@/features/form-builder/types/form-builder-version.types";
+} from "@/shared/types/form-builder/form-builder-version.types";
 import { hydrateSectionsYMap } from "../yjs/formYjsSchema";
 import { getFormYjsConnection } from "../yjs/formYjsConnection";
 import {

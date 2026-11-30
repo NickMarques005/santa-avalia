@@ -1,5 +1,5 @@
 import { UseRubricDndHandlingReturn } from "@/features/form-builder/hooks/builder-drag/useRubricDndHandling";
-import { RubricLevel } from "@/features/form/types/form-scoring.types";
+import { RubricLevel } from "@/shared/types/form/form-scoring.types";
 import { Modifier } from "@dnd-kit/core";
 
 export interface RubricDndContextWrapperProps {

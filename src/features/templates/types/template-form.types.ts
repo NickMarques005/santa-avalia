@@ -1,7 +1,7 @@
 import { GeneralTemplate } from "./template-base.types";
-import { FormHeader, FormSection, FormUser } from "@/features/form/types/form.types";
-import { FormThemeConfig } from "@/features/form/types/form-theme.types";
-import { FormSettings } from "@/features/form/types/form-settings.types";
+import { FormHeader, FormSection, FormUser } from "@/shared/types/form/form.types";
+import { FormThemeConfig } from "@/shared/types/form/form-theme.types";
+import { FormSettings } from "@/shared/types/form/form-settings.types";
 
 // Tipo canônico de template de formulário — substitui o antigo FormTemplate
 // de features/form/types/form.types.ts (removido, ver comentário lá) e o

@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useMemo, useEffect } from "react";
 import { FormBuilderThemeContext } from "./FormBuilderThemeContext";
 import { FormBuilderThemeProviderProps } from "./types";
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { useCollaboration } from "@/shared/hooks/collaboration/useCollaboration";
 import type { FormBuilderThemeTargetType } from "./types";

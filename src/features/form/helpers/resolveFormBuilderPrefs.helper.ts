@@ -1,4 +1,4 @@
-import type { EventFormBuilderSettings } from "@/features/events/types/event.settings.types";
+import type { EventFormBuilderSettings } from "@/shared/types/event/event.settings.types";
 import type { FormGlobalSettings } from "@/features/settings/types/formGlobalSettings.types";
 
 // Campos que o evento pode definir e que existem nas preferências pessoais. Os demais campos do evento

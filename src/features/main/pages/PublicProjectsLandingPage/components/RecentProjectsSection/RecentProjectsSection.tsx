@@ -4,7 +4,7 @@ import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import PublicProjectCard from "@/features/projects/components/_cards/PublicProjectCard";
-import SkeletonPublicProjectCard from "@/shared/components/feedback/skeleton/card/SkeletonPublicProjectCard";
+import SkeletonPublicProjectCard from "@/features/projects/components/_cards/SkeletonPublicProjectCard";
 import PublicRequestErrorState from "@/features/main/components/PublicRequestErrorState";
 import { usePublicProjectsList } from "@/features/projects/services/public";
 import {

@@ -3,7 +3,7 @@ import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import DashboardCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
-import type { ReportType } from "@/features/reports/types/report.types";
+import type { ReportType } from "@/shared/types/report/report.types";
 import type { AdminReportStats } from "@/features/admin/types/adminReport.types";
 import styles from "../ManageReportsOverview.module.scss";
 

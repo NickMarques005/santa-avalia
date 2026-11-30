@@ -7,7 +7,7 @@ import {
   FaPersonChalkboard,
 } from "react-icons/fa6";
 import images from "@/shared/utils/ui/images/images";
-import type { ReportType } from "../types/report.types";
+import type { ReportType } from "../../../shared/types/report/report.types";
 
 export const REPORT_TYPE_DESCRIPTIONS: Record<ReportType, string> = {
   evaluation: "Relatório individual das avaliações realizadas.",

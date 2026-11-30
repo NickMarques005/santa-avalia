@@ -11,7 +11,7 @@ import ContentSection from "@/shared/components/composition/section/ContentSecti
 import BaseList from "@/shared/components/display/list/BaseList";
 import ResourceToolbar from "@/shared/components/composition/toolbar/ResourceToolbar";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 import type { AddableEventItem } from "@/features/events/types/event.addable.types";
 import AddableEventOptionCard from "./components/AddableEventOptionCard";
 import { useAddUserToEventBehavior } from "./hooks/useAddUserToEventBehavior";

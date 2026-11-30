@@ -1,5 +1,5 @@
-import type { MyEventItem } from "@/features/events/types/event.item.types";
-import type { UserData } from "@/features/user/types/user.types";
+import type { MyEventItem } from "@/shared/types/event/event.item.types";
+import type { UserData } from "@/shared/types/user/user.types";
 
 export interface MyEventGridCardProps {
   event: MyEventItem;

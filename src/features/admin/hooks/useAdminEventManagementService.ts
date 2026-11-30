@@ -8,7 +8,7 @@ import { useArchiveManyAdminEvents } from "@/features/admin/services/eventManage
 import { useUnarchiveManyAdminEvents } from "@/features/admin/services/eventManagement/useUnarchiveManyAdminEvents.api";
 import { useRemoveEventToTrash } from "@/features/admin/services/eventManagement/useRemoveEventToTrash.api";
 import { useRemoveManyEventsToTrash } from "@/features/admin/services/eventManagement/useRemoveManyEventsToTrash.api";
-import type { EventStatus } from "@/features/events/types/event.structure.types";
+import type { EventStatus } from "@/shared/types/event/event.structure.types";
 import type { AdminEventLifecycleFilter } from "@/features/admin/types/adminEvent.types";
 
 export interface UseAdminEventManagementServiceParams {

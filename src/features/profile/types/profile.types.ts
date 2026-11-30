@@ -1,5 +1,5 @@
 import type { UserRole } from "@/shared/types/auth/userRole.types";
-import type { PublicEventStatus } from "@/features/events/types/event.item.types";
+import type { PublicEventStatus } from "@/shared/types/event/event.item.types";
 
 // Contrato da API de perfil (`GET /api/user/profile/:username[/stats|/events|/disciplines|/milestones]`, backend `domains/users`).
 

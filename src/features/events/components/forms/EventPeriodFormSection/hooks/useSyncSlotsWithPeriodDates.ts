@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useFormContext } from "react-hook-form";
 import { syncSlotsWithPeriodDates } from "@/features/events/helpers/syncSlotsWithPeriodDates";
-import { EventPeriodSlot } from "@/shared/types/features/period/period.types";
+import { EventPeriodSlot } from "@/shared/types/common/period/period.types";
 import { EventPeriodFormFields } from "../types";
 
 type PeriodSlotsFieldArray = {

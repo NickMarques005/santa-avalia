@@ -7,7 +7,7 @@ import { MdNotifications } from "react-icons/md";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
 import PillSelectGroup from "@/shared/components/controls/toggle/group/PillSelectGroup";
 import { PillSelectOption } from "@/shared/components/controls/toggle/group/PillSelectGroup/types";
-import { EventRole } from "@/features/events/types/event.structure.types";
+import { EventRole } from "@/shared/types/event/event.structure.types";
 import styles from "./SettingNotificationGroup.module.scss";
 
 // Organizadores sempre recebem; estes são os cargos adicionais.

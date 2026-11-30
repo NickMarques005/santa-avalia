@@ -1,6 +1,6 @@
 import { UserRole } from "@/shared/types/auth/userRole.types";
 import { SidebarStructure } from "@/shared/types/components/sidebar.types";
-import { UserData } from "@/features/user/types/user.types";
+import { UserData } from "@/shared/types/user/user.types";
 
 export interface MainSidebarProps {
   isOpen: boolean;

@@ -10,12 +10,12 @@ import { useFormBuilderStore } from "@/app/stores/form-builder";
 import {
   FormQuestion,
   isFormQuestion,
-} from "@/features/form/types/form-content.types";
+} from "@/shared/types/form/form-content.types";
 import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
 import FormInputField from "@/shared/components/controls/input/FormInputField";
 import CustomCheckboxField from "@/shared/components/controls/input/CustomCheckboxField";
 import { ChoiceWeightsEditorFloatingPanelProps } from "./types";
-import { ChoiceOptionItem } from "@/features/form/types/form-question-config.types";
+import { ChoiceOptionItem } from "@/shared/types/form/form-question-config.types";
 import { omitObject } from "@/shared/utils/object/omit";
 import { OTHER_OPTION_ID } from "@/shared/lib/validation/question-answer-validation";
 import { formatPoints } from "@/shared/utils/points/formatPoints";

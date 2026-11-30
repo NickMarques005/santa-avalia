@@ -1,4 +1,4 @@
-import { PrintableTitleDescription } from "@/features/form/types/form-print.types";
+import { PrintableTitleDescription } from "@/shared/types/form/form-print.types";
 
 export interface PrintableFormTitleDescriptionProps {
   item: PrintableTitleDescription;

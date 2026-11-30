@@ -4,7 +4,7 @@ import styles from "./AllProjectsGrid.module.scss";
 import { AllProjectsGridProps } from "./types";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import PublicProjectCard from "@/features/projects/components/_cards/PublicProjectCard";
-import SkeletonPublicProjectCard from "@/shared/components/feedback/skeleton/card/SkeletonPublicProjectCard";
+import SkeletonPublicProjectCard from "@/features/projects/components/_cards/SkeletonPublicProjectCard";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import PublicRequestErrorState from "@/features/main/components/PublicRequestErrorState";
 import { projectViewPath } from "@/features/main/constants/publicProjectPaths";

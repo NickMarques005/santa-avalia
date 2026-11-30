@@ -1,4 +1,4 @@
-import type { Occurrence } from "@/shared/types/features/period/period.types";
+import type { Occurrence } from "@/shared/types/common/period/period.types";
 import type { OccurrenceTemporalState } from "@/features/events/types/event.live.evaluation.types";
 
 export function computeOccurrenceTemporalState(occurrence: Occurrence, now: Date): OccurrenceTemporalState {

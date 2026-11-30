@@ -23,7 +23,7 @@ import {
   LuUsers,
   LuFileX,
 } from "react-icons/lu";
-import type { ReportFormatType } from "@/features/reports/types/report.types";
+import type { ReportFormatType } from "@/shared/types/report/report.types";
 
 // Cor padrão da aparência — usada quando o evento não define
 // `reports.appearance.primaryColor`. Só pinta a prévia e o seletor: o request

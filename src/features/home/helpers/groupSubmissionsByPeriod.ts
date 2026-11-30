@@ -1,6 +1,6 @@
 import { MONTH_LABELS, WEEKDAY_LABELS } from "@/shared/constants/labels/default-period.labels";
 import { SubmissionRecord, SubmissionChartPoint } from "@/features/evaluations/types/evaluation-submission.types";
-import { TimelinePeriodKey } from "@/shared/types/features/period/period.types";
+import { TimelinePeriodKey } from "@/shared/types/common/period/period.types";
 
 /**
  * Formata dia/mês sem zero à esquerda no mês: "1/11", "15/3"

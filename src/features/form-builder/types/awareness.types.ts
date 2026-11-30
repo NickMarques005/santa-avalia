@@ -1,5 +1,5 @@
 import type { CollaborationActor } from "@/shared/types/collaboration/collaboration.types";
-import type { FormQuestionType } from "@/features/form/types/form-question-config.types";
+import type { FormQuestionType } from "@/shared/types/form/form-question-config.types";
 
 /**
  * Ver `progress/rdns/RDN_-_COLABORACAO_TEMPO_REAL_FORM_BUILDER.md` §3.2 —

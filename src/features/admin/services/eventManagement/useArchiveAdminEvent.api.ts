@@ -6,7 +6,7 @@ import type {
 } from "@tanstack/react-query";
 import type { Response } from "@/shared/types/api/response.types";
 import type { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
-import type { AdminEventItem } from "@/features/events/types/event.item.types";
+import type { AdminEventItem } from "@/shared/types/event/event.item.types";
 
 type Data = Response<AdminEventItem>;
 

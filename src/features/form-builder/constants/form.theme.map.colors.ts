@@ -1,4 +1,4 @@
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
 
 export const FORM_THEME_COLORS: Record<FormThemeColor, string> = {
   blue: '#3b82f6',

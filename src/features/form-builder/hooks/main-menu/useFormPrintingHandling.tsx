@@ -3,7 +3,7 @@ import ReactDOMServer from "react-dom/server";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { printDocument } from "@/shared/utils/print/printDocument";
 import type { PrintResult } from "@/shared/types/print/print.types";
-import type { FormPrintOptions, PrintableForm as PrintableFormType } from "@/features/form/types/form-print.types";
+import type { FormPrintOptions, PrintableForm as PrintableFormType } from "@/shared/types/form/form-print.types";
 import { getPrintableFormStats, preparePrintableData } from "@/shared/utils/print/preparePrintableFormData";
 import { PrintableForm } from "@/shared/components/utility/print/form";
 import { generateFormPrintCSS } from "@/shared/utils/print/generateFormPrintCss";

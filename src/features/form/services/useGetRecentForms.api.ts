@@ -1,6 +1,6 @@
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { MY_FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { RecentFormItemData } from "@/features/form/types/form.item.types";
+import type { RecentFormItemData } from "@/shared/types/form/form.item.types";
 
 interface UseGetRecentFormsArgs {
   limit?: number;

@@ -2,7 +2,7 @@ import React from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import FormControlRow from "@/shared/components/composition/row/CustomControlRow";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
-import { EventSettings } from "@/features/events/types/event.settings.types";
+import { EventSettings } from "@/shared/types/event/event.settings.types";
 import { FaGlobe } from "react-icons/fa6";
 
 const visibilityOptions = [

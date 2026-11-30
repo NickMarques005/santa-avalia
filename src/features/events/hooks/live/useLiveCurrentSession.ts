@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { Occurrence } from "@/shared/types/features/period/period.types";
+import type { Occurrence } from "@/shared/types/common/period/period.types";
 import type { LiveSessionOverview } from "@/features/events/types/event.live.overview.types";
 import { computeLiveSessionOverview } from "@/features/events/helpers/live/computeLiveSessionOverview";
 import { useLiveEventEvaluationGroups } from "./useLiveEventEvaluationGroups";

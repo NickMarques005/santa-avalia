@@ -6,10 +6,10 @@ import { BuilderFormActionContextValue, BuilderFormActionProviderProps } from ".
 import {
   FormQuestionType,
   QuestionValidationConfig,
-} from "@/features/form/types/form-question-config.types";
-import { FormQuestion } from "@/features/form/types/form-content.types";
-import { BuilderItemType } from "@/features/form-builder/types/form-builder-selection.types";
-import { FormSection, SectionEndAction, SectionFlow } from "@/features/form/types/form.types";
+} from "@/shared/types/form/form-question-config.types";
+import { FormQuestion } from "@/shared/types/form/form-content.types";
+import { BuilderItemType } from "@/shared/types/form-builder/form-builder-selection.types";
+import { FormSection, SectionEndAction, SectionFlow } from "@/shared/types/form/form.types";
 import { infoToastService } from "@/resources/toast/infoToastService";
 
 const BuilderFormActionProvider: React.FC<BuilderFormActionProviderProps> = ({ children }) => {

@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { useOverlayPanelToggle } from "@/shared/hooks/toggle/useOverlayPanelToggle";
-import type { RequestData } from "@/features/request/types/request.types";
+import type { RequestData } from "@/shared/types/request/request.types";
 
 interface UseRequestDeleteActionsParams {
   deleteRequest: (id: string) => Promise<unknown>;

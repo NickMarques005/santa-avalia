@@ -13,7 +13,7 @@ import { mergeEventLifecycleEnvelope, type EventDetailQueryData } from "@/featur
 import { buildPublishNotes, getPublishResultsBlock } from "@/features/events/helpers/postEventResults.helper";
 import { eventResultsKey } from "@/features/evaluations/services/evaluationQueryKeys";
 import type { PostEventResultSummary } from "@/features/events/types/event.postEvent.types";
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 import type { EventLiveData } from "@/features/events/types/event.live.types";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";

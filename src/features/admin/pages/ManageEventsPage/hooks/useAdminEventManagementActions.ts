@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useEventArchiveActions } from "./actions/useEventArchiveActions";
 import { useEventTrashActions } from "./actions/useEventTrashActions";
 import { getEventEditPath } from "@/shared/constants/paths/app/event/eventPaths";
-import type { AdminEventItem } from "@/features/events/types/event.item.types";
+import type { AdminEventItem } from "@/shared/types/event/event.item.types";
 import type {
   AdminEventCardActionContext,
   AdminEventMenuAction,

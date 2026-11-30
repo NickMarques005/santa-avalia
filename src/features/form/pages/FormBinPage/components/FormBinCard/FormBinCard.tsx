@@ -5,7 +5,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import DefaultCheckbox from "@/shared/components/controls/input/DefaultCheckbox";
 import IconTile from "@/shared/components/primitives/icon/IconTile";
 import { daysUntilPurge, formatPurgeIn, formatRemovedAgo } from "@/shared/utils/date/formatTrashRetention";
-import type { FormBinItem } from "@/features/form/types/formBin.types";
+import type { FormBinItem } from "@/shared/types/form/formBin.types";
 import styles from "./FormBinCard.module.scss";
 
 // Falta pouco para a purga automática: a faixa fica vermelha

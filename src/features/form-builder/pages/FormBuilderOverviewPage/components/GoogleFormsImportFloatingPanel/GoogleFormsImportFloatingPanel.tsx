@@ -9,7 +9,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import GoogleFormsPickerView from "@/features/form-builder/components/BuilderPanelsGroup/panels/BuilderFormSelectionFloatingPanel/components/views/GoogleFormsView/GoogleFormsPickerView";
 import { useGoogleFormsIntegration } from "@/features/form-builder/hooks/form-selection/useGoogleFormsIntegration";
 import { importGoogleFormsAsDraftsApi } from "@/resources/api/services/forms/googleForms.api";
-import type { GoogleFormImportDraftResult } from "@/features/google-forms/types/google-import.types";
+import type { GoogleFormImportDraftResult } from "@/shared/types/google-forms/google-import.types";
 import styles from "./GoogleFormsImportFloatingPanel.module.scss";
 
 // Mesmo limite do backend (MAX_IMPORT_BATCH em googleFormsIntegration.controller.ts).

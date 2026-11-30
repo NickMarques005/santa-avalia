@@ -1,4 +1,4 @@
-import { AcademicResponsible } from "@/features/disciplines/types/discipline.types";
+import { AcademicResponsible } from "@/shared/types/discipline/discipline.types";
 
 export interface AcademicResponsiblesFieldProps {
   value: AcademicResponsible[];

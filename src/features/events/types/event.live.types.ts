@@ -1,17 +1,17 @@
-import { EventPeriod, Occurrence } from "@/shared/types/features/period/period.types";
-import { EventLocation, EventStatus } from "./event.structure.types";
-import type { EventCompactMember } from "./event.view.types";
+import { EventPeriod, Occurrence } from "@/shared/types/common/period/period.types";
+import { EventLocation, EventStatus } from "../../../shared/types/event/event.structure.types";
+import type { EventCompactMember } from "../../../shared/types/event/event.view.types";
 import type { EventLifecycleInfo } from "./event.lifecycle.types";
-import type { EventCompactResourceBucket } from "./event.compact.resources.types";
-import type { DisciplineItem } from "@/features/disciplines/types/discipline.types";
-import type { CompactProjectViewItemData } from "@/features/projects/types/project.item.types";
+import type { EventCompactResourceBucket } from "../../../shared/types/event/event.compact.resources.types";
+import type { DisciplineItem } from "@/shared/types/discipline/discipline.types";
+import type { CompactProjectViewItemData } from "@/shared/types/project/project.item.types";
 import {
   EventCollaborationSettings,
   EventEvaluationSettings,
   EventNotificationSettings,
   EventReportsSettings,
   EventSubmissionSettings,
-} from "./event.settings.types";
+} from "../../../shared/types/event/event.settings.types";
 
 // Subconjunto de EventSettings relevante para a aba "Configurações" do evento
 // em andamento (RDN Evento em Andamento §5.2) — visibility/roles/registration/

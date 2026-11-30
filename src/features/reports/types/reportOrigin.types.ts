@@ -1,4 +1,4 @@
-import type { EventReportAppearance, ReportContext } from "@/features/reports/types/report.types";
+import type { EventReportAppearance, ReportContext } from "@/shared/types/report/report.types";
 
 // A origem do relatório (um evento ou uma apresentação) já com as regras resolvidas — o painel de geração e a página
 // /criar só leem daqui, sem perguntar o contexto. Monte com `eventReportOrigin` / `presentationReportOrigin`.

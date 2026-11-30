@@ -3,7 +3,7 @@ import { LuClockAlert, LuLock, LuX } from "react-icons/lu";
 import { EVALUATION_RESOURCE_STATUS } from "@/features/evaluations/constants/evaluationResourceStatus.config";
 import { EVALUATION_STATUS_ICON } from "@/features/evaluations/constants/evaluationStatusIcon.config";
 import type { BaseEvaluationItem } from "@/features/evaluations/types/evaluation.item.types";
-import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import type { EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
 import type { ResourceBadgeVariant } from "@/features/events/types/edit/resource/resource-overview.types";
 
 export interface EvaluationBadge {

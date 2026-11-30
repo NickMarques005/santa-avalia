@@ -1,5 +1,5 @@
-import { Discipline, DisciplineComputedFields } from "@/features/disciplines/types/discipline.types";
-import { ProjectGroupMember, ProjectStatus } from "@/features/projects/types/project.types";
+import { Discipline, DisciplineComputedFields } from "@/shared/types/discipline/discipline.types";
+import { ProjectGroupMember, ProjectStatus } from "@/shared/types/project/project.types";
 
 // Item usado na gestão/edição de disciplinas
 export type EditDisciplineItem = Discipline & DisciplineComputedFields;

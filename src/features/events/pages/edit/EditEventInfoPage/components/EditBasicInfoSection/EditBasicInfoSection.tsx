@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./EditBasicInfoSection.module.scss";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import images from "@/shared/utils/ui/images/images";
-import { AcademicEvent } from "@/features/events/types/event.types";
+import { AcademicEvent } from "@/shared/types/event/event.types";
 import { LuInfo } from "react-icons/lu";
 import { MdImage, MdLink } from "react-icons/md";
 import {

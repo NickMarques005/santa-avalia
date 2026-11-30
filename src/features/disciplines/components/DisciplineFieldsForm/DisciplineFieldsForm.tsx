@@ -7,7 +7,7 @@ import FormTextAreaField from "@/shared/components/controls/textarea/FormTextAre
 import ImageUploadField from "@/shared/components/controls/input/ImageUploadField";
 import { useImageHandling } from "@/shared/hooks/ui/image/useImageHandling";
 import AcademicResponsiblesField from "@/features/disciplines/components/AcademicResponsiblesField";
-import { AcademicResponsible } from "@/features/disciplines/types/discipline.types";
+import { AcademicResponsible } from "@/shared/types/discipline/discipline.types";
 import { DisciplineFieldsFormProps } from "./types";
 import styles from "./DisciplineFieldsForm.module.scss";
 

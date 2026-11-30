@@ -5,7 +5,7 @@ import {
   type ProjectPublishReadiness,
 } from "@/features/projects/helpers/computeProjectPublishReadiness.helper";
 import type { SessionFormAssignmentItem } from "@/features/events/types/edit/session/session-assignable-item.types";
-import type { FormStatus } from "@/features/form/types/form.types";
+import type { FormStatus } from "@/shared/types/form/form.types";
 
 interface PublishabilityProject {
   isPublished: boolean;

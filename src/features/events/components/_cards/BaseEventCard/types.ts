@@ -1,4 +1,4 @@
-import { EventStatus } from "@/features/events/types/event.structure.types";
+import { EventStatus } from "@/shared/types/event/event.structure.types";
 
 export interface BaseEventCardData {
   id: string;

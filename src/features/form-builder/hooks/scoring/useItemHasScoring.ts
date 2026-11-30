@@ -1,6 +1,6 @@
 import { useFormBuilderStore } from "@/app/stores/form-builder";
 import { useBuilderScoring } from "@/features/form-builder/contexts/BuilderScoringContext";
-import { isFormQuestion } from "@/features/form/types/form-content.types";
+import { isFormQuestion } from "@/shared/types/form/form-content.types";
 import { canQuestionHaveWeight } from "@/shared/lib/scoring/compability";
 
 // Mesmas condições em que o QuestionWeightFooter renderiza e a questão vale

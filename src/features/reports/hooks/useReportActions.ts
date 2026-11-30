@@ -4,7 +4,7 @@ import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import useDownloadReport from "@/features/reports/services/useDownloadReport.api";
 import useDeleteReport from "@/features/reports/services/useDeleteReport.api";
-import type { ReportItem } from "@/features/reports/types/report.types";
+import type { ReportItem } from "@/shared/types/report/report.types";
 
 type ActionableReport = Pick<ReportItem, "id" | "title" | "status" | "restrictedSelfService">;
 

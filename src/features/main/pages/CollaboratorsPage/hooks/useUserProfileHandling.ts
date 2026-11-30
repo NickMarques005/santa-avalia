@@ -1,6 +1,6 @@
 import useProfileNavigation from "@/shared/hooks/navigation/nav-types/useProfileNavigation";
 import { useCallback, useState } from "react";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 
 export const useUserProfileHandling = () => {
   const { navigateToViewProfile } = useProfileNavigation();

@@ -2,7 +2,7 @@ import {
   isPrintableImage,
   isPrintableQuestion,
   isPrintableTitleDescription,
-} from "@/features/form/types/form-print.types";
+} from "@/shared/types/form/form-print.types";
 import PrintSection from "../../core/PrintSection";
 import { PrintableFormSectionProps } from "./types";
 import PrintableFormImage from "../PrintableFormImage";

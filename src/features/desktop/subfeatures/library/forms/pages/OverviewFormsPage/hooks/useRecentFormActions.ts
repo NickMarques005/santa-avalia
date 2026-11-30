@@ -12,7 +12,7 @@ import { useCreateTemplateFromForm } from "@/features/form/services/useCreateTem
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { CompleteBuildFormPaths } from "@/shared/constants/paths/app/form-builder/buildFormSubPaths";
-import type { RecentFormItemData } from "@/features/form/types/form.item.types";
+import type { RecentFormItemData } from "@/shared/types/form/form.item.types";
 
 function extractErrorMessage(error: unknown, fallback: string): string {
   return error instanceof Error && error.message ? error.message : fallback;

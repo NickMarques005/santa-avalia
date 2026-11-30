@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { BuilderItemType } from "@/features/form-builder/types/form-builder-selection.types";
+import type { BuilderItemType } from "@/shared/types/form-builder/form-builder-selection.types";
 import { BuilderDataAttributes, createBuilderDataAttributes, createImageDataAttributes, createQuestionDataAttributes, createSectionDataAttributes, createTitleDescriptionDataAttributes } from "@/features/form-builder/helpers/builder/builderDataAttributes.helper";
 
 export interface UseBuilderScrollDataAttributesOptions {

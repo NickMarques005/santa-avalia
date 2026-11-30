@@ -1,4 +1,4 @@
-import { AppUser } from "@/features/user/types/user.types";
+import { AppUser } from "@/shared/types/user/user.types";
 import ErrorPaths from "@/shared/constants/paths/errorPaths";
 import AccessPaths from "@/shared/constants/paths/accessPaths";
 

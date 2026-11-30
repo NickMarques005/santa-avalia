@@ -1,5 +1,5 @@
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
-import { FormImageFeature } from "@/features/form/types/form-feature.types";
+import { FormImageFeature } from "@/shared/types/form/form-feature.types";
 import { LuFileText, LuType } from "react-icons/lu";
 
 export type ImageFeatureOption = ActionDropdownOption<FormImageFeature>;

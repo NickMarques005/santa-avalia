@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { useOverlayPanelToggle } from "@/shared/hooks/toggle/useOverlayPanelToggle";
 import { useRequestRejectForm } from "../../../../hooks/useRequestRejectForm";
-import type { RequestData } from "@/features/request/types/request.types";
+import type { RequestData } from "@/shared/types/request/request.types";
 
 interface UseRequestRejectActionsParams {
   rejectRequest: (id: string, reason: string) => Promise<unknown>;

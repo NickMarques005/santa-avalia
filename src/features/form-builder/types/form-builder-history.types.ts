@@ -1,10 +1,10 @@
 import type {
   Form,
   FormSection,
-} from "@/features/form/types/form.types";
-import type { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
-import { HistoryAction } from "../../../shared/types/features/history/history.types";
-import { FormThemeConfig } from "../../form/types/form-theme.types";
+} from "@/shared/types/form/form.types";
+import type { SelectedBuilderItem } from "@/shared/types/form-builder/form-builder-selection.types";
+import { HistoryAction } from "../../../shared/types/common/history/history.types";
+import { FormThemeConfig } from "../../../shared/types/form/form-theme.types";
 
 /// Snapshot completo do Form Builder
 /// Contém todos os dados que podem ser revertidos

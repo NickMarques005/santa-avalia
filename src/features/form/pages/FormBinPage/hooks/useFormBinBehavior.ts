@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchInput } from "@/shared/hooks/controls/useSearchInput";
 import { useRetainedValue } from "@/shared/hooks/data/useRetainedValue";
 import { useFormBinList, useFormBinMutations } from "@/features/form/services/bin/useFormBin.api";
-import type { FormBinItem, FormBinSort } from "@/features/form/types/formBin.types";
+import type { FormBinItem, FormBinSort } from "@/shared/types/form/formBin.types";
 
 const PAGE_SIZE = 12;
 

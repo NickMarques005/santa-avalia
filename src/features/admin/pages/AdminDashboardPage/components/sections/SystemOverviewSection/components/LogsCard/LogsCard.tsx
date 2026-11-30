@@ -6,8 +6,8 @@ import {
   ResponsiveContainer,
   Tooltip as RechartsTooltip,
 } from "recharts";
-import type { SystemMetricItem } from "@/shared/types/features/system/system-overview.types";
-import type { SystemHealthStatus } from "@/shared/types/features/system/system-overview.types";
+import type { SystemMetricItem } from "@/shared/types/common/system/system-overview.types";
+import type { SystemHealthStatus } from "@/shared/types/common/system/system-overview.types";
 import styles from "../../SystemOverviewSection.module.scss";
 import { LOG_STATUS_COLOR } from "@/features/admin/pages/AdminDashboardPage/constants/systemMetrics.config";
 import TrendBadge from "../TrendBadge";

@@ -2,7 +2,7 @@ import React from "react";
 import clsx from "clsx";
 import styles from "./EvaluationStatusPill.module.scss";
 import { evaluationStatusColors } from "@/features/evaluations/constants/evaluationStatusColor.config";
-import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import type { EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
 import {
   STATUS_LABELS,
   overdueLabel,

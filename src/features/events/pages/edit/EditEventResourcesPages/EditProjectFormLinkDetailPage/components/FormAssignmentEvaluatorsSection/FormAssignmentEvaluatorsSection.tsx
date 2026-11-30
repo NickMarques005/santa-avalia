@@ -5,7 +5,7 @@ import ContentSection from "@/shared/components/composition/section/ContentSecti
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
 import BaseList from "@/shared/components/display/list/BaseList";
 import { formatScheduledDateTime } from "@/shared/utils/date/formatDate";
-import type { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evaluator.types";
+import type { FormAssignedEvaluator } from "@/shared/types/form/form-assigned-evaluator.types";
 import styles from "./FormAssignmentEvaluatorsSection.module.scss";
 
 const EVALUATORS_PAGE_SIZE = 6;

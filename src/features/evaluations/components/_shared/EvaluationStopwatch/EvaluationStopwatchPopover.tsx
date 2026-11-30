@@ -8,7 +8,7 @@ import ResourceStatusBadge from "@/shared/components/primitives/badge/ResourceSt
 import type { ResourceStatusTone } from "@/shared/constants/component/resource-status-tone.config";
 import { formatHourFromISOString } from "@/shared/utils/date/formatDate";
 import { formatTimerMs, type useEvaluationTimerClock } from "@/features/evaluations/hooks/useEvaluationTimerClock";
-import type { EvaluationTimer, EvaluationTimerAction } from "@/features/evaluations/types/evaluationTimer.types";
+import type { EvaluationTimer, EvaluationTimerAction } from "@/shared/types/evaluation/evaluationTimer.types";
 // Mesmo painel do popover de status da avaliação do evento (cabeçalho, seções, dígitos e barra).
 import base from "@/features/evaluations/components/_shared/EvaluationStatusPopover/EvaluationStatusPopover.module.scss";
 import styles from "./EvaluationStopwatchPopover.module.scss";

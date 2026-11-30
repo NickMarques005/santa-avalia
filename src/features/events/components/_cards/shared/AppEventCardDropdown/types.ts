@@ -1,7 +1,7 @@
 import { DropdownSize } from "@/shared/types/components/dropdown.types";
 import { ButtonScheme, ButtonVariant } from "@/shared/types/components/toggle.types";
-import { AppEventItem } from "@/features/events/types/event.item.types";
-import { UserData } from "@/features/user/types/user.types";
+import { AppEventItem } from "@/shared/types/event/event.item.types";
+import { UserData } from "@/shared/types/user/user.types";
 import { IconType } from "react-icons";
 import { ControlSize } from "@/shared/types/ui/control.types";
 

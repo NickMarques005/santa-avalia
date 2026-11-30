@@ -8,7 +8,7 @@ import { FormFieldResponseRegistry } from "../../fields/FormFieldResponseRegistr
 import { formQuestionToBuilderConfig } from "@/features/form-builder/types/builder-config.types";
 import ResponseRubricSelectorCard from "../ResponseRubricSelectorCard";
 import ResponseQuestionWeightCard from "../ResponseQuestionWeightCard";
-import { RubricResponseData } from "@/features/form/types/form-scoring-response.types";
+import { RubricResponseData } from "@/shared/types/form/form-scoring-response.types";
 import ResponseValidationInlineContainer from "../../validation/ResponseValidationInlineContainer";
 
 const ResponseQuestionCard: React.FC<ResponseQuestionCardProps> = ({

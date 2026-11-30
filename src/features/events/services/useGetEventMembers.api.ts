@@ -2,7 +2,7 @@ import { useQuery, keepPreviousData, UseQueryResult } from "@tanstack/react-quer
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { EVENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { PaginatedResult } from "@/shared/types/api/pagination.types";
-import type { EventMember } from "@/features/events/types/event.types";
+import type { EventMember } from "@/shared/types/event/event.types";
 import type { UserRole } from "@/shared/types/auth/userRole.types";
 
 export interface UseGetEventMembersParams {

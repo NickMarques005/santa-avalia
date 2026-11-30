@@ -6,7 +6,7 @@
  * Quando um peso muda, os outros se ajustam proporcionalmente
  */
 
-import { WeightItem } from "@/features/form/types/form-scoring.types";
+import { WeightItem } from "@/shared/types/form/form-scoring.types";
 import { omitObject } from "@/shared/utils/object/omit";
 import { allocateProportionally } from "./allocation";
 

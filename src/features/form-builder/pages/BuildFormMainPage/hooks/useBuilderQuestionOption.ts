@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
-import { BuilderQuestionOptionType, SelectedQuestionOption } from "@/features/form-builder/types/form-builder-selection.types";
+import { BuilderQuestionOptionType, SelectedQuestionOption } from "@/shared/types/form-builder/form-builder-selection.types";
 
 interface UseBuilderChoiceOptionProps {
   id: string;

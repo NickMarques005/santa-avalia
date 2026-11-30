@@ -1,7 +1,7 @@
 import React from "react";
 import NotificationController from "@/features/notifications/controller/NotificationController";
 import UserMenuPopover from "@/shared/components/navigation/UserMenuPopover/UserMenuPopover";
-import AwaitingApprovalPopover from "@/shared/components/overlay/popover/AwaitingApprovalPopover";
+import AwaitingApprovalPopover from "@/features/access/components/AwaitingApprovalPopover";
 import { MainOverlaysContainerProps } from "./types";
 
 const MainOverlaysContainer: React.FC<MainOverlaysContainerProps> = ({

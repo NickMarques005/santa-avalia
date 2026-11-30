@@ -3,7 +3,7 @@ import { useFilter } from "@/shared/hooks/controls/useFilter";
 import { useViewToggle } from "@/shared/hooks/controls/useViewToggle";
 import type { RenderViewType } from "@/shared/types/controls/view.types";
 import type { ToggleOption } from "@/shared/types/components/toggle.types";
-import type { EventStatus } from "@/features/events/types/event.structure.types";
+import type { EventStatus } from "@/shared/types/event/event.structure.types";
 import type { AdminEventLifecycleFilter } from "@/features/admin/types/adminEvent.types";
 import { LuGrid2X2, LuList } from "react-icons/lu";
 

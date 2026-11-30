@@ -3,7 +3,7 @@ import { useRequestCreationService } from "@/features/request/hooks/useRequestCr
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { ACCOUNT_VALIDATION_BODY_DEFAULTS } from "@/features/request/constants/defaultRequestBodies";
-import { RequestSubmitStatus } from "@/features/request/types/request.types";
+import { RequestSubmitStatus } from "@/shared/types/request/request.types";
 import { getErrorMessage } from "@/shared/utils/error/getErrorMessage";
 
 interface UseAccountValidationRequestReturn {

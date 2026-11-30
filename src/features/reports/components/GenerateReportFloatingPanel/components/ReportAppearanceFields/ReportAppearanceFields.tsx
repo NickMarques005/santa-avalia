@@ -17,7 +17,7 @@ import type {
   EventReportAppearance,
   ReportAppearance,
   ReportFormatType,
-} from "@/features/reports/types/report.types";
+} from "@/shared/types/report/report.types";
 
 interface ReportAppearanceFieldsProps {
   format: ReportFormatType;

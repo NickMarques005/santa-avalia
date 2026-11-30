@@ -2,7 +2,7 @@ import {
   CalendarEventItem,
   MyEventItem,
   MyEventsAwaitingDateMeta,
-} from "@/features/events/types/event.item.types";
+} from "@/shared/types/event/event.item.types";
 
 export interface MyEventsCalendarProps {
   calendarEvents: CalendarEventItem[];

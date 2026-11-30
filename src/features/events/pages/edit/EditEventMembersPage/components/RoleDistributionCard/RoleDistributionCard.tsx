@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import styles from "./RoleDistributionCard.module.scss";
-import { EventMember } from "@/features/events/types/event.types";
+import { EventMember } from "@/shared/types/event/event.types";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 import FloatingChartTooltip from "@/shared/components/display/chart/FloatingChartTooltip";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";

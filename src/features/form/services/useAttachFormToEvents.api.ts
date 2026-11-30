@@ -1,8 +1,8 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { MY_FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { FormOverviewItem } from "@/features/form/types/form.item.types";
-import type { AttachFormToEventsDto } from "@/features/form/types/form.dto.types";
+import type { FormOverviewItem } from "@/shared/types/form/form.item.types";
+import type { AttachFormToEventsDto } from "@/shared/types/form/form.dto.types";
 
 export interface AttachFormToEventsVars {
   formId: string;

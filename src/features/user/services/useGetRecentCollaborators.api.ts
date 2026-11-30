@@ -1,7 +1,7 @@
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { usePublicQueryScope } from "@/shared/hooks/api/usePublicQueryScope";
 import { USER_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 import type { Response } from "@/shared/types/api/response.types";
 
 // GET user/collaborators/recent — lista PÚBLICA: quem entrou há pouco em eventos públicos (máx. 30). Para quem está

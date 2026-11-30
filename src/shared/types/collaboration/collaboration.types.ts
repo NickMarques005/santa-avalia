@@ -1,4 +1,4 @@
-import type { EventCompactMember } from "@/features/events/types/event.view.types";
+import type { EventCompactMember } from "@/shared/types/event/event.view.types";
 
 // Sinal efêmero (não persistido) de "quem está mexendo em quê agora", genérico
 // por domínio (`sessions`, `resources`, `members`, `settings`...) — núcleo

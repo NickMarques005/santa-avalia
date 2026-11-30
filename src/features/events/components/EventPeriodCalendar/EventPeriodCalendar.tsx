@@ -30,7 +30,7 @@ import {
 } from "react-icons/tb";
 import { MdChevronLeft, MdChevronRight } from "react-icons/md";
 import styles from "./EventPeriodCalendar.module.scss";
-import { EventPeriod } from "@/shared/types/features/period/period.types";
+import { EventPeriod } from "@/shared/types/common/period/period.types";
 import {
   getPeriodSlotColor,
   getPeriodSlotDates,

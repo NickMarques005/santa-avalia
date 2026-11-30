@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { TimelinePeriodKey } from "@/shared/types/features/period/period.types";
+import { TimelinePeriodKey } from "@/shared/types/common/period/period.types";
 import { SubmissionChartPoint } from "@/features/evaluations/types/evaluation-submission.types";
 import { PERIOD_TOTAL_LABEL } from "@/features/home/constants/timelinePeriodOptions";
 import { useGetAdminEvaluationsTimeline } from "@/features/admin/services/dashboard/adminDashboard.api";

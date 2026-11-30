@@ -1,7 +1,7 @@
 import type { ReportConfig } from "@/features/reports/hooks/useReportConfigDraft";
 import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
 import type { ReportTemplate } from "@/features/templates/types/template-report.types";
-import type { ReportItem } from "@/features/reports/types/report.types";
+import type { ReportItem } from "@/shared/types/report/report.types";
 
 const TOP_N_BLOCK_ID = "top_n_highlight";
 

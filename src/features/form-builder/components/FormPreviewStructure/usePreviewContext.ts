@@ -3,9 +3,9 @@ import {
   FormResponses,
   QuestionNavigationConfig,
   SectionNavigationConfig,
-} from "@/features/form/types/form.response.types";
-import { FormSection } from "@/features/form/types/form.types";
-import { FormScoreResult } from "@/features/form/types/form-scoring-response.types";
+} from "@/shared/types/form/form.response.types";
+import { FormSection } from "@/shared/types/form/form.types";
+import { FormScoreResult } from "@/shared/types/form/form-scoring-response.types";
 
 /**
  * Context passado pelo FormPreviewContent via Outlet

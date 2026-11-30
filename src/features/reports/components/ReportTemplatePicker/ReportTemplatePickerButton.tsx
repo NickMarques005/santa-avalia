@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { LuLibrary } from "react-icons/lu";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
-import type { ReportContext } from "@/features/reports/types/report.types";
+import type { ReportContext } from "@/shared/types/report/report.types";
 import ReportTemplatePickerPanel from "./ReportTemplatePickerPanel";
 
 interface ReportTemplatePickerButtonProps {

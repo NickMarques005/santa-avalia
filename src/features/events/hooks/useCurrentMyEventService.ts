@@ -2,7 +2,7 @@
 import { useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { findEventInQueryCacheSync } from "@/features/events/services/helpers/findEventInQueryCacheSync.helper.api";
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 import { useGetEventById } from "@/features/events/services/useGetMyEventById.api";
 
 /**

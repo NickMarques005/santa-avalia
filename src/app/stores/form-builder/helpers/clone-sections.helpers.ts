@@ -1,7 +1,7 @@
 import { nanoid } from "nanoid";
-import type { FormSection, SectionAction } from "@/features/form/types/form.types";
-import type { VisibilityRule } from "@/features/form/types/form-question-config.types";
-import { isFormQuestion } from "@/features/form/types/form-content.types";
+import type { FormSection, SectionAction } from "@/shared/types/form/form.types";
+import type { VisibilityRule } from "@/shared/types/form/form-question-config.types";
+import { isFormQuestion } from "@/shared/types/form/form-content.types";
 
 // Troca as perguntas de origem das condições pelos ids novos; o que não está no mapa fica como está.
 export const remapVisibilityRule = (rule: VisibilityRule, questionIds: Map<string, string>): VisibilityRule => {

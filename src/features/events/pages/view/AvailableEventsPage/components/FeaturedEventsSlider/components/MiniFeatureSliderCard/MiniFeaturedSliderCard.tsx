@@ -1,11 +1,11 @@
-import { isEventFinished } from "@/features/events/types/event.structure.types";
+import { isEventFinished } from "@/shared/types/event/event.structure.types";
 import { LuMapPin, LuFolder, LuUsers } from "react-icons/lu";
 import { FaStar } from "react-icons/fa";
 import MuiTooltip from "@/shared/mui/components/tooltip/MuiTooltip";
 import styles from "./MiniFeaturedSliderCard.module.scss";
 import { formatDay, formatMonthShort } from "@/shared/utils/date/formatDate";
 import type { MiniFeaturedSliderCardProps } from "./types";
-import type { FeaturedEventItem } from "@/features/events/types/event.item.types";
+import type { FeaturedEventItem } from "@/shared/types/event/event.item.types";
 import images from "@/shared/utils/ui/images/images";
 import clsx from "clsx";
 

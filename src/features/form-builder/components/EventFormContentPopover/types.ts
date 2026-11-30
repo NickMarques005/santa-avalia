@@ -1,4 +1,4 @@
-import { FormStatus } from "@/features/form/types/form.types";
+import { FormStatus } from "@/shared/types/form/form.types";
 import type { CollaborationActor } from "@/shared/types/collaboration/collaboration.types";
 import type { FormPopoverProjectItem } from "@/features/form-builder/hooks/ui/useFormInfoPopovers";
 import { Placement } from "@floating-ui/react";

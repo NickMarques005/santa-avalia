@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
-import { FormWithSections } from "@/features/form-builder/types/form-builder-import.types";
-import { FormContent } from "@/features/form/types/form-content.types";
+import { FormWithSections } from "@/shared/types/form-builder/form-builder-import.types";
+import { FormContent } from "@/shared/types/form/form-content.types";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import {
   MappedFormImportableItem,

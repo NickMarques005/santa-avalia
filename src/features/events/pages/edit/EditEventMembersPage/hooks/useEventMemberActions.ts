@@ -8,7 +8,7 @@ import useRemoveEventMember from "@/features/events/services/useRemoveEventMembe
 import useSetEventOrganizer from "@/features/events/services/useSetEventOrganizer.api";
 import useRemoveEventOrganizer from "@/features/events/services/useRemoveEventOrganizer.api";
 import useLeaveEvent from "@/features/events/services/useLeaveEvent.api";
-import type { EventMember } from "@/features/events/types/event.types";
+import type { EventMember } from "@/shared/types/event/event.types";
 
 export interface UseEventMemberActionsParams {
   eventId: string | null;

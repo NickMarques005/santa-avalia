@@ -1,6 +1,6 @@
 // src/features/desktop/.../PeriodSection/hooks/useSlotControls.ts
 import { useCallback } from "react";
-import { EventPeriodSlot } from "@/shared/types/features/period/period.types";
+import { EventPeriodSlot } from "@/shared/types/common/period/period.types";
 import { useSlotCompactState } from "./useSlotCompactState";
 
 interface UseSlotControlsArgs {

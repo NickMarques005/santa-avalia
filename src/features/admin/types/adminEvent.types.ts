@@ -1,5 +1,5 @@
-import type { AdminEventItem } from "@/features/events/types/event.item.types";
-import type { EventStatus } from "@/features/events/types/event.structure.types";
+import type { AdminEventItem } from "@/shared/types/event/event.item.types";
+import type { EventStatus } from "@/shared/types/event/event.structure.types";
 
 // Lifecycle (gestão administrativa)
 

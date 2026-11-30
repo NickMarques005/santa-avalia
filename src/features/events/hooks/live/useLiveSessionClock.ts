@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import useEventCountdown from "@/features/events/hooks/useEventCountdown";
-import type { Occurrence } from "@/shared/types/features/period/period.types";
+import type { Occurrence } from "@/shared/types/common/period/period.types";
 
 // Relógio da sessão ao vivo: tempo restante até `endsAt` (tick por segundo) e
 // a fração já decorrida (0 → 1) pra posicionar o marcador "agora" na barra.

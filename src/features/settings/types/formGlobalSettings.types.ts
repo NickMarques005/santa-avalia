@@ -1,5 +1,5 @@
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
-import { ScoringMode } from "@/features/form/types/form-scoring.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
+import { ScoringMode } from "@/shared/types/form/form-scoring.types";
 export type FormSessionOnExit = "ask" | "keep" | "close";
 
 /** Preferências globais do usuário para o Form Builder — auto-provisionadas com defaults no backend na primeira leitura. */

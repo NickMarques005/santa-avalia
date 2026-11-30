@@ -6,7 +6,7 @@ import {
   LuPresentation,
 } from "react-icons/lu";
 import { IconType } from "react-icons";
-import { ReportType } from "../types/report.types";
+import { ReportType } from "../../../shared/types/report/report.types";
 
 export interface ReportTypeConfig {
   label: string;

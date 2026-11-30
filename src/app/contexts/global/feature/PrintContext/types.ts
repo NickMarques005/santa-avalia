@@ -1,4 +1,4 @@
-import { FormPrintOptions } from "@/features/form/types/form-print.types";
+import { FormPrintOptions } from "@/shared/types/form/form-print.types";
 import { PrintDocumentType, PrintState, PrintStatus } from "@/shared/types/print/print.types";
 import { ReactNode } from "react";
 

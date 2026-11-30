@@ -4,7 +4,7 @@ import styles from "./SlotRow.module.scss";
 import WeekdayPicker from "../WeekdayPicker";
 import { SlotRowProps } from "./types";
 import { FormControl, InputLabel, Select, MenuItem } from "@mui/material";
-import { EventPeriodSlot } from "@/shared/types/features/period/period.types";
+import { EventPeriodSlot } from "@/shared/types/common/period/period.types";
 import { EventPeriodFormFields } from "../../types";
 import { formatDate_ddMMyyyy } from "@/shared/utils/date/formatDate";
 import {

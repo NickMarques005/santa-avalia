@@ -3,7 +3,7 @@ import AnswerValidationFeature from "./AnswerValidationFeature";
 import { useFormContentFeature } from "@/features/form-builder/contexts/FormContentFeatureContext";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
 import type { BuilderQuestionConfig } from "@/features/form-builder/types/builder-config.types";
-import type { QuestionValidationConfig } from "@/features/form/types/form-question-config.types";
+import type { QuestionValidationConfig } from "@/shared/types/form/form-question-config.types";
 
 interface QuestionValidationSlotProps {
   sectionId: string;

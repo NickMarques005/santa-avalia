@@ -1,6 +1,6 @@
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { EVENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import { EventViewData } from "@/features/events/types/event.view.types";
+import { EventViewData } from "@/shared/types/event/event.view.types";
 import type { UseQueryResult } from "@tanstack/react-query";
 
 interface EventViewApiResponse {

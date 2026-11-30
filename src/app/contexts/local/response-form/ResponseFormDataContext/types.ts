@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { FormResponses, QuestionResponseValue } from "@/features/form/types/form.response.types";
+import { FormResponses, QuestionResponseValue } from "@/shared/types/form/form.response.types";
 
 export interface ResponseFormDataContextValue {
   responses: FormResponses;

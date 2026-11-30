@@ -4,7 +4,7 @@ import HomeCardSection from "@/shared/components/layout/dashboard/DashboardCardS
 import styles from "./RecentlyEditedEventSection.module.scss";
 import EditedEventCard from "./components/EditedEventCard";
 import BaseGrid from "@/shared/components/display/grid/BaseGrid";
-import { RecentlyEditedEventItem } from "@/features/events/types/event.item.types";
+import { RecentlyEditedEventItem } from "@/shared/types/event/event.item.types";
 import { useRecentlyEditedEvents } from "@/features/home/services/homeInsights.api";
 
 interface RecentlyEditedEventsSectionProps {

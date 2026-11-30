@@ -6,7 +6,7 @@ import BuilderQuestionFieldInlineImage from "../BuilderQuestionInlineImage";
 import { useFormBuilderCollapse } from "@/features/form-builder/contexts/FormBuilderCollapseContext";
 import { InlineImageData } from "@/shared/types/image/inline-image.types";
 import { BuilderQuestionFieldWrapperProps } from "./types";
-import { FormQuestionType } from "@/features/form/types/form-question-config.types";
+import { FormQuestionType } from "@/shared/types/form/form-question-config.types";
 import { UIHorizontalAlignment } from "@/shared/types/ui/placement.types";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
 import { useBuilderDnd } from "@/features/form-builder/contexts/BuilderDndContext";

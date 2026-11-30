@@ -1,8 +1,8 @@
-import type { EventMember } from "@/features/events/types/event.types";
+import type { EventMember } from "@/shared/types/event/event.types";
 import type {
   EventPermissionKey,
   EventRolePermissionsMap,
-} from "@/features/events/types/event.permissions.types";
+} from "@/shared/types/event/event.permissions.types";
 
 export interface EventMemberSearchFieldProps {
   eventId: string | null;

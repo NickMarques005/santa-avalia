@@ -5,7 +5,7 @@ import {
   DailySlot,
   SingleSlot,
   EventPeriodSlot,
-} from "@/shared/types/features/period/period.types";
+} from "@/shared/types/common/period/period.types";
 import { EventPeriodFormFields } from "../types";
 
 export function usePeriodSlotsBehavior() {

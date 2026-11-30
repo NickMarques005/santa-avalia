@@ -20,7 +20,7 @@ import {
 import { useAdminSidebar } from "@/features/admin/contexts/AdminSidebarContext";
 import useAdminToggleBehavior from "../hooks/useAdminToggleBehavior";
 import AdminSidebar from "@/features/admin/components/AdminSidebar/AdminSidebar";
-import MobileAdminHeader from "@/shared/components/navigation/header/MobileAdminHeader";
+import MobileAdminHeader from "@/features/app/components/headers/MobileAdminHeader";
 import {
   AccountInfo,
   HeaderBadgesMeta,

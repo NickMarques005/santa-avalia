@@ -3,7 +3,7 @@ import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { Response } from "@/shared/types/api/response.types";
 import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
-import type { CreateEventFormFromTemplateDto } from "@/features/form/types/form.dto.types";
+import type { CreateEventFormFromTemplateDto } from "@/shared/types/form/form.dto.types";
 
 export interface CreateEventFormFromTemplateVars {
   eventId: string;

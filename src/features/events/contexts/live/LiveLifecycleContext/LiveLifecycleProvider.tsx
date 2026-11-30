@@ -26,7 +26,7 @@ import { LIFECYCLE_REASON_MIN_LENGTH } from "@/features/events/constants/liveLif
 import LiveExtendEventFields from "@/features/events/components/LiveExtendEventFields";
 import LivePendingEvaluationsSummary from "@/features/events/components/LivePendingEvaluationsSummary";
 import LiveCloseEventPreview from "@/features/events/components/LiveCloseEventPreview";
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 import type {
   EventLifecycleActions,
   EventPendingEvaluationsSummary,

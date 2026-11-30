@@ -11,7 +11,7 @@ import {
   LuPencil,
   LuClock,
 } from "react-icons/lu";
-import { CalendarEventItem } from "@/features/events/types/event.item.types";
+import { CalendarEventItem } from "@/shared/types/event/event.item.types";
 import styles from "./MyEventsCalendar.module.scss";
 import CalendarEventPreview from "./components/CalendarEventPreview";
 import { MyEventsCalendarProps } from "./types";

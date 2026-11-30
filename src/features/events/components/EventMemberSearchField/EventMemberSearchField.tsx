@@ -4,7 +4,7 @@ import SearchMemberOptionCard from "@/features/user/components/_cards/SearchMemb
 import BaseList from "@/shared/components/display/list/BaseList";
 import { useGetEventMembers } from "@/features/events/services/useGetEventMembers.api";
 import { getEffectiveEventPermission } from "@/shared/utils/permissions/getEffectiveEventPermission";
-import type { EventRole } from "@/features/events/types/event.structure.types";
+import type { EventRole } from "@/shared/types/event/event.structure.types";
 import { EventMemberSearchFieldProps } from "./types";
 import styles from "./EventMemberSearchField.module.scss";
 

@@ -7,7 +7,7 @@ import BasePillsList from "@/shared/components/display/list/BasePillsList/BasePi
 import { usePublicEventDetails } from "../../contexts/PublicEventDetailsContext";
 import { eventTabPath } from "../../constants/publicEventPaths";
 import sectionStyles from "../../styles/section-header.module.scss";
-import { DisciplineItem } from "@/features/disciplines/types/discipline.types";
+import { DisciplineItem } from "@/shared/types/discipline/discipline.types";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import {
   ClickCardTrigger,

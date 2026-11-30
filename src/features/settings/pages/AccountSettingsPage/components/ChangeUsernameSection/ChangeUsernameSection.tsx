@@ -1,6 +1,6 @@
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { FC } from "react";
-import { UserData } from "@/features/user/types/user.types";
+import { UserData } from "@/shared/types/user/user.types";
 import SettingsForm from "@/features/settings/components/SettingsForm";
 import SettingsFormGroup from "@/features/settings/components/SettingsFormGroup";
 import FormInputField from "@/shared/components/controls/input/FormInputField";

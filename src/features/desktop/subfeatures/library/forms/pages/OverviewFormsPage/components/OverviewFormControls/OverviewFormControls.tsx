@@ -23,8 +23,8 @@ import type {
 } from "@/shared/types/controls/control.types";
 import styles from "./OverviewFormControls.module.scss";
 import { formOverviewSorterOptions, FormOverviewSortValue, FormStatusFilterValue, FormsTabType } from "@/features/form/constants/formOverview.constants";
-import type { FormStatus } from "@/features/form/types/form.types";
-import type { MyFormsCounts } from "@/features/form/types/form.item.types";
+import type { FormStatus } from "@/shared/types/form/form.types";
+import type { MyFormsCounts } from "@/shared/types/form/form.item.types";
 import OverviewFormTypeToggle from "../OverviewFormTypeToggle";
 import FormsStatusTabs from "../FormsStatusTabs";
 import { MdSort } from "react-icons/md";

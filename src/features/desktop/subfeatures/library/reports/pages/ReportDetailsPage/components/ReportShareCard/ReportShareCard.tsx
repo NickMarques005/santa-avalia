@@ -10,7 +10,7 @@ import { formatScheduledDateTime } from "@/shared/utils/date/formatDate";
 import { canShareReport } from "@/features/reports/hooks/useReportActions";
 import useRevokeReportShareLink from "@/features/reports/services/useRevokeReportShareLink.api";
 import type { ReportShareItem } from "@/features/reports/services/useListReportShares.api";
-import type { ReportItem, ReportShareStatus } from "@/features/reports/types/report.types";
+import type { ReportItem, ReportShareStatus } from "@/shared/types/report/report.types";
 
 const MAX_VISIBLE_LINKS = 4;
 

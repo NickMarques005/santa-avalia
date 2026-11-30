@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useGenerateReportPanel } from "@/app/contexts/global/app/report/GenerateReportPanelContext";
-import type { ReportType } from "@/features/reports/types/report.types";
+import type { ReportType } from "@/shared/types/report/report.types";
 import type { ReportOriginSource } from "@/features/reports/types/reportOrigin.types";
 import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
 

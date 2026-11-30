@@ -1,6 +1,6 @@
 import { lazy } from "react";
 import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
-import { EvaluationsPaths } from "@/features/evaluations/constants/evaluationPaths";
+import { EvaluationsPaths } from "@/shared/constants/paths/evaluationPaths";
 import { RouteObject } from "react-router-dom";
 import EvaluationEventSyncLayout from "@/app/router/route-components/EvaluationEventSyncLayout";
 

@@ -11,7 +11,7 @@ import {
   DEFAULT_QUESTION_WEIGHT,
   GridWeightConfig,
   WeightItem,
-} from "@/features/form/types/form-scoring.types";
+} from "@/shared/types/form/form-scoring.types";
 import {
   calculateQuestionMaxPoints,
   calculateSectionMaxPoints,
@@ -19,8 +19,8 @@ import {
 } from "@/shared/lib/scoring/calculations";
 import { validateFormScoring } from "@/shared/lib/scoring/validation";
 import { withEffectiveScoring } from "@/shared/lib/scoring/sync";
-import { isFormQuestion } from "@/features/form/types/form-content.types";
-import type { FormQuestion } from "@/features/form/types/form-content.types";
+import { isFormQuestion } from "@/shared/types/form/form-content.types";
+import type { FormQuestion } from "@/shared/types/form/form-content.types";
 import {
   distributeEnabledSectionWeights,
   distributeSectionQuestionWeights,
@@ -41,7 +41,7 @@ import { getQuestionScoringType } from "@/shared/lib/scoring/compability";
 import {
   questionHasChoiceWeights,
   questionHasGridWeights,
-} from "@/features/form/types/form-question-config.types";
+} from "@/shared/types/form/form-question-config.types";
 import { omitObject } from "@/shared/utils/object/omit";
 
 const initialState: ScoringSlice = {

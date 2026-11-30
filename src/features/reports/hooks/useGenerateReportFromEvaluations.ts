@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from "react";
 import { useInfoToast } from "@/shared/hooks/toast/useInfoToast";
 import { useGetEventById } from "@/features/events/services/useGetMyEventById.api";
-import { isEventFinished } from "@/features/events/types/event.structure.types";
+import { isEventFinished } from "@/shared/types/event/event.structure.types";
 import { useOpenGenerateReport } from "@/features/reports/hooks/useOpenGenerateReport";
 import { eventReportOrigin } from "@/features/reports/helpers/reportOrigin.helpers";
 

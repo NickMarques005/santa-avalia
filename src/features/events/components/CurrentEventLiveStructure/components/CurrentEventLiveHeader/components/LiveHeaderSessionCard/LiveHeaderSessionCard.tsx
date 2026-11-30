@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 import clsx from "clsx";
 import { TbChevronDown, TbPresentation } from "react-icons/tb";
 import { formatLiveTimeRange } from "@/features/events/helpers/live/formatLiveClock";
-import type { Occurrence } from "@/shared/types/features/period/period.types";
+import type { Occurrence } from "@/shared/types/common/period/period.types";
 import type { LiveSessionOverview } from "@/features/events/types/event.live.overview.types";
 import LiveHeaderSessionPopover from "../LiveHeaderSessionPopover/LiveHeaderSessionPopover";
 import styles from "./LiveHeaderSessionCard.module.scss";

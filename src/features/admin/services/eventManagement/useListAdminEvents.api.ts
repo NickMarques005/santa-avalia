@@ -6,8 +6,8 @@ import {
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { ADMIN_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { PaginatedResult } from "@/shared/types/api/pagination.types";
-import type { AdminEventItem } from "@/features/events/types/event.item.types";
-import type { EventStatus } from "@/features/events/types/event.structure.types";
+import type { AdminEventItem } from "@/shared/types/event/event.item.types";
+import type { EventStatus } from "@/shared/types/event/event.structure.types";
 import type { AdminEventLifecycleFilter } from "@/features/admin/types/adminEvent.types";
 
 export interface UseListAdminEventsParams {

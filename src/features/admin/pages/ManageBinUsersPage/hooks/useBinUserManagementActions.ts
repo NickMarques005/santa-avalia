@@ -3,7 +3,7 @@ import { useOverlayPanelToggle } from "@/shared/hooks/toggle/useOverlayPanelTogg
 import { useExportPanel } from "@/features/export/hooks/useExportPanel";
 import { useBinRestoreActions } from "./actions/useBinRestoreActions";
 import { useBinDeleteActions } from "./actions/useBinDeleteActions";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 import type { UserExportFormat } from "@/features/export/hooks/useUsersExport";
 
 export interface UseBinUserManagementActionsParams {

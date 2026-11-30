@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import BuilderChoiceOption from "../BuilderChoiceOption";
 import { ChoiceLeadingType } from "../BuilderChoiceOption/types";
 import { OTHER_DEFAULT_LABEL } from "@/features/form/constants/otherOption.constants";
-import { QuestionOptionsConfig } from "@/features/form/types/form-question-config.types";
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { QuestionOptionsConfig } from "@/shared/types/form/form-question-config.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
 
 /** Liga/desliga o "Outro"; desligar descarta também o rótulo e o peso dele. */
 export const setAllowOther = (

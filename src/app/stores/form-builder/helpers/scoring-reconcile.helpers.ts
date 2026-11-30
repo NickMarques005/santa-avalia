@@ -1,5 +1,5 @@
 import type { FormBuilderStore } from "../types";
-import type { FormSection } from "@/features/form/types/form.types";
+import type { FormSection } from "@/shared/types/form/form.types";
 import { reconcileScoringAfterStructureChange } from "@/shared/lib/scoring/distribution";
 import { syncSectionsWeightUpdatedToYDoc } from "../middlewares/yjsSync.middleware";
 import { getFormSettingsMaxScore } from "./form-query.helpers";

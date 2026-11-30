@@ -1,4 +1,4 @@
-import { PrintableImage } from "@/features/form/types/form-print.types";
+import { PrintableImage } from "@/shared/types/form/form-print.types";
 
 export interface PrintableFormImageProps {
   item: PrintableImage;

@@ -1,6 +1,6 @@
 import React, { useRef, useMemo } from "react";
 import { Outlet, useMatch } from "react-router-dom";
-import MainHeader from "@/shared/components/navigation/header/MainHeader";
+import MainHeader from "@/features/app/components/headers/MainHeader";
 import MainPageFooter from "@/shared/components/navigation/footer/MainPageFooter";
 import AccountMenuPopover from "@/shared/components/overlay/popover/AccountMenuPopover";
 import AuthNavigationDrawer from "@/shared/components/overlay/drawer/AuthNavigationDrawer";

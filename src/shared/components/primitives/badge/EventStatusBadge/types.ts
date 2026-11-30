@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import { EventStatus } from "@/features/events/types/event.structure.types";
+import { EventStatus } from "@/shared/types/event/event.structure.types";
 export interface EventStatusBadgeProps {
   status: EventStatus;
   isPublished?: boolean;

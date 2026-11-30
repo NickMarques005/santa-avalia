@@ -9,7 +9,7 @@ import {
   mergeEventLifecycleEnvelope,
   type EventDetailQueryData,
 } from "@/features/events/helpers/mergeEventInfoIntoCache";
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 
 export interface UsePublishEventServiceParams {
   id: string;

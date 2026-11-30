@@ -9,7 +9,7 @@ import { RiEarthLine } from "react-icons/ri";
 import { formatPeriodLabel } from "@/shared/utils/date/formatDate";
 import { getEventStatusDisplay } from "@/features/events/helpers/eventStatusDisplay";
 import { getScheduledEndAt } from "@/features/events/helpers/getScheduledEndAt.helper";
-import type { EventStatus } from "@/features/events/types/event.structure.types";
+import type { EventStatus } from "@/shared/types/event/event.structure.types";
 
 // "às 17:00" no mesmo dia; "em 28/11 às 17:00" quando termina em outro dia.
 const formatEndLabel = (iso: string | null): string | null => {

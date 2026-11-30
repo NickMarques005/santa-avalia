@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { useOverlayPanelToggle } from "@/shared/hooks/toggle/useOverlayPanelToggle";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
-import type { AdminEventItem } from "@/features/events/types/event.item.types";
+import type { AdminEventItem } from "@/shared/types/event/event.item.types";
 
 interface UseEventRestoreActionsParams {
   restoreEvent: (id: string) => Promise<unknown>;

@@ -19,7 +19,7 @@ import { normalizeProfileAbout } from "@/features/profile/helpers/profile.normal
 import ContentContainer from "@/shared/components/layout/ContentContainer";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import AddUserToEventFloatingPanel from "@/features/events/components/AddUserToEventFloatingPanel";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 
 const ViewedProfilePage: React.FC = () => {
   const { raw, decodedUsername, needsAtPrefix } = useViewedProfileRouteParam();

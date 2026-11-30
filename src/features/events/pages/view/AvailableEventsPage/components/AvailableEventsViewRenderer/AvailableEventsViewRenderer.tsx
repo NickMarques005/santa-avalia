@@ -5,7 +5,7 @@ import SkeletonAppEventGridCard from "@/shared/components/feedback/skeleton/card
 import SkeletonAppEventListCard from "@/shared/components/feedback/skeleton/card/event/SkeletonAppEventListCard";
 import SkeletonMobileAppEventListCard from "@/shared/components/feedback/skeleton/card/event/SkeletonMobileAppEventListCard";
 import { useUser } from "@/app/contexts/global/user/UserContext";
-import type { AppEventItem } from "@/features/events/types/event.item.types";
+import type { AppEventItem } from "@/shared/types/event/event.item.types";
 import type { AvailableEventsViewRendererProps } from "./types";
 import styles from "./AvailableEventsViewRenderer.module.scss";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";

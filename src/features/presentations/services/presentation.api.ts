@@ -1,4 +1,4 @@
-import type { EvaluationTimer, EvaluationTimerAction } from "@/features/evaluations/types/evaluationTimer.types";
+import type { EvaluationTimer, EvaluationTimerAction } from "@/shared/types/evaluation/evaluationTimer.types";
 import { useCallback } from "react";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { fetchPagination } from "@/resources/api/FetchPagination";
@@ -33,7 +33,7 @@ import type {
 import { evaluationDetailKey } from "@/features/evaluations/services/evaluationQueryKeys";
 import type { EvaluationDetailBundle } from "@/features/evaluations/types/evaluation.detail.types";
 import { fullApiServerUrl } from "@/shared/constants/url/server/ServerUrl";
-import type { DynamicImage } from "@/shared/types/features/image/image.types";
+import type { DynamicImage } from "@/shared/types/common/image/image.types";
 
 // =================================
 // QUERY KEYS

@@ -1,5 +1,5 @@
-import { FormQuestionType } from "@/features/form/types/form-question-config.types";
-import { QuestionScoringType } from "@/features/form/types/form-scoring.types";
+import { FormQuestionType } from "@/shared/types/form/form-question-config.types";
+import { QuestionScoringType } from "@/shared/types/form/form-scoring.types";
 
 // Mapeamento de tipos de questão para tipos de scoring
 export const QUESTION_SCORING_TYPE_MAP: Record<

@@ -1,8 +1,8 @@
 import { UserRole } from "@/shared/types/auth/userRole.types";
-import type { AppUser } from "@/features/user/types/user.types";
-import type { AcademicEvent } from "@/features/events/types/event.types";
-import { EventRole } from "@/features/events/types/event.structure.types";
-import { EDITABLE_ROLE_KEYS } from "@/features/events/constants/eventRolePermissions";
+import type { AppUser } from "@/shared/types/user/user.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
+import { EventRole } from "@/shared/types/event/event.structure.types";
+import { EDITABLE_ROLE_KEYS } from "@/shared/constants/permissions/eventRolePermissions";
 
 /* Roles autorizadas a serem organizadores */
 export const ORGANIZER_ALLOWED_ROLES: UserRole[] = ["gerente", "administrador"];

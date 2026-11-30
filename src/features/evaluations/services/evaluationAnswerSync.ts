@@ -1,4 +1,4 @@
-import type { EvaluationAnswer } from "@/features/evaluations/types/evaluation.types";
+import type { EvaluationAnswer } from "@/shared/types/evaluation/evaluation.types";
 import { answeredQuestionIds } from "@/features/evaluations/helpers/evaluationAnswers.helpers";
 
 // Perguntas que o SERVIDOR já tem respondidas, por avaliação — o autosave/envio usa para mandar `answer: null` nas que o

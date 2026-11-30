@@ -7,7 +7,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import IconTile from "@/shared/components/primitives/icon/IconTile";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import useEvaluationNavigation from "@/shared/hooks/navigation/nav-types/useEvaluationNavigation";
-import { CompleteEvaluationsPaths } from "@/features/evaluations/constants/evaluationPaths";
+import { CompleteEvaluationsPaths } from "@/shared/constants/paths/evaluationPaths";
 import { resourceStatusToneColors } from "@/shared/constants/component/resource-status-tone.config";
 import {
   EVALUATION_JOURNEY,

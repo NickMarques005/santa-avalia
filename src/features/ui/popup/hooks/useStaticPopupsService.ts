@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { UserData } from "@/features/user/types/user.types";
+import { UserData } from "@/shared/types/user/user.types";
 import { Response } from "@/shared/types/api/response.types";
 import { useCompleteWelcomePopup } from "@/features/ui/popup/services/useCompleteWelcomePopup.api";
 

@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { ReportCounts } from "@/features/reports/types/report.types";
+import type { ReportCounts } from "@/shared/types/report/report.types";
 import { formatReportFileSize } from "@/features/reports/helpers/formatReportFileSize";
 import { REPORT_STATS_CONFIG, ReportStatKey } from "../constants/reportStats.constants";
 

@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { LuBookOpen, LuClipboardCheck, LuFolderOpen } from "react-icons/lu";
 import type { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
-import type { ReportType } from "@/features/reports/types/report.types";
+import type { ReportType } from "@/shared/types/report/report.types";
 import type { ReportOriginSource } from "@/features/reports/types/reportOrigin.types";
 import { REPORT_TYPE_ORIGIN, type ReportOriginKind } from "@/features/reports/constants/reportTypeVisuals";
 import {

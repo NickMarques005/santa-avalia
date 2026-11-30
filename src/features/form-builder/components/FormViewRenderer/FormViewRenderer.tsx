@@ -1,6 +1,6 @@
 import React from "react";
 import FormResponseRenderer from "@/features/form-engine/components/response/FormResponseRenderer";
-import type { Form, FormHeader, FormSection } from "@/features/form/types/form.types";
+import type { Form, FormHeader, FormSection } from "@/shared/types/form/form.types";
 import styles from "./FormViewRenderer.module.scss";
 
 const noop = () => {};

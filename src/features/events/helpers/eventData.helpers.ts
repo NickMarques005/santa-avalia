@@ -1,8 +1,8 @@
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 import type {
   EventImage,
   EventLocation,
-} from "@/features/events/types/event.structure.types";
+} from "@/shared/types/event/event.structure.types";
 
 export function resolveEventImageUrl(
   image?: EventImage | null | string,

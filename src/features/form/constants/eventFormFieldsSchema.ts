@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { FormGlobalSettings } from "@/features/settings/types/formGlobalSettings.types";
-import type { EventFormBuilderSettings } from "@/features/events/types/event.settings.types";
+import type { EventFormBuilderSettings } from "@/shared/types/event/event.settings.types";
 import { resolveFormBuilderPrefs } from "@/features/form/helpers/resolveFormBuilderPrefs.helper";
 
 // Campos "básicos" de um form de evento — os únicos editáveis fora do Form

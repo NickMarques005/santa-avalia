@@ -1,5 +1,5 @@
-import { QuestionPageInfo } from "@/features/form/types/form.response.types";
-import { FormSection } from "@/features/form/types/form.types";
+import { QuestionPageInfo } from "@/shared/types/form/form.response.types";
+import { FormSection } from "@/shared/types/form/form.types";
 
 export interface QuestionPaginationContextValue {
   isEnabled: boolean;

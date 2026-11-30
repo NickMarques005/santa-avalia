@@ -4,7 +4,7 @@ import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { getErrorMessage } from "@/shared/utils/error/getErrorMessage";
 import { useSearchCollaboratorsPaginated } from "@/features/user/services/useSearchCollaboratorsPaginated.api";
 import { usePresentationParticipant } from "@/features/presentations/services/presentation.api";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 
 const PAGE_SIZE = 5;
 

@@ -1,8 +1,8 @@
 import { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
 import MuiTableCellContent from "@/shared/mui/components/table/MuiTableCellContent/MuiTableCellContent";
 import styles from "./MembersTableColumns.module.scss";
-import { EventMember } from "@/features/events/types/event.types";
-import { EventRolePermissionsMap } from "@/features/events/types/event.permissions.types";
+import { EventMember } from "@/shared/types/event/event.types";
+import { EventRolePermissionsMap } from "@/shared/types/event/event.permissions.types";
 import { ROLE_LABELS_SHORT } from "@/shared/types/auth/userRole.types";
 import { getInitials } from "@/shared/utils/string/getInitials";
 import { formatDateCustom } from "@/shared/utils/date/formatDate";
@@ -12,8 +12,8 @@ import ObjectPresenceBadge from "@/shared/components/collaboration/ObjectPresenc
 import HoverOverflowListWrap from "@/shared/components/overlay/popover/HoverOverflowListWrap";
 import { getEffectiveEventPermission } from "@/shared/utils/permissions/getEffectiveEventPermission";
 import { roleCanBeOrganizer } from "@/shared/utils/permissions/eventOrganizerPermissions";
-import type { EventRole } from "@/features/events/types/event.structure.types";
-import type { EventPermissionKey } from "@/features/events/types/event.permissions.types";
+import type { EventRole } from "@/shared/types/event/event.structure.types";
+import type { EventPermissionKey } from "@/shared/types/event/event.permissions.types";
 import type { MembersCollaborationEntry } from "@/features/events/contexts/edit/MembersCollaborationContext";
 
 const PERMISSION_LABELS: Partial<Record<EventPermissionKey, string>> = {

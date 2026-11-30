@@ -7,7 +7,7 @@ import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown"
 import type {
   ConditionOperator,
   FormCondition,
-} from "@/features/form/types/form-question-config.types";
+} from "@/shared/types/form/form-question-config.types";
 import {
   buildDefaultCondition,
   getChoiceValueOptions,

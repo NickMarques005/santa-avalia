@@ -10,7 +10,7 @@ import {
   LuMegaphone,
 } from "react-icons/lu";
 import styles from "./AdminEventSliderCard.module.scss";
-import { AdminEventItem } from "@/features/events/types/event.item.types";
+import { AdminEventItem } from "@/shared/types/event/event.item.types";
 import { EVENT_STATUS_CONFIG } from "@/shared/constants/component/event-status.map.labels";
 import CardLink from "@/shared/components/controls/toggle/link/CardLink";
 

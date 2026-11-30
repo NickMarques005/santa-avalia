@@ -6,7 +6,7 @@ import cloneDeep from "lodash/cloneDeep";
 import {
   DEFAULT_FORM_SETTINGS,
   type FormSettings,
-} from "@/features/form/types/form-settings.types";
+} from "@/shared/types/form/form-settings.types";
 import type { FormBuilderStore } from "../types";
 import { triggerFormBuilderAutoSave } from "../actions/persistence.actions";
 

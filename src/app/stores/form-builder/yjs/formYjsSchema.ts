@@ -1,6 +1,6 @@
 import * as Y from "yjs";
-import type { FormSection } from "@/features/form/types/form.types";
-import type { FormContent } from "@/features/form/types/form-content.types";
+import type { FormSection } from "@/shared/types/form/form.types";
+import type { FormContent } from "@/shared/types/form/form-content.types";
 
 /**
  * Estrutura do formulário dentro do Y.Doc — ver

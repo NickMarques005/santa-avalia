@@ -1,8 +1,8 @@
 import { useCallback } from "react";
-import { FormResponses, FormScoringData } from "@/features/form/types/form.response.types";
+import { FormResponses, FormScoringData } from "@/shared/types/form/form.response.types";
 import { getFormPreviewDraftKey } from "@/shared/constants/storage/local/localStorage-keys";
 import { useLocalStorage } from "@/app/contexts/global/storage/LocalStorageContext";
-import { FormPreviewDraft } from "@/features/form/types/form.draft.types";
+import { FormPreviewDraft } from "@/shared/types/form/form.draft.types";
 
 interface UseAppFormAutoSaveOptions {
   formId: string | null;

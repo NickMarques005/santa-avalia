@@ -2,8 +2,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { FORM_ASSIGNMENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { Response } from "@/shared/types/api/response.types";
-import type { CreateFormAssignmentsBulkItemDto } from "@/features/form/types/form-assignment.dto.types";
-import type { FormAssignment } from "@/features/form/types/form-assignment.types";
+import type { CreateFormAssignmentsBulkItemDto } from "@/shared/types/form/form-assignment.dto.types";
+import type { FormAssignment } from "@/shared/types/form/form-assignment.types";
 
 export interface CreateFormAssignmentsBulkResult {
   createdCount: number;

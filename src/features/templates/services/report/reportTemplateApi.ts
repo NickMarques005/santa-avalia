@@ -14,7 +14,7 @@ import type {
   ReportTemplate,
   UpdateReportTemplateDto,
 } from "@/features/templates/types/template-report.types";
-import type { ReportContext, ReportFormatType, ReportType } from "@/features/reports/types/report.types";
+import type { ReportContext, ReportFormatType, ReportType } from "@/shared/types/report/report.types";
 
 // Todos os hooks de ReportTemplate num só módulo (os de form/discipline são um arquivo por hook, quase
 // idênticos entre si): o que muda de um para outro é só endpoint/método, então vai por `requestConfig`.

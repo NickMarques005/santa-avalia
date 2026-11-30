@@ -3,7 +3,7 @@ import { LuGraduationCap } from "react-icons/lu";
 import styles from "./LiveProjectDisciplinesSection.module.scss";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
-import type { DisciplineItem } from "@/features/disciplines/types/discipline.types";
+import type { DisciplineItem } from "@/shared/types/discipline/discipline.types";
 
 interface LiveProjectDisciplinesSectionProps {
   disciplines: DisciplineItem[];

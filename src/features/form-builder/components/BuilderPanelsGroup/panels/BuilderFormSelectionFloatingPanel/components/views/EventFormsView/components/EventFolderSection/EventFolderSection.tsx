@@ -7,8 +7,8 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import { FaRegFileAlt } from "react-icons/fa";
 import useListEventForms from "@/features/form/services/useListEventForms.api";
-import { BuilderEventFolder } from "@/features/form-builder/types/form-builder-import.types";
-import { ImportableFormItem } from "@/features/form/types/form.item.types";
+import { BuilderEventFolder } from "@/shared/types/form-builder/form-builder-import.types";
+import { ImportableFormItem } from "@/shared/types/form/form.item.types";
 import { FormSelectionState } from "@/features/form-builder/contexts/BuilderFormSelectionContext/types";
 
 const FULL_LIST_PAGE_LIMIT = 20;

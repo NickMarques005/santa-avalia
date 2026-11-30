@@ -3,7 +3,7 @@ import { DEFAULT_MAX_SCORE, parseManualFinalGrade } from "@/shared/lib/scoring/g
 import { requestToastService } from "@/resources/toast/requestToastService";
 import getRequestErrorMessage from "@/shared/utils/server/getServerResponseErrorMessage";
 import stripApiErrorPrefix from "@/shared/utils/server/stripApiErrorPrefix";
-import { OnSubmitResponseFormSuccessParams, useAppFormSubmission } from "@/shared/hooks/app-form/useAppFormSubmission";
+import { OnSubmitResponseFormSuccessParams, useAppFormSubmission } from "@/features/evaluations/hooks/useAppFormSubmission";
 import { useResponseScoringCalculations } from "../ResponseScoringCalculationsContext";
 import { useAnimatedLoading } from "@/shared/hooks/loading/useAnimatedLoading";
 import { useProgressSimulation } from "@/shared/hooks/ui/progress-bar/useProgressSimulation";
@@ -15,7 +15,7 @@ import { useResponseFormCleaning } from "../ResponseFormCleaningContext";
 import { useResponseFormValidation } from "../ResponseFormValidationContext";
 import { useSubmitConfirmation } from "../SubmitConfirmationContext";
 import { useResponseFormResult } from "../ResponseFormResultContext";
-import type { AverageScoreValidation } from "@/features/form/types/form-scoring-response.types";
+import type { AverageScoreValidation } from "@/shared/types/form/form-scoring-response.types";
 import type { JustificationScore } from "./types";
 
 const NO_JUSTIFICATION: AverageScoreValidation = { isBelowAverage: false, requiresJustification: false, difference: 0 };

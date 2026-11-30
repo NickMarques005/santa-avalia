@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./MembersTableSection.module.scss";
-import { EventMember } from "@/features/events/types/event.types";
-import { EventRolePermissionsMap } from "@/features/events/types/event.permissions.types";
+import { EventMember } from "@/shared/types/event/event.types";
+import { EventRolePermissionsMap } from "@/shared/types/event/event.permissions.types";
 import MuiBaseTable from "@/shared/mui/components/table/MuiBaseTable";
 import { GridPaginationModel } from "@mui/x-data-grid";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";

@@ -20,7 +20,7 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': [
-        'warn',
+        'error',
         { allowConstantExport: true },
       ],
       // Prefixo _ = descartado de propósito (mesma convenção do tsc).
@@ -31,12 +31,11 @@ export default tseslint.config(
     },
   },
   // Camadas: shared/ e resources/ são a base do app e não conhecem as features.
-  // `warn` enquanto a reorganização (PLANO_ORGANIZACAO_FRONT R1/R2) zera as violações; depois vira `error`.
   {
     files: ['src/shared/**/*.{ts,tsx}', 'src/resources/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-imports': [
-        'warn',
+        'error',
         {
           patterns: [
             {

@@ -3,7 +3,7 @@ import type { FormBuilderStore, ThemeActions } from "../types";
 import type {
   FormThemeColor,
   FormThemeConfig,
-} from "@/features/form/types/form-theme.types";
+} from "@/shared/types/form/form-theme.types";
 import { recordHistory } from "../middlewares/history.middleware";
 
 const initialState: FormThemeConfig = {

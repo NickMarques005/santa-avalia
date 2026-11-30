@@ -8,7 +8,7 @@ import {
   FORM_GLOBAL_SETTINGS_SECTIONS,
   shouldShowGlobalOption,
 } from "@/features/settings/constants/formGlobalSettings.config";
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
 import styles from "./FormBuilderGlobalSettingsPage.module.scss";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader/BaseLoader";
 

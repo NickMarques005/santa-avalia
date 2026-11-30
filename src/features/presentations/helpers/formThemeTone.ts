@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { getThemeColor } from "@/features/form-builder/constants/form.theme.map.colors";
-import type { FormThemeColor } from "@/features/form/types/form-theme.types";
+import type { FormThemeColor } from "@/shared/types/form/form-theme.types";
 
 export const formThemeHex = (color?: FormThemeColor | null): string => getThemeColor(color ?? "blue");
 

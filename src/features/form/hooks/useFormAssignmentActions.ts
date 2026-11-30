@@ -8,7 +8,7 @@ import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useDeleteFormAssignment } from "@/features/form/services/form-assignment/useDeleteFormAssignment.api";
 import { useDeleteFormAssignmentsBulk } from "@/features/form/services/form-assignment/useDeleteFormAssignmentsBulk.api";
 import { useEditFormAssignment } from "@/features/events/contexts/edit/EditFormAssignmentContext";
-import type { FormAssignment } from "@/features/form/types/form-assignment.types";
+import type { FormAssignment } from "@/shared/types/form/form-assignment.types";
 
 export interface UseFormAssignmentActionsParams {
   eventId: string | null;

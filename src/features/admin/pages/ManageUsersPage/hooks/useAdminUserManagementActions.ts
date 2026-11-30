@@ -3,7 +3,7 @@ import { useOverlayPanelToggle } from "@/shared/hooks/toggle/useOverlayPanelTogg
 import { useExportPanel } from "@/features/export/hooks/useExportPanel";
 import { useUserDeleteActions } from "./actions/useUserDeleteActions";
 import { useUserCreateActions } from "./actions/useUserCreateActions";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 import type {
   AdminUser,
   CreateAdminUserPayload,

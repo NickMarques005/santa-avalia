@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { LuCalendarPlus } from "react-icons/lu";
 import { FaRegUser } from "react-icons/fa";
 import { useUser } from "@/app/contexts/global/user/UserContext";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 
 export type UserCardAction = "view" | "add_to_event";

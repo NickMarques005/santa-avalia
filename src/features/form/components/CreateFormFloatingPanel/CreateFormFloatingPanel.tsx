@@ -18,7 +18,7 @@ import {
 } from "@/features/form/components/EventFormBasicFieldsForm";
 import FormField from "@/shared/components/form/FormField";
 import ThemeSidebarColorContent from "@/features/form-builder/components/BuilderThemeSidebar/components/ThemeSidebarColorContent";
-import type { FormThemeColor } from "@/features/form/types/form-theme.types";
+import type { FormThemeColor } from "@/shared/types/form/form-theme.types";
 import { useCreateFormPanel } from "@/app/contexts/global/app/form/CreateFormPanelContext";
 import { useCreateStandaloneFormBehavior } from "@/features/form/hooks/useCreateStandaloneFormBehavior";
 import type { CreateStandaloneFormMode } from "@/features/form/hooks/useCreateStandaloneFormBehavior";

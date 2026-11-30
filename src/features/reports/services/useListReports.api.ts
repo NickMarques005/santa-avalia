@@ -2,7 +2,7 @@ import { useQuery, keepPreviousData, UseQueryResult } from "@tanstack/react-quer
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { REPORT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { PaginatedResult } from "@/shared/types/api/pagination.types";
-import type { ReportFormatType, ReportItem, ReportListOrigin, ReportListSort, ReportType } from "@/features/reports/types/report.types";
+import type { ReportFormatType, ReportItem, ReportListOrigin, ReportListSort, ReportType } from "@/shared/types/report/report.types";
 
 export interface UseListReportsParams {
   page?: number;

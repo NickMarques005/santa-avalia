@@ -1,7 +1,7 @@
 import React from "react";
 import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
 import { LinearScaleBuilderFieldProps } from "./types";
-import type { ScaleConfig } from "@/features/form/types/form-question-config.types";
+import type { ScaleConfig } from "@/shared/types/form/form-question-config.types";
 import BuilderEditableLinearScale from "../_editable-fields/BuilderEditableLinearScale";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
 

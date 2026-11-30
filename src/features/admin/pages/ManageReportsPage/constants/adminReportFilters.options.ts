@@ -2,7 +2,7 @@ import { LuCircleCheck, LuCircleX, LuClock, LuGlobe, LuLoader } from "react-icon
 import type { CategoryItem } from "@/shared/types/controls/category.types";
 import type { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
 import { REPORT_STATUS_CONFIG } from "@/features/admin/constants/report-status.map.labels";
-import type { ReportContext, ReportStatus } from "@/features/reports/types/report.types";
+import type { ReportContext, ReportStatus } from "@/shared/types/report/report.types";
 import { REPORT_CONTEXT_CONFIG } from "@/features/reports/constants/reportContext.constants";
 import type { AdminReportLifecycleFilter } from "@/features/admin/types/adminReport.types";
 import type { AdminReportStatusFilterValue } from "../hooks/useAdminReportFilters";

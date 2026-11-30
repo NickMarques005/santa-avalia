@@ -1,5 +1,5 @@
 import { RefObject } from "react";
-import { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import { EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
 import { EvaluationDetailBundle } from "@/features/evaluations/types/evaluation.detail.types";
 
 export interface EvaluationStatusPopoverProps {

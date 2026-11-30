@@ -1,4 +1,4 @@
-import { UserData } from "@/features/user/types/user.types";
+import { UserData } from "@/shared/types/user/user.types";
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { USER_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import { Response } from "@/shared/types/api/response.types";

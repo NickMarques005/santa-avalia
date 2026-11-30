@@ -3,8 +3,8 @@
 // causou o salto) e quais perguntas estão ocultas. Não decide nada — o caminho vem de `resolveFormFlow`; aqui só se
 // reavalia qual regra de cada seção percorrida disparou. Por isso não existe cópia no backend.
 
-import type { FormSection, SectionAction } from "@/features/form/types/form.types";
-import { isFormQuestion } from "@/features/form/types/form-content.types";
+import type { FormSection, SectionAction } from "@/shared/types/form/form.types";
+import { isFormQuestion } from "@/shared/types/form/form-content.types";
 import {
   evaluateConditionGroup,
   getDefaultSectionAction,

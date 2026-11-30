@@ -1,6 +1,6 @@
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import type { FormPresenceActor } from "@/features/form-builder/types/form-presence.types";
-import { FormOverviewItem } from "@/features/form/types/form.item.types";
+import { FormOverviewItem } from "@/shared/types/form/form.item.types";
 
 // Alias reaproveitado pelos demais cards de formulário (ProjectFormsGridCard,
 // formItem.actions) — mesmo shape de ActionDropdownOption.

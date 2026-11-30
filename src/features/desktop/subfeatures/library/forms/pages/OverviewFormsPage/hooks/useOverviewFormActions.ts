@@ -7,7 +7,7 @@ import {
   getFormItemActions,
   handleFormItemAction,
 } from "@/features/form/constants/formItem.actions";
-import { FormOverviewItem, isProjectFormItem } from "@/features/form/types/form.item.types";
+import { FormOverviewItem, isProjectFormItem } from "@/shared/types/form/form.item.types";
 import { useDuplicateMyForm } from "@/features/form/services/useDuplicateMyForm.api";
 import { useLinkFormToEvents } from "@/features/form/contexts/LinkFormToEventsContext";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";

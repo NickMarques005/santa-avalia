@@ -2,7 +2,7 @@
 // Mantém os horários de data única ("single") coerentes quando o usuário muda a data de início/término do período.
 // Sem isso, trocar o início do evento deixava os horários na data antiga e a validação acusava "fora do período".
 
-import { EventPeriodSlot } from "@/shared/types/features/period/period.types";
+import { EventPeriodSlot } from "@/shared/types/common/period/period.types";
 
 export interface PeriodDates {
   start?: string | null;

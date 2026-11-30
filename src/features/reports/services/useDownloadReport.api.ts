@@ -1,6 +1,6 @@
 import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { REPORT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { ReportDownloadResponse } from "@/features/reports/types/report.types";
+import type { ReportDownloadResponse } from "@/shared/types/report/report.types";
 import type { Response } from "@/shared/types/api/response.types";
 import { UseMutationOptions } from "@tanstack/react-query";
 

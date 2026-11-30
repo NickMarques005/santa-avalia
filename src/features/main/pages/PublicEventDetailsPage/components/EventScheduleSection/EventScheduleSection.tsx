@@ -7,7 +7,7 @@ import DayPickerSlider from "./components/DayPickerSlider/DayPickerSlider";
 import DaySlotList from "./components/DaySlotList/DaySlotList";
 import type { DayOccurrences } from "@/features/events/helpers/expand-period-slots";
 import type { PublicEventExtension } from "@/features/events/types/event.public.types";
-import type { EventPeriod } from "@/shared/types/features/period/period.types";
+import type { EventPeriod } from "@/shared/types/common/period/period.types";
 import { LuArrowRight, LuCalendarPlus } from "react-icons/lu";
 
 interface EventScheduleSectionProps {

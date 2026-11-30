@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { LuChevronLeft, LuChevronRight, LuFolder, LuFolderOpen } from "react-icons/lu";
-import type { CompactProjectViewItemData } from "@/features/projects/types/project.item.types";
+import type { CompactProjectViewItemData } from "@/shared/types/project/project.item.types";
 import MemberAvatars from "@/features/events/pages/view/CurrentEventViewPage/components/ProjectsSection/components/MemberAvatars";
 import { buildCurrentEventLivePath } from "@/shared/constants/paths/app/event/currentEventLivePaths";
 import styles from "./LiveEventProjectsSlider.module.scss";

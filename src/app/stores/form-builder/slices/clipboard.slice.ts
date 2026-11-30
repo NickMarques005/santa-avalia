@@ -4,7 +4,7 @@ import type {
   ClipboardSlice,
   ClipboardActions,
 } from "../types";
-import { ClipboardItem } from "@/features/form-builder/types/form-builder-clipboard.types";
+import { ClipboardItem } from "@/shared/types/form-builder/form-builder-clipboard.types";
 
 const initialState: ClipboardSlice = {
   items: [],

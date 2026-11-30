@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useOverlayPanelToggle } from "@/shared/hooks/toggle/useOverlayPanelToggle";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useRemoveUserToTrash } from "@/features/admin/services/userManagement/useRemoveUserToTrash.api";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 
 /** Mover um usuário para a lixeira, com confirmação. Serve ao Painel e a Gerenciar usuários. */
 export function useAdminUserTrash() {

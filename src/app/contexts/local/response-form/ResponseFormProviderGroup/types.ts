@@ -1,11 +1,11 @@
-import { FormScoringConfig } from "@/features/form/types/form-scoring.types";
-import { FormSettings } from "@/features/form/types/form-settings.types";
+import { FormScoringConfig } from "@/shared/types/form/form-scoring.types";
+import { FormSettings } from "@/shared/types/form/form-settings.types";
 import {
   FormResponses,
   FormScoringData,
   ResponseFormFeatures,
-} from "@/features/form/types/form.response.types";
-import { FormSection } from "@/features/form/types/form.types";
+} from "@/shared/types/form/form.response.types";
+import { FormSection } from "@/shared/types/form/form.types";
 import { ReactNode } from "react";
 
 export interface ResponseFormProviderGroupProps {
@@ -30,7 +30,7 @@ export interface ResponseFormProviderGroupProps {
   clearAutoSave?: () => void; // limpa rascunho salvo (usado no cleaning e submit)
   markAsSaved?: () => void;   // marca como salvo após submit
   /** Envio real substituível (avaliador externo pelo magic link); ausente = PATCH /evaluations/:id/submit. */
-  onSubmit?: import("@/shared/hooks/app-form/useAppFormSubmission").SubmitResponseFormHandler;
+  onSubmit?: import("@/features/evaluations/hooks/useAppFormSubmission").SubmitResponseFormHandler;
 
   // Seed para shuffle determinístico — resolvida externamente
   shuffleSeed?: string;

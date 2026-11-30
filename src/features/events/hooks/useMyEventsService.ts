@@ -5,7 +5,7 @@ import {
   MyEventItem,
   MyEventsCounts,
   MyEventsMeta,
-} from "@/features/events/types/event.item.types";
+} from "@/shared/types/event/event.item.types";
 import { useGetMyEvents } from "@/features/events/services/useGetMyEvents.api";
 import type { MyEventStatusFilterValue } from "@/shared/constants/controls/filter/eventTypeFilterMap";
 import {

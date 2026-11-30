@@ -9,9 +9,9 @@ import {
   formatLiveDuration,
   formatLiveTimeRange,
 } from "@/features/events/helpers/live/formatLiveClock";
-import type { Occurrence } from "@/shared/types/features/period/period.types";
+import type { Occurrence } from "@/shared/types/common/period/period.types";
 import type { LiveSessionOverview } from "@/features/events/types/event.live.overview.types";
-import type { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evaluator.types";
+import type { FormAssignedEvaluator } from "@/shared/types/form/form-assigned-evaluator.types";
 
 interface CurrentSessionEvaluationBannerProps {
   session: LiveSessionOverview | null;

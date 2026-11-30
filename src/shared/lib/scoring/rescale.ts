@@ -9,9 +9,9 @@
  * condizentes com a nova nota da questão.
  */
 
-import { FormQuestion, isFormQuestion } from "@/features/form/types/form-content.types";
-import { ChoiceOptionItem } from "@/features/form/types/form-question-config.types";
-import { GridWeightConfig } from "@/features/form/types/form-scoring.types";
+import { FormQuestion, isFormQuestion } from "@/shared/types/form/form-content.types";
+import { ChoiceOptionItem } from "@/shared/types/form/form-question-config.types";
+import { GridWeightConfig } from "@/shared/types/form/form-scoring.types";
 import { OTHER_OPTION_ID } from "@/shared/lib/validation/question-answer-validation";
 
 /**
@@ -41,7 +41,7 @@ function splitOtherOption(
     }),
   };
 }
-import { FormSection } from "@/features/form/types/form.types";
+import { FormSection } from "@/shared/types/form/form.types";
 import { updateRubricPointsProportionally } from "./rubrics";
 
 const ROUNDING_TOLERANCE = 0.01;

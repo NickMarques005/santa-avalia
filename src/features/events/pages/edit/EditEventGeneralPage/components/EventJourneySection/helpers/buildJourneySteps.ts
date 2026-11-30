@@ -4,7 +4,7 @@ import type {
   EventTimelineStepKey,
   EventTimelineStepStatus,
 } from "@/features/events/types/event-task.types";
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 import { resolveEventSchedule } from "../../../helpers/eventSchedule";
 
 const STEP_ORDER: readonly EventTimelineStepKey[] = [

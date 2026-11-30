@@ -1,7 +1,7 @@
 import type {
   EventPeriod,
   EventPeriodSlot,
-} from "@/shared/types/features/period/period.types";
+} from "@/shared/types/common/period/period.types";
 import { expandSlotDates } from "@/shared/utils/period/formatPeriod";
 import { formatDateCustom, parseDateSafe } from "@/shared/utils/date/formatDate";
 

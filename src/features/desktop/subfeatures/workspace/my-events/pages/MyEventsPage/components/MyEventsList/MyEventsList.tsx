@@ -1,5 +1,5 @@
 import React from "react";
-import type { MyEventItem } from "@/features/events/types/event.item.types";
+import type { MyEventItem } from "@/shared/types/event/event.item.types";
 import SkeletonMyEventListCard from "@/shared/components/feedback/skeleton/card/event/SkeletonMyEventListCard";
 import SkeletonMobileMyEventListCard from "@/shared/components/feedback/skeleton/card/event/SkeletonMobileMyEventListCard";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";

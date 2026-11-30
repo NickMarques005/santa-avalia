@@ -1,4 +1,4 @@
-import { EventPeriodSlot } from "@/shared/types/features/period/period.types";
+import { EventPeriodSlot } from "@/shared/types/common/period/period.types";
 import { PeriodValidationIssue, validateEventPeriod } from "@/features/events/helpers/eventPeriodValidation";
 
 // Wrapper de hook para uso dentro de componentes (ex: ComputeSummary).

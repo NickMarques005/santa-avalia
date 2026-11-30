@@ -3,7 +3,7 @@ import { LuUsers, LuPencil } from "react-icons/lu";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import CollapsibleActionGroup from "@/shared/components/composition/action-bar/CollapsibleActionGroup";
-import { ProjectGroupMember } from "@/features/projects/types/project.types";
+import { ProjectGroupMember } from "@/shared/types/project/project.types";
 import ProjectTeamMemberCard from "../ProjectTeamMemberCard";
 import styles from "./ProjectTeamSection.module.scss";
 

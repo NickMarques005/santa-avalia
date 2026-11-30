@@ -1,11 +1,11 @@
-import type { EvaluationTimer } from "@/features/evaluations/types/evaluationTimer.types";
-import { Form } from "@/features/form/types/form.types";
-import { FormAssignment } from "@/features/form/types/form-assignment.types";
-import { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evaluator.types";
-import { Project, ProjectGroupMember } from "@/features/projects/types/project.types";
-import { Occurrence } from "@/shared/types/features/period/period.types";
-import { Evaluation } from "./evaluation.types";
-import type { EventStatus } from "@/features/events/types/event.structure.types";
+import type { EvaluationTimer } from "@/shared/types/evaluation/evaluationTimer.types";
+import { Form } from "@/shared/types/form/form.types";
+import { FormAssignment } from "@/shared/types/form/form-assignment.types";
+import { FormAssignedEvaluator } from "@/shared/types/form/form-assigned-evaluator.types";
+import { Project, ProjectGroupMember } from "@/shared/types/project/project.types";
+import { Occurrence } from "@/shared/types/common/period/period.types";
+import { Evaluation } from "../../../shared/types/evaluation/evaluation.types";
+import type { EventStatus } from "@/shared/types/event/event.structure.types";
 
 // Resumo leve do evento — só o que o popover/timer da avaliação precisa,
 // não a EventLiveData inteira (evita acoplar o bundle de avaliação ao

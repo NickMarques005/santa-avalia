@@ -1,4 +1,4 @@
-import type { FormWithSections } from "@/features/form-builder/types/form-builder-import.types";
+import type { FormWithSections } from "@/shared/types/form-builder/form-builder-import.types";
 
 export interface ExportDestinationStepProps {
   /** Ids dos forms a exportar — buscados sob demanda (GET forms/import-items), a menos que `preloadedForms` seja informado. */

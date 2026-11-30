@@ -19,7 +19,7 @@ import AutoExpandTextarea from "@/shared/components/controls/textarea/AutoExpand
 import { useFormBuilderCollapse } from "@/features/form-builder/contexts/FormBuilderCollapseContext";
 import { useFormBuilderSelection } from "@/features/form-builder/contexts/FormBuilderSelectionContext";
 import { useSectionScrollDataAttributes } from "../../../hooks/useBuilderScrollDataAttributes";
-import { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
+import { SelectedBuilderItem } from "@/shared/types/form-builder/form-builder-selection.types";
 import { useEditSelectionHandlers } from "@/features/form-builder/hooks/builder-selection/useEditSelectionHandlers";
 import { useBuilderClipboardMenu } from "@/features/form-builder/contexts/BuilderClipboardMenuContext";
 import { useFormBuilderClipboard } from "@/features/form-builder/contexts/FormBuilderClipboardContext";

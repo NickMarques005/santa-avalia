@@ -1,4 +1,4 @@
-import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import type { EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
 
 export type EventEvaluationViewType = "grid" | "list";
 

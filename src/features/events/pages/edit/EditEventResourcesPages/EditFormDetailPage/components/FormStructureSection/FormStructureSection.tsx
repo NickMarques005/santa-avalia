@@ -5,7 +5,7 @@ import ContentSection from "@/shared/components/composition/section/ContentSecti
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import ControlTooltipWrapper from "@/shared/mui/components/tooltip/ControlTooltipWrapper";
 import { getThemeColor } from "@form-builder-feature/constants/form.theme.map.colors";
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
 import { FormSectionSummary } from "@/features/events/types/edit/resource/resource-overview.types";
 import {
   getFormFieldSummaryIcon,

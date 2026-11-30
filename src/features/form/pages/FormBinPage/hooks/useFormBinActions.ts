@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { useOverlayPanelToggle } from "@/shared/hooks/toggle/useOverlayPanelToggle";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { formatCount } from "@/shared/utils/string/pluralize";
-import type { FormBinItem } from "@/features/form/types/formBin.types";
+import type { FormBinItem } from "@/shared/types/form/formBin.types";
 import type { FormBinBehavior } from "./useFormBinBehavior";
 
 const errorMessage = (err: unknown, fallback: string) => (err instanceof Error && err.message ? err.message : fallback);

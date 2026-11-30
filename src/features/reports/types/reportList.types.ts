@@ -3,7 +3,7 @@ import type {
   ReportListOrigin,
   ReportListSort,
   ReportType,
-} from "@/features/reports/types/report.types";
+} from "@/shared/types/report/report.types";
 
 // Valores dos controles de listagem de relatórios (biblioteca e Recursos → Relatórios do evento).
 export type ReportListViewType = "grid" | "list";

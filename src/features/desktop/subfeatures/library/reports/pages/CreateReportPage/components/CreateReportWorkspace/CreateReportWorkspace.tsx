@@ -17,7 +17,7 @@ import { REPORT_TYPE_MANDATORY_CONTENT } from "@/features/reports/constants/repo
 import type {
   ReportFormatType,
   ReportType,
-} from "@/features/reports/types/report.types";
+} from "@/shared/types/report/report.types";
 import { DEFAULT_REPORT_PRIMARY_COLOR } from "@/features/reports/components/GenerateReportFloatingPanel/constants/generateReportPanel.constants";
 import { useGenerateReportForm } from "@/features/reports/components/GenerateReportFloatingPanel/hooks/useGenerateReportForm";
 import { useReportOriginOptions } from "@/features/reports/components/GenerateReportFloatingPanel/hooks/useReportOriginOptions";

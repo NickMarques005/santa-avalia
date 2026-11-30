@@ -1,5 +1,5 @@
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
-import { ResponseFormNavigationMode } from "@/features/form/types/form.response.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
+import { ResponseFormNavigationMode } from "@/shared/types/form/form.response.types";
 
 interface BaseNavigationProps {
   mode: ResponseFormNavigationMode;

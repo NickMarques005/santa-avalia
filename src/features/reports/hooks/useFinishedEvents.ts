@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useGetMyEvents } from "@/features/events/services/useGetMyEvents.api";
-import type { MyEventItem } from "@/features/events/types/event.item.types";
+import type { MyEventItem } from "@/shared/types/event/event.item.types";
 
 // Teto de cada consulta — a lista é um seletor com busca local; quem tiver mais
 // eventos encerrados que isso encontra os mais recentes primeiro.

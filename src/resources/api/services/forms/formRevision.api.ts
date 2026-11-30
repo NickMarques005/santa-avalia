@@ -1,9 +1,9 @@
 import { makeRequest } from "@/resources/api/MakeRequest";
 import { FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { Response } from "@/shared/types/api/response.types";
-import type { Form, FormSection } from "@/features/form/types/form.types";
-import type { FormSettings } from "@/features/form/types/form-settings.types";
-import type { FormScoringConfig } from "@/features/form/types/form-scoring.types";
+import type { Form, FormSection } from "@/shared/types/form/form.types";
+import type { FormSettings } from "@/shared/types/form/form-settings.types";
+import type { FormScoringConfig } from "@/shared/types/form/form-scoring.types";
 
 // Revisão do formulário PUBLICADO — ver PLANO_REVISAO_FORM_EM_ANDAMENTO e PLANO_REVISAO_FORM_BIBLIOTECA no backend.
 // Funções puras (sem React Query): o builder é um store Zustand e chama direto, como `formBuilder.api.ts`.

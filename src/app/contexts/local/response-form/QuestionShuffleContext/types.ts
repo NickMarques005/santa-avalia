@@ -1,4 +1,4 @@
-import { FormSection } from "@/features/form/types/form.types";
+import { FormSection } from "@/shared/types/form/form.types";
 
 export interface QuestionShuffleContextValue {
   isEnabled: boolean;

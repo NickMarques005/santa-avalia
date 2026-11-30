@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { useGoogleFormsAuthentication } from "@/shared/hooks/google/useGoogleFormsAuthentication";
 import { useGoogleFormsPicker } from "@/shared/hooks/google/useGoogleFormsPicker";
 import { extractGoogleFormId } from "@/features/google-forms/utils/extractGoogleFormId";
-import { PickedGoogleForm } from "@/features/google-forms/types/google-picker.types";
+import { PickedGoogleForm } from "@/shared/types/google-forms/google-picker.types";
 import { GoogleAuthState } from "@/features/google-forms/types/google-auth.types";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 

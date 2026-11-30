@@ -1,7 +1,7 @@
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { MY_FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { Response } from "@/shared/types/api/response.types";
-import type { FormsOverview } from "@/features/form/types/form.item.types";
+import type { FormsOverview } from "@/shared/types/form/form.item.types";
 
 const EMPTY_OVERVIEW: FormsOverview = {
   forms: { published: 0, drafts: 0, archived: 0, closed: 0, total: 0, publishedThisWeek: 0 },

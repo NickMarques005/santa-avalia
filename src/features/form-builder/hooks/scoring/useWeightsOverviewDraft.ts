@@ -1,12 +1,12 @@
 // hooks/scoring/useWeightsOverviewDraft.ts
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { FormSection } from "@/features/form/types/form.types";
-import { FormQuestion, isFormQuestion } from "@/features/form/types/form-content.types";
+import { FormSection } from "@/shared/types/form/form.types";
+import { FormQuestion, isFormQuestion } from "@/shared/types/form/form-content.types";
 import {
   WeightItem,
   DEFAULT_SECTION_WEIGHT,
   DEFAULT_QUESTION_WEIGHT,
-} from "@/features/form/types/form-scoring.types";
+} from "@/shared/types/form/form-scoring.types";
 import {
   calculateSectionMaxPoints,
   calculateQuestionMaxPoints,

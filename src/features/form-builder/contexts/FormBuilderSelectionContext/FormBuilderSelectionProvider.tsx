@@ -3,7 +3,7 @@ import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuil
 import type {
   SelectedBuilderItem,
   BuilderItemType,
-} from "@/features/form-builder/types/form-builder-selection.types";
+} from "@/shared/types/form-builder/form-builder-selection.types";
 import {
   FormBuilderSelectionContextValue,
   FormBuilderSelectionProviderProps,

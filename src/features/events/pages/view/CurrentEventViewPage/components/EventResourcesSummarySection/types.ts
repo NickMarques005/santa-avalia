@@ -1,5 +1,5 @@
 import type React from "react";
-import type { EventCompactResourceType } from "@/features/events/types/event.compact.resources.types";
+import type { EventCompactResourceType } from "@/shared/types/event/event.compact.resources.types";
 
 // Os recursos do resumo que têm listagem completa (GET events/:id/view/resources/:type).
 export type ResourceType = EventCompactResourceType;

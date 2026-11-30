@@ -4,8 +4,8 @@ import FormControlRow from "@/shared/components/composition/row/CustomControlRow
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
 import PillSelectGroup from "@/shared/components/controls/toggle/group/PillSelectGroup";
 import { PillSelectOption } from "@/shared/components/controls/toggle/group/PillSelectGroup/types";
-import { EventRole } from "@/features/events/types/event.structure.types";
-import { EventSettings } from "@/features/events/types/event.settings.types";
+import { EventRole } from "@/shared/types/event/event.structure.types";
+import { EventSettings } from "@/shared/types/event/event.settings.types";
 
 // O canal (in-app/push/e-mail) é preferência de cada usuário; aqui o evento só decide
 // quem da organização recebe os avisos e quais lembretes automáticos existem.

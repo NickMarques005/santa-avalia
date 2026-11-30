@@ -34,7 +34,7 @@ import FloatingPanelContent from "@/shared/components/overlay/floating-panel/Flo
 import ExternalEvaluatorsSection from "@/features/external-evaluation/components/ExternalEvaluatorsSection";
 import { buildCurrentEventLivePath } from "@/shared/constants/paths/app/event/currentEventLivePaths";
 import { useGetOpenAssignments } from "@/features/evaluations/services/useGetOpenAssignments.api";
-import type { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evaluator.types";
+import type { FormAssignedEvaluator } from "@/shared/types/form/form-assigned-evaluator.types";
 
 // Lista vazia: com sessão/projeto na URL o texto fala deles pelo nome (e de "suas" avaliações para quem não gerencia —
 // o backend só devolve as próprias); senão, o genérico.

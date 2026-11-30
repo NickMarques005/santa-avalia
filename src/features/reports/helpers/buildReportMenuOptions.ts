@@ -1,6 +1,6 @@
 import { LuDownload, LuEye, LuShare2, LuTrash2 } from "react-icons/lu";
 import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
-import type { ReportItem } from "@/features/reports/types/report.types";
+import type { ReportItem } from "@/shared/types/report/report.types";
 import { canDownloadReport, canShareReport } from "@/features/reports/hooks/useReportActions";
 
 interface ReportMenuActions {

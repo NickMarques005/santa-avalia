@@ -3,7 +3,7 @@ import {
   EventPeriodSlot,
   SingleSlot,
   WeeklySlot,
-} from "@/shared/types/features/period/period.types";
+} from "@/shared/types/common/period/period.types";
 import {
   parseDateLocal,
   isSameCalendarDay,

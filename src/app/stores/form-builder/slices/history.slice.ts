@@ -4,12 +4,12 @@ import type {
   BuilderHistorySlice,
   FormBuilderStore,
 } from "../types";
-import type { Form } from "@/features/form/types/form.types";
+import type { Form } from "@/shared/types/form/form.types";
 import {
   createHistoryId,
   DEFAULT_HISTORY_CONFIG,
   MAX_HISTORY_SIZE,
-} from "@/shared/types/features/history/history.types";
+} from "@/shared/types/common/history/history.types";
 import {
   FormBuilderSelectionSnapshot,
   FormBuilderSnapshot,

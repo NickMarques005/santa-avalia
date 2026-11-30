@@ -5,7 +5,7 @@ import {
   REPORT_FORMAT_DESCRIPTIONS,
   REPORT_FORMAT_OPTIONS,
 } from "../../constants/generateReportPanel.constants";
-import type { ReportFormatType } from "@/features/reports/types/report.types";
+import type { ReportFormatType } from "@/shared/types/report/report.types";
 
 interface ReportFormatSelectorProps {
   // `undefined` = ainda não escolhido (página `/criar`).

@@ -1,4 +1,4 @@
-import { TimelinePeriodKey } from "@/shared/types/features/period/period.types";
+import { TimelinePeriodKey } from "@/shared/types/common/period/period.types";
 
 export const TIMELINE_PERIOD_OPTIONS: {
   value: TimelinePeriodKey;

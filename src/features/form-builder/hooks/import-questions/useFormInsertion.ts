@@ -1,9 +1,9 @@
 import { useState, useCallback } from "react";
-import { Form } from "@/features/form/types/form.types";
-import { FormWithSections } from "@/features/form-builder/types/form-builder-import.types";
+import { Form } from "@/shared/types/form/form.types";
+import { FormWithSections } from "@/shared/types/form-builder/form-builder-import.types";
 import { fetchFormItemsForImportApi, fetchTemplateItemsForImportApi } from "@/resources/api/services/forms/formBuilder.api";
 import { fetchGoogleFormByIdApi } from "@/resources/api/services/forms/googleForms.api";
-import { FormSelectionOrigin } from "@/features/form-builder/types/form-builder-import.types";
+import { FormSelectionOrigin } from "@/shared/types/form-builder/form-builder-import.types";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 
 export const useFormInsertion = (

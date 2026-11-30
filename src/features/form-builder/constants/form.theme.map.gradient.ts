@@ -1,4 +1,4 @@
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
 
 export const FORM_THEME_GRADIENTS: Record<FormThemeColor, string> = {
   blue: 'linear-gradient(135deg, #98a4f5, #0d4bd1)',

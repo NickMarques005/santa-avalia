@@ -1,4 +1,4 @@
-import type { FeaturedEventItem } from "@/features/events/types/event.item.types";
+import type { FeaturedEventItem } from "@/shared/types/event/event.item.types";
 
 export interface FeaturedEventsSliderProps {
   items: FeaturedEventItem[];

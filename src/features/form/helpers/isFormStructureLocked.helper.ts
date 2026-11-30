@@ -1,4 +1,4 @@
-import type { FormStatus } from "@/features/form/types/form.types";
+import type { FormStatus } from "@/shared/types/form/form.types";
 
 // Espelha `isFormStructureLocked` do backend (formStructureLock.helper.ts): seções, perguntas e
 // pontuação só são editáveis em `draft`. Publicado/arquivado/encerrado ficam congelados — respostas apontam

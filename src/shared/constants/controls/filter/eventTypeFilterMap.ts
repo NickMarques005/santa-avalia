@@ -1,4 +1,4 @@
-import type { EventStatus } from "@/features/events/types/event.structure.types";
+import type { EventStatus } from "@/shared/types/event/event.structure.types";
 
 export type MyEventStatusFilterValue =
   | "all"

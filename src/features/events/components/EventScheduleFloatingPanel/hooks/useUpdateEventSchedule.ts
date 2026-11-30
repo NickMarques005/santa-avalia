@@ -1,6 +1,6 @@
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useEventInfoUpdateService } from "@/features/events/hooks/useEventInfoUpdateService";
-import type { EventPeriod } from "@/shared/types/features/period/period.types";
+import type { EventPeriod } from "@/shared/types/common/period/period.types";
 
 // Isola a chamada de mutation atrás de um hook único — reaproveita o
 // endpoint existente PATCH events/:id/info (sempre reenviando o período

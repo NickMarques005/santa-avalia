@@ -1,6 +1,6 @@
 import { LuClock, LuLoader, LuCircleCheck, LuArchive, LuBan, LuCircleX } from "react-icons/lu";
 import { IconType } from "react-icons";
-import { ReportStatus } from "@/features/reports/types/report.types";
+import { ReportStatus } from "@/shared/types/report/report.types";
 
 interface ReportStatusConfig {
   label: string;

@@ -1,7 +1,7 @@
 import { useInfiniteRequestQuery } from "@/resources/api/useInfiniteRequestQuery";
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { MY_FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import { ImportableFormItem } from "@/features/form/types/form.item.types";
+import { ImportableFormItem } from "@/shared/types/form/form.item.types";
 
 const DEFAULT_LIMIT = 20;
 

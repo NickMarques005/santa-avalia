@@ -6,7 +6,7 @@ import {
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { EVENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { PaginatedResult } from "@/shared/types/api/pagination.types";
-import type { FeaturedEventItem } from "@/features/events/types/event.item.types";
+import type { FeaturedEventItem } from "@/shared/types/event/event.item.types";
 
 export interface UseGetFeaturedEventsParams {
   page?: number;

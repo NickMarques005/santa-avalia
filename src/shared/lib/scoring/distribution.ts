@@ -1,10 +1,10 @@
 // shared/lib/scoring/distribution.ts
 // DISTRIBUIÇÃO IGUAL DE PESOS
 
-import { isFormQuestion } from "@/features/form/types/form-content.types";
-import { FormSection } from "@/features/form/types/form.types";
+import { isFormQuestion } from "@/shared/types/form/form-content.types";
+import { FormSection } from "@/shared/types/form/form.types";
 import { calculateQuestionMaxPoints, calculateSectionMaxPoints } from "./calculations";
-import { DEFAULT_SECTION_WEIGHT } from "@/features/form/types/form-scoring.types";
+import { DEFAULT_SECTION_WEIGHT } from "@/shared/types/form/form-scoring.types";
 import { applyQuestionMaxPoints } from "./rescale";
 import { omitObject } from "@/shared/utils/object/omit";
 import { allocateProportionally } from "./allocation";

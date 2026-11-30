@@ -1,6 +1,6 @@
-import type { EvaluationTimer } from "@/features/evaluations/types/evaluationTimer.types";
-import type { AcademicEvent } from "@/features/events/types/event.types";
-import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import type { EvaluationTimer } from "@/shared/types/evaluation/evaluationTimer.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
+import type { EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
 import type { EventPresenceUpdatePayload } from "@/features/events/types/event.presence.types";
 import type {
   EvaluationProgressSocketSummary,

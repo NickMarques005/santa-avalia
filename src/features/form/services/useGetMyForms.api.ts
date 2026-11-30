@@ -4,7 +4,7 @@ import {
   FormOverviewItem,
   MyFormScope,
   MyFormsMeta,
-} from "@/features/form/types/form.item.types";
+} from "@/shared/types/form/form.item.types";
 import { fetchMyFormsPage } from "./helpers/fetchMyFormsPage.helper.api";
 
 const DEFAULT_LIMIT = 12;

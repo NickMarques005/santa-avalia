@@ -1,5 +1,5 @@
 import type { RefObject } from "react";
-import type { EventCompactMember } from "@/features/events/types/event.view.types";
+import type { EventCompactMember } from "@/shared/types/event/event.view.types";
 
 export interface OnlineMembersPopoverProps {
   isOpen: boolean;

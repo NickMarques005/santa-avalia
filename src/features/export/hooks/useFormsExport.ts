@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { useExport } from "@/shared/lib/export/useExport";
 import { buildFormsXlsxPayload, buildFormsCsvPayload } from "../adapters/formExportAdapter";
-import type { FormWithSections } from "@/features/form-builder/types/form-builder-import.types";
+import type { FormWithSections } from "@/shared/types/form-builder/form-builder-import.types";
 import { XlsxThemeId } from "@/shared/lib/export/types";
 
 export type FormExportFormat = "xlsx" | "csv";

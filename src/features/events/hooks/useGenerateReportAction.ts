@@ -1,4 +1,4 @@
-import { isEventFinished } from "@/features/events/types/event.structure.types";
+import { isEventFinished } from "@/shared/types/event/event.structure.types";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useOpenGenerateReport } from "@/features/reports/hooks/useOpenGenerateReport";
 import { eventReportOrigin } from "@/features/reports/helpers/reportOrigin.helpers";

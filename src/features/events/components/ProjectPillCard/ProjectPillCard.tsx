@@ -7,7 +7,7 @@ import HoverRevealWrapper from "@/shared/components/composition/wrapper/HoverRev
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
 import { getProjectStatusBadge } from "@/features/events/pages/edit/EditEventResourcesPages/EditProjectResourcePage/constants/projectStatusBadge.config";
-import { ProjectGroupMember, ProjectStatus } from "@/features/projects/types/project.types";
+import { ProjectGroupMember, ProjectStatus } from "@/shared/types/project/project.types";
 import styles from "./ProjectPillCard.module.scss";
 
 // Vermelho da própria variante "danger" do badge — fixado aqui de propósito

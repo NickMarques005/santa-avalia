@@ -2,7 +2,7 @@ import React from "react";
 import styles from "./EditDisplaySettingsSection.module.scss";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton/MuiSwitchButton";
-import { EventSettings } from "@/features/events/types/event.settings.types";
+import { EventSettings } from "@/shared/types/event/event.settings.types";
 import { TbAdjustmentsHorizontal } from "react-icons/tb";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
 import { useEventSettingsUpdateService } from "@/features/events/hooks/useEventSettingsUpdateService";

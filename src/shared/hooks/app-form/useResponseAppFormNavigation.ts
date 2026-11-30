@@ -1,12 +1,12 @@
 import { useState, useCallback, useMemo, useEffect } from "react";
 import { useResponseFormValidation } from "@/app/contexts/local/response-form/ResponseFormValidationContext";
-import { FormSection } from "@/features/form/types/form.types";
+import { FormSection } from "@/shared/types/form/form.types";
 import {
   ResponseFormNavigationMode,
   QuestionPageInfo,
   SectionNavigationConfig,
   QuestionNavigationConfig,
-} from "@/features/form/types/form.response.types";
+} from "@/shared/types/form/form.response.types";
 import { FormEndInfo } from "@/app/contexts/local/response-form/FormSectionEndActionContext/types";
 
 export interface UseResponseAppFormNavigationOptions {

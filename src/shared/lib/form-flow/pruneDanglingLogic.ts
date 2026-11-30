@@ -9,9 +9,9 @@ import {
   ConditionGroup,
   FormCondition,
   FormQuestionType,
-} from "@/features/form/types/form-question-config.types";
-import { FormSection, SectionAction, SectionFlow } from "@/features/form/types/form.types";
-import { FormContent, FormQuestion, isFormQuestion } from "@/features/form/types/form-content.types";
+} from "@/shared/types/form/form-question-config.types";
+import { FormSection, SectionAction, SectionFlow } from "@/shared/types/form/form.types";
+import { FormContent, FormQuestion, isFormQuestion } from "@/shared/types/form/form-content.types";
 import { normalizeVisibilityRule } from "./formFlow";
 import { isOperatorAllowedFor } from "./formFlowIssues";
 

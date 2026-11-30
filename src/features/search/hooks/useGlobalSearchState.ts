@@ -17,7 +17,7 @@ import { CompleteFormBuilderPaths } from "@/shared/constants/paths/app/form-buil
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import { getEventStatusDisplay } from "@/features/events/helpers/eventStatusDisplay";
 import { formStatusLabelMap } from "@/features/form/constants/form-status.map.labels";
-import { CompleteEvaluationsPaths } from "@/features/evaluations/constants/evaluationPaths";
+import { CompleteEvaluationsPaths } from "@/shared/constants/paths/evaluationPaths";
 import useGlobalSearch, { GLOBAL_SEARCH_MIN_CHARS } from "./useGlobalSearch";
 
 export const GLOBAL_SEARCH_PLACEHOLDER =

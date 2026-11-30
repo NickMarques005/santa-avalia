@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { RubricLevel } from "@/features/form/types/form-scoring.types";
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { RubricLevel } from "@/shared/types/form/form-scoring.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
 import RubricLevelDragOverlay from "../components/RubricLevelDragOverlay";
 
 export interface UseRubricDragOverlayOptions {

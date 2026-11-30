@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { EvaluationAttachment } from "@/features/evaluations/types/evaluation.types";
+import { EvaluationAttachment } from "@/shared/types/evaluation/evaluation.types";
 
 export interface ResponseAttachmentsContextValue {
   attachments: EvaluationAttachment[];

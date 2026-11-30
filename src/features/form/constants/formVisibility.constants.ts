@@ -1,6 +1,6 @@
 import { IconType } from "react-icons";
 import { LuGlobe, LuLock, LuLink } from "react-icons/lu";
-import { FormVisibility } from "@/features/form/types/form-settings.types";
+import { FormVisibility } from "@/shared/types/form/form-settings.types";
 
 // Label/variant/ícone de visibilidade — mesmo padrão de FORM_STATUS_* em
 // formOverview.constants.ts, reaproveitado pelo card e pelos badges (RDN-3G)

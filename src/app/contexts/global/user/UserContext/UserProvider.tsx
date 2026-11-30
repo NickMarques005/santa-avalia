@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { UserData } from "@/features/user/types/user.types";
+import { UserData } from "@/shared/types/user/user.types";
 import { useUserService } from "@/features/user/hooks/useUserService";
 import { Response } from "@/shared/types/api/response.types";
 import { UserContext } from "./UserContext";

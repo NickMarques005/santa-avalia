@@ -11,8 +11,8 @@ import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuil
 import { useBuilderMainMenu } from "@/features/form-builder/contexts/BuilderMainMenuContext";
 import { validateFormForPublish } from "@/shared/lib/publish/publishValidation";
 import { withEffectiveScoring } from "@/shared/lib/scoring/sync";
-import type { Form } from "@/features/form/types/form.types";
-import type { FormVisibility } from "@/features/form/types/form-settings.types";
+import type { Form } from "@/shared/types/form/form.types";
+import type { FormVisibility } from "@/shared/types/form/form-settings.types";
 import styles from "./PublishFormFloatingPanel.module.scss";
 import { PublishFormFloatingPanelProps } from "./types";
 

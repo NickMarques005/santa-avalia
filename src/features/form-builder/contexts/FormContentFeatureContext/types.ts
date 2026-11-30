@@ -5,9 +5,9 @@ import type {
   FormTitleDescriptionFeature,
   FormImageFeature,
   FormContentFeature,
-} from "@/features/form/types/form-feature.types";
-import type { FormContentType } from "@/features/form/types/form-content.types";
-import { FormQuestionType } from "@/features/form/types/form-question-config.types";
+} from "@/shared/types/form/form-feature.types";
+import type { FormContentType } from "@/shared/types/form/form-content.types";
+import { FormQuestionType } from "@/shared/types/form/form-question-config.types";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 
 export interface FormContentFeatureContextValue {

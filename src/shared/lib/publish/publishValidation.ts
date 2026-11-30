@@ -1,6 +1,6 @@
 // publishValidation.ts
-import { Form } from "@/features/form/types/form.types";
-import { isFormQuestion } from "@/features/form/types/form-content.types";
+import { Form } from "@/shared/types/form/form.types";
+import { isFormQuestion } from "@/shared/types/form/form-content.types";
 import { collectQuestionConfigIssues } from "@/shared/lib/validation/question-config-issues";
 import { collectFormFlowIssues } from "@/shared/lib/form-flow/formFlowIssues";
 import {

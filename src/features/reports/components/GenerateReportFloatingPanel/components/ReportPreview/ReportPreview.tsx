@@ -25,7 +25,7 @@ import type {
   ReportBlockDefinition,
   ReportFormatType,
   ReportType,
-} from "@/features/reports/types/report.types";
+} from "@/shared/types/report/report.types";
 
 interface ReportPreviewProps {
   type: ReportType;

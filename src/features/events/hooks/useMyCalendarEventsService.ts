@@ -3,7 +3,7 @@ import { useRetainedValue } from "@/shared/hooks/data/useRetainedValue";
 import { useGetMyCalendarEvents } from "@/features/events/services/useGetMyCalendarEvents.api";
 import { useGetMyEventsAwaitingDate } from "@/features/events/services/useGetMyEventsAwaitingDate.api";
 import { PublicationStatusFilter } from "@/features/events/types/event-controls.types";
-import { MyEventLifecycleCounts } from "@/features/events/types/event.item.types";
+import { MyEventLifecycleCounts } from "@/shared/types/event/event.item.types";
 
 interface UseMyCalendarEventsServiceOpts {
   status?: Exclude<PublicationStatusFilter, "all">;

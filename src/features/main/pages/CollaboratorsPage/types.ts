@@ -1,4 +1,4 @@
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 
 export interface UserProfileActions {
     onView: ((id: string, username?: string) => void) | undefined;

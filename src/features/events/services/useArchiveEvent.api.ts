@@ -3,7 +3,7 @@ import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { EVENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
 import { Response } from "@/shared/types/api/response.types";
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 
 export interface ArchiveEventVars {
   id: string;

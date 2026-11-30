@@ -10,12 +10,12 @@ import {
   ConditionGroup,
   FormCondition,
   VisibilityRule,
-} from "@/features/form/types/form-question-config.types";
+} from "@/shared/types/form/form-question-config.types";
 import {
   FormSection,
   SectionAction,
-} from "@/features/form/types/form.types";
-import { FormContent, isFormQuestion } from "@/features/form/types/form-content.types";
+} from "@/shared/types/form/form.types";
+import { FormContent, isFormQuestion } from "@/shared/types/form/form-content.types";
 import {
   isEmptyAnswer,
   toOptionId,

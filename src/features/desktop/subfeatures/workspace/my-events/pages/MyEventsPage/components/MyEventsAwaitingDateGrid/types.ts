@@ -1,4 +1,4 @@
-import { MyEventItem } from "@/features/events/types/event.item.types";
+import { MyEventItem } from "@/shared/types/event/event.item.types";
 
 export interface MyEventsAwaitingDateGridProps {
   events: MyEventItem[];

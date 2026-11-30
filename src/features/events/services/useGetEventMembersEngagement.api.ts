@@ -1,6 +1,6 @@
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { EVENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { MemberEngagementSummary } from "@/features/events/types/event.types";
+import type { MemberEngagementSummary } from "@/shared/types/event/event.types";
 import type { UseQueryResult } from "@tanstack/react-query";
 
 interface MemberEngagementApiResponse {

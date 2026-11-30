@@ -1,7 +1,7 @@
 import {
     ChoiceOptionItem,
     FormQuestionType,
-} from "@/features/form/types/form-question-config.types";
+} from "@/shared/types/form/form-question-config.types";
 
 export interface ChoiceWeightsSectionProps {
     sectionId: string;

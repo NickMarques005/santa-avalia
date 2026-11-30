@@ -1,5 +1,5 @@
 import images from "@/shared/utils/ui/images/images";
-import type { ReportFormatType } from "@/features/reports/types/report.types";
+import type { ReportFormatType } from "@/shared/types/report/report.types";
 
 // Ícone do arquivo por formato (PDF/CSV/XLSX/DOCX).
 export const REPORT_FORMAT_IMAGES: Record<ReportFormatType, string> = {

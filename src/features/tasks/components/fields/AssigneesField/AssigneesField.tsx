@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { LuX } from "react-icons/lu";
 import EventMemberSearchField from "@/features/events/components/EventMemberSearchField";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
-import type { EventMember } from "@/features/events/types/event.types";
+import type { EventMember } from "@/shared/types/event/event.types";
 import type { AssignedTaskUser } from "@/features/tasks/types/task.types";
 import { AssigneesFieldProps } from "./types";
 import styles from "./AssigneesField.module.scss";

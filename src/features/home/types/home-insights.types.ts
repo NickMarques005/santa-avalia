@@ -1,4 +1,4 @@
-import type { EventStatus } from "@/features/events/types/event.structure.types";
+import type { EventStatus } from "@/shared/types/event/event.structure.types";
 import type { ActiveEvaluationItem, EvaluatorRankingItem } from "@/features/evaluations/types/evaluation.item.types";
 
 // Espelha `domains/home/dtos/homeInsights.dto.ts` do back. Notas na escala 0–10.

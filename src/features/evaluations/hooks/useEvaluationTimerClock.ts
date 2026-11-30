@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import type { EvaluationTimer } from "@/features/evaluations/types/evaluationTimer.types";
+import type { EvaluationTimer } from "@/shared/types/evaluation/evaluationTimer.types";
 
 export type EvaluationTimerState = "idle" | "running" | "paused";
 

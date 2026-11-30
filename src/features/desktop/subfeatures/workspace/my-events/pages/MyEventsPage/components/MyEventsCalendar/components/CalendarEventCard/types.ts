@@ -1,4 +1,4 @@
-import { CalendarEventItem } from "@/features/events/types/event.item.types";
+import { CalendarEventItem } from "@/shared/types/event/event.item.types";
 
 export interface CalendarEventCardProps {
   event: CalendarEventItem;

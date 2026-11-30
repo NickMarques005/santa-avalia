@@ -1,4 +1,4 @@
-import { EventSettings } from "@/features/events/types/event.settings.types";
+import { EventSettings } from "@/shared/types/event/event.settings.types";
 import { DefaultEventRolePermissions } from "./defaultEventRolePermissions";
 
 /**

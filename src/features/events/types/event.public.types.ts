@@ -1,6 +1,6 @@
-import type { EventPeriod } from "@/shared/types/features/period/period.types";
-import type { EventLocation } from "./event.structure.types";
-import type { PublicEventStatus } from "./event.item.types";
+import type { EventPeriod } from "@/shared/types/common/period/period.types";
+import type { EventLocation } from "../../../shared/types/event/event.structure.types";
+import type { PublicEventStatus } from "../../../shared/types/event/event.item.types";
 
 // Contrato da API pública de eventos (`GET /api/public/events/**`, backend `domains/public`).
 // Fonte única dos tipos públicos de evento (os tipos de mock antigos foram removidos).

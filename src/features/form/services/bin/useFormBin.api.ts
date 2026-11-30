@@ -9,7 +9,7 @@ import type {
   FormBinRestoreManyResult,
   FormBinSort,
   FormBinStats,
-} from "@/features/form/types/formBin.types";
+} from "@/shared/types/form/formBin.types";
 
 // `eventId` = lixeira do evento; sem ele, a lixeira da biblioteca (forms individuais do usuário).
 // A chave do evento fica sob ["events", id, "forms"], então invalidar a lista de forms do evento também atualiza a lixeira.

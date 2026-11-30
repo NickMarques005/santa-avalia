@@ -10,7 +10,7 @@ import sectionStyles from "../../styles/section-header.module.scss";
 import type { PublicProjectItem } from "@/features/projects/types/project.public.types";
 import { useEventProjectsBehavior } from "./hooks/useEventProjectsBehavior";
 import PublicProjectCard from "@/features/projects/components/_cards/PublicProjectCard";
-import SkeletonPublicProjectCard from "@/shared/components/feedback/skeleton/card/SkeletonPublicProjectCard";
+import SkeletonPublicProjectCard from "@/features/projects/components/_cards/SkeletonPublicProjectCard";
 import { projectViewPath } from "@/features/main/constants/publicProjectPaths";
 import { eventTabPath } from "@/features/main/constants/publicEventPaths";
 import clsx from "clsx";

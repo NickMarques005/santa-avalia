@@ -1,4 +1,4 @@
-import { Discipline } from "@/features/disciplines/types/discipline.types";
+import { Discipline } from "@/shared/types/discipline/discipline.types";
 
 export interface DefaultDisciplineCardProps {
   discipline: Discipline;

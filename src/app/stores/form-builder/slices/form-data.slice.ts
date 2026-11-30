@@ -1,5 +1,5 @@
 import type { StateCreator } from "zustand";
-import type { Form, FormHeader } from "@/features/form/types/form.types";
+import type { Form, FormHeader } from "@/shared/types/form/form.types";
 import type {
   FormBuilderStore,
   FormDataSlice,

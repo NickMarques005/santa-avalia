@@ -24,7 +24,7 @@ import type {
   EvaluationSortOrder,
   EvaluationPeriod,
 } from "../../hooks/useEvaluationsOverviewControls";
-import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import type { EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
 import type { RenderViewType } from "@/shared/types/controls/view.types";
 import EvaluationStatusFilter from "@/features/evaluations/components/EvaluationStatusFilter";
 import { MdSort } from "react-icons/md";

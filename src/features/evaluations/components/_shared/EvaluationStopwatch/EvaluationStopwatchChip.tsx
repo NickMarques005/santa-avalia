@@ -2,7 +2,7 @@ import React from "react";
 import clsx from "clsx";
 import { LuTimer } from "react-icons/lu";
 import { formatTimerMs, useEvaluationTimerClock } from "@/features/evaluations/hooks/useEvaluationTimerClock";
-import type { EvaluationTimer } from "@/features/evaluations/types/evaluationTimer.types";
+import type { EvaluationTimer } from "@/shared/types/evaluation/evaluationTimer.types";
 import styles from "./EvaluationStopwatchChip.module.scss";
 
 interface EvaluationStopwatchChipProps {

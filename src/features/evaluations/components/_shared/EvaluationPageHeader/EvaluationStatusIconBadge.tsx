@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./EvaluationPageHeader.module.scss";
-import { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import { EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
 import { EVALUATION_RESOURCE_STATUS } from "@/features/evaluations/constants/evaluationResourceStatus.config";
 import { EVALUATION_STATUS_ICON } from "@/features/evaluations/constants/evaluationStatusIcon.config";
 import { resourceStatusToneColors } from "@/shared/constants/component/resource-status-tone.config";

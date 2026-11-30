@@ -1,5 +1,5 @@
 // project.dto.types.ts
-import { ProjectGroupMember } from "./project.types";
+import { ProjectGroupMember } from "../../../shared/types/project/project.types";
 
 // POST events/:eventId/projects — sem `status` (nunca aceito pelo backend,
 // é sempre calculado/derivado).

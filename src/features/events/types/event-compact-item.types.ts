@@ -1,4 +1,4 @@
-import { MyEventItem } from "@/features/events/types/event.item.types";
+import { MyEventItem } from "@/shared/types/event/event.item.types";
 
 // Shape mínimo pra pickers de evento (ex: AddTemplateToEventsFloatingPanel) —
 // deliberadamente diferente da convenção do resto do domínio de eventos

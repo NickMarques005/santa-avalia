@@ -7,7 +7,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useUpdateEventDiscipline } from "@/features/disciplines/services/useUpdateEventDiscipline.api";
 import AcademicResponsiblesField from "@/features/disciplines/components/AcademicResponsiblesField";
-import { AcademicResponsible } from "@/features/disciplines/types/discipline.types";
+import { AcademicResponsible } from "@/shared/types/discipline/discipline.types";
 import { useResourcesCollaboration } from "@/features/events/contexts/edit/ResourcesCollaborationContext";
 import { EditDisciplineResponsiblesFloatingPanelProps } from "./types";
 import styles from "./EditDisciplineResponsiblesFloatingPanel.module.scss";

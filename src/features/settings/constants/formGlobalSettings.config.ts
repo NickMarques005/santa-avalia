@@ -1,6 +1,6 @@
 // formGlobalSettings.config.ts
 import { RiFileAddLine, RiFileTextLine, RiHistoryLine, RiStarLine } from "react-icons/ri";
-import { SettingOption, SettingSection } from "@/features/form/types/form-settings.types";
+import { SettingOption, SettingSection } from "@/shared/types/form/form-settings.types";
 import { FormGlobalSettings } from "@/features/settings/types/formGlobalSettings.types";
 
 /**

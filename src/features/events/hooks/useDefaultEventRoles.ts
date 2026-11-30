@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { EventRolePermissionsMap } from "@/features/events/types/event.permissions.types";
+import { EventRolePermissionsMap } from "@/shared/types/event/event.permissions.types";
 import { DefaultEventRolePermissions } from "@/features/events/constants/defaultEventRolePermissions";
 
 export function useDefaultEventRoles() {

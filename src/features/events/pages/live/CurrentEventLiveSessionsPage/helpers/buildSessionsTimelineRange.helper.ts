@@ -1,4 +1,4 @@
-import type { Occurrence } from "@/shared/types/features/period/period.types";
+import type { Occurrence } from "@/shared/types/common/period/period.types";
 
 const MS_PER_MINUTE = 60_000;
 const MIN_SPAN_MINUTES = 120;

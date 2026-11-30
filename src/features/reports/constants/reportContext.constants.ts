@@ -1,6 +1,6 @@
 import type { IconType } from "react-icons";
 import { LuCalendarDays, LuPresentation } from "react-icons/lu";
-import type { ReportContext, ReportItem } from "@/features/reports/types/report.types";
+import type { ReportContext, ReportItem } from "@/shared/types/report/report.types";
 
 // O que muda no texto e no filtro entre relatório de evento e de apresentação (espelha os adaptadores do back).
 export interface ReportContextConfig {

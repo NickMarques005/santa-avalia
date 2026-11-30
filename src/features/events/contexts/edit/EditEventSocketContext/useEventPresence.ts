@@ -1,5 +1,5 @@
 import { useCollaborationEnabled } from "@/shared/hooks/collaboration/CollaborationEnabledContext";
-import type { EventCompactMember } from "@/features/events/types/event.view.types";
+import type { EventCompactMember } from "@/shared/types/event/event.view.types";
 import { useEditEventSocket } from "./useEditEventSocket";
 
 const NO_ONLINE_MEMBERS: EventCompactMember[] = [];

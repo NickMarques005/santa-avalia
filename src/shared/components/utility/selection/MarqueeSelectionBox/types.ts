@@ -1,5 +1,5 @@
 import { MarqueeSelectionRect } from "@/shared/hooks/ui/selection/useMarqueeSelection";
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
 
 export interface MarqueeSelectionBoxProps {
   // Retângulo atual (coordenadas locais do container que hospeda o gesto).

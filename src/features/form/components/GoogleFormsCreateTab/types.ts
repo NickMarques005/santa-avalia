@@ -1,4 +1,4 @@
-import { PickedGoogleForm } from "@/features/google-forms/types/google-picker.types";
+import { PickedGoogleForm } from "@/shared/types/google-forms/google-picker.types";
 
 export interface GoogleFormsCreateTabProps {
   isAuthenticated: boolean;

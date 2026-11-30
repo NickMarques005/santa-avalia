@@ -3,8 +3,8 @@ import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { EVENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
 import { Response } from "@/shared/types/api/response.types";
-import type { AcademicEvent } from "@/features/events/types/event.types";
-import type { EventSettings } from "@/features/events/types/event.settings.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
+import type { EventSettings } from "@/shared/types/event/event.settings.types";
 
 export interface UpdateEventSettingsVars {
   id: string;

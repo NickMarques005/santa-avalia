@@ -2,8 +2,8 @@ import { useQuery, keepPreviousData, UseQueryResult } from "@tanstack/react-quer
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { EVENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { PaginatedResult } from "@/shared/types/api/pagination.types";
-import type { EventMember } from "@/features/events/types/event.types";
-import type { EventRole } from "@/features/events/types/event.structure.types";
+import type { EventMember } from "@/shared/types/event/event.types";
+import type { EventRole } from "@/shared/types/event/event.structure.types";
 
 // Categorias filtráveis: "organizador" é flag (organizerIds), não role de
 // usuário — no backend as categorias são exclusivas (organizador só casa

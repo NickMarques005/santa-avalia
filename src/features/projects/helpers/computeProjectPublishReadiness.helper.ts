@@ -1,5 +1,5 @@
-import type { FormAssignment } from "@/features/form/types/form-assignment.types";
-import type { FormStatus } from "@/features/form/types/form.types";
+import type { FormAssignment } from "@/shared/types/form/form-assignment.types";
+import type { FormStatus } from "@/shared/types/form/form.types";
 
 export interface ProjectPublishReadiness {
   canPublish: boolean;

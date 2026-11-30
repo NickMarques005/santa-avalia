@@ -4,13 +4,13 @@ import { ResponseFormProviderGroup } from "@/app/contexts/local/response-form/Re
 import { useResponseFormFeatures } from "@/shared/hooks/app-form/useResponseFormFeatures";
 import { syncScoringWithSettings } from "@/shared/lib/scoring/sync";
 import { resolveGradeMode } from "@/shared/lib/scoring/gradeMode";
-import { DEFAULT_FORM_SETTINGS } from "@/features/form/types/form-settings.types";
-import { DEFAULT_FORM_SCORING_CONFIG } from "@/features/form/types/form-scoring.types";
+import { DEFAULT_FORM_SETTINGS } from "@/shared/types/form/form-settings.types";
+import { DEFAULT_FORM_SCORING_CONFIG } from "@/shared/types/form/form-scoring.types";
 import {
   evaluationAnswersToFormResponses,
   evaluationAnswersToScoringData,
 } from "@/features/evaluations/helpers/evaluationAnswers.helpers";
-import { FormResponses, FormScoringData } from "@/features/form/types/form.response.types";
+import { FormResponses, FormScoringData } from "@/shared/types/form/form.response.types";
 import { useQueryClient } from "@tanstack/react-query";
 import { useAutoSaveEvaluation } from "@/features/evaluations/services/useAutoSaveEvaluation.api";
 import { evaluationDetailKey } from "@/features/evaluations/services/evaluationQueryKeys";
@@ -20,7 +20,7 @@ import FormBuilderLoaderBox from "@/shared/components/feedback/loader/FormBuilde
 import MakeEvaluationForm from "../MakeEvaluationForm";
 import { ResponseAttachmentsProvider } from "@/app/contexts/local/response-form/ResponseAttachmentsContext";
 import { EvaluationVideoPlaybackProvider } from "@/app/contexts/local/response-form/ResponseVideoPlaybackContext";
-import type { EvaluationAttachment } from "@/features/evaluations/types/evaluation.types";
+import type { EvaluationAttachment } from "@/shared/types/evaluation/evaluation.types";
 import { EvaluationStateNotice } from "@/features/evaluations/components/_shared/EvaluationStateNotice";
 import { resolveEvaluationLoadError } from "@/features/evaluations/helpers/evaluationStateView";
 

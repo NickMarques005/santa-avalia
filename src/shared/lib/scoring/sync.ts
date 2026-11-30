@@ -1,6 +1,6 @@
-import { ScoringMode, FormScoringConfig } from "@/features/form/types/form-scoring.types";
-import { FormSettings } from "@/features/form/types/form-settings.types";
-import { Form } from "@/features/form/types/form.types";
+import { ScoringMode, FormScoringConfig } from "@/shared/types/form/form-scoring.types";
+import { FormSettings } from "@/shared/types/form/form-settings.types";
+import { Form } from "@/shared/types/form/form.types";
 
 /**
  * Verifica se scoring está habilitado baseado no scoringMode

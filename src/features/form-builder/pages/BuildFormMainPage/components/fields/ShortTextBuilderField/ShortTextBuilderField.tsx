@@ -2,7 +2,7 @@ import React from "react";
 import BuilderQuestionFieldWrapper from "../../cards/_pieces/BuilderQuestionFieldWrapper";
 import { ShortTextBuilderFieldProps } from "./types";
 import BuilderEditableInput from "../_editable-fields/BuilderEditableInput";
-import { TextValidationConfig } from "@/features/form/types/form-question-config.types";
+import { TextValidationConfig } from "@/shared/types/form/form-question-config.types";
 import { useBuilderFormActions } from "@/features/form-builder/contexts/BuilderFormActionsContext";
 
 const ShortTextBuilderField: React.FC<ShortTextBuilderFieldProps> = ({

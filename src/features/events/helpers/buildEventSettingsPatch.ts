@@ -1,7 +1,7 @@
 import type { FieldNamesMarkedBoolean } from "react-hook-form";
-import type { EventSettings } from "@/features/events/types/event.settings.types";
-import type { EventRole } from "@/features/events/types/event.structure.types";
-import type { EventRolePermissionsMap } from "@/features/events/types/event.permissions.types";
+import type { EventSettings } from "@/shared/types/event/event.settings.types";
+import type { EventRole } from "@/shared/types/event/event.structure.types";
+import type { EventRolePermissionsMap } from "@/shared/types/event/event.permissions.types";
 
 const SETTINGS_GROUP_KEYS = [
   "visibility",

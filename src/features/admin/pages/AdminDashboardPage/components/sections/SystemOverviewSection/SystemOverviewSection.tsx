@@ -4,7 +4,7 @@ import clsx from "clsx";
 import DashboardCardSection from "@/shared/components/layout/dashboard/DashboardCardSection";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
-import type { SystemMetricItem } from "@/shared/types/features/system/system-overview.types";
+import type { SystemMetricItem } from "@/shared/types/common/system/system-overview.types";
 import { useGetSystemHealth } from "@/features/admin/services/operations/adminSystem.api";
 import { useGetLogSummary } from "@/features/admin/services/operations/adminLogs.api";
 import { useGetStorageOverview } from "@/features/admin/services/operations/adminStorage.api";

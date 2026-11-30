@@ -1,7 +1,7 @@
 import React from "react";
 import CustomAnimatedSlider from "@/shared/components/media/slider/CustomAnimatedSlider/CustomAnimatedSlider";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel/ConfirmationFloatingPanel";
-import { RecentFormItemData } from "@/features/form/types/form.item.types";
+import { RecentFormItemData } from "@/shared/types/form/form.item.types";
 import RecentFormMiniCard from "../RecentFormMiniCard";
 import { useRecentFormActions } from "../../hooks/useRecentFormActions";
 

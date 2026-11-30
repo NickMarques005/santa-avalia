@@ -6,7 +6,7 @@ import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown"
 import {
   EventFormBuilderSettings,
   EventSettings,
-} from "@/features/events/types/event.settings.types";
+} from "@/shared/types/event/event.settings.types";
 
 // Padrões do evento para os formulários dele. Campo em branco/"preferência pessoal" = null = vale o que cada
 // editor definiu nas próprias preferências do Form Builder; preenchido = o evento vence. `null` (e não undefined)

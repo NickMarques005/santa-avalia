@@ -7,7 +7,7 @@ import FloatingPanelFooter from "@/shared/components/overlay/floating-panel/Floa
 import Button from "@/shared/components/controls/toggle/button/Button";
 import { requestToastService } from "@/resources/toast/requestToastService";
 import useCreateReportSchedule from "@/features/reports/services/useCreateReportSchedule.api";
-import type { ReportGenerateRequest } from "@/features/reports/types/report.types";
+import type { ReportGenerateRequest } from "@/shared/types/report/report.types";
 
 interface ReportScheduleFloatingPanelProps {
   isOpen: boolean;

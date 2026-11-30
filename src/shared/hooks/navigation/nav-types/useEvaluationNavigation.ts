@@ -1,5 +1,5 @@
 import { useNavigationHelper } from "../helper/useNavigationHelper";
-import { CompleteEvaluationsPaths } from "@/features/evaluations/constants/evaluationPaths";
+import { CompleteEvaluationsPaths } from "@/shared/constants/paths/evaluationPaths";
 
 interface NavigateParams {
   replace?: boolean;

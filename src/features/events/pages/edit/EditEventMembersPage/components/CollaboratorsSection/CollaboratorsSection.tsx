@@ -13,7 +13,7 @@ import {
 } from "react-icons/tb";
 import { TiHeartFullOutline } from "react-icons/ti";
 import { LuMail, LuCircleDot, LuInfo } from "react-icons/lu";
-import { EventMember } from "@/features/events/types/event.types";
+import { EventMember } from "@/shared/types/event/event.types";
 import MemberInlineStatCard from "../MemberInlineStatCard";
 import PageSectionCard from "@/shared/components/composition/section/PageSectionCard";
 import { useEventPresence } from "@/features/events/contexts/edit/EditEventSocketContext";

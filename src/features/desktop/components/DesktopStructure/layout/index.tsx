@@ -14,7 +14,7 @@ import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import AppMenuPopover from "@/shared/components/overlay/popover/AppMenuPopover";
 import AccountMenuPopover from "@/shared/components/overlay/popover/AccountMenuPopover";
 import NotificationController from "@/features/notifications/controller/NotificationController";
-import MobileDesktopHeader from "@/shared/components/navigation/header/MobileDesktopHeader";
+import MobileDesktopHeader from "@/features/app/components/headers/MobileDesktopHeader";
 import MobileDesktopSidebar from "@/features/desktop/components/MobileDesktopSidebar";
 import useScrollbarWidth from "@/shared/hooks/ui/scroll/useScrollbarWidth";
 import { useRef, useMemo, Suspense } from "react";

@@ -1,7 +1,7 @@
 import React from "react";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import styles from "./EditedEventCard.module.scss";
-import { RecentlyEditedEventItem } from "@/features/events/types/event.item.types";
+import { RecentlyEditedEventItem } from "@/shared/types/event/event.item.types";
 import { EVENT_STATUS_CONFIG } from "@/shared/constants/component/event-status.map.labels";
 import { LuCalendar, LuFolderOpen } from "react-icons/lu";
 

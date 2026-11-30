@@ -5,7 +5,7 @@ import FormControlRow from "@/shared/components/composition/row/CustomControlRow
 import MuiSwitchButton from "@/shared/mui/components/toggle/MuiSwitchButton";
 import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown";
 import { useCurrentEditEvent } from "@/features/events/contexts/edit/CurrentEditEventContext";
-import { EventSettings } from "@/features/events/types/event.settings.types";
+import { EventSettings } from "@/shared/types/event/event.settings.types";
 
 export const SettingEvaluationAnonymous: React.FC = () => {
   const { control } = useFormContext<EventSettings>();

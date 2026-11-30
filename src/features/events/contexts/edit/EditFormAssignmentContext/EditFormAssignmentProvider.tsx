@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useState } from "react";
 import { EditFormAssignmentContext } from "./EditFormAssignmentContext";
 import { EditFormAssignmentContextValue, EditFormAssignmentProviderProps } from "./types";
-import { FormAssignment } from "@/features/form/types/form-assignment.types";
+import { FormAssignment } from "@/shared/types/form/form-assignment.types";
 
 export const EditFormAssignmentProvider: React.FC<EditFormAssignmentProviderProps> = ({
   children,

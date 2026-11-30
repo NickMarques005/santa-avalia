@@ -3,7 +3,7 @@ import { Navigate } from "react-router-dom";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
 import { getEventLivePath } from "@/shared/constants/paths/app/event/eventPaths";
-import { isEventFinished } from "@/features/events/types/event.structure.types";
+import { isEventFinished } from "@/shared/types/event/event.structure.types";
 import { CurrentEventLiveProvider } from "@/features/events/contexts/live/CurrentLiveEventContext/CurrentEventLiveProvider";
 import { CurrentEventLiveSocketProvider } from "@/features/events/contexts/live/CurrentEventLiveSocketContext";
 import { useCurrentEventLive } from "@/features/events/contexts/live/CurrentLiveEventContext/useCurrentEventLive";

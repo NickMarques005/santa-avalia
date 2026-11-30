@@ -1,7 +1,7 @@
 import React from "react";
 import { MdSchool } from "react-icons/md";
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
-import type { DisciplineItem } from "@/features/disciplines/types/discipline.types";
+import type { DisciplineItem } from "@/shared/types/discipline/discipline.types";
 import styles from "./PublicResourceHoverCards.module.scss";
 
 const PublicDisciplineHoverCard: React.FC<{ discipline: DisciplineItem }> = ({

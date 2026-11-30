@@ -3,7 +3,7 @@ import { TbAlertTriangle, TbArrowRight, TbClock, TbMapPin, TbPresentation, TbVid
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink/ButtonLink";
 import { formatLiveTimeRange } from "@/features/events/helpers/live/formatLiveClock";
 import { buildCurrentEventLivePath } from "@/shared/constants/paths/app/event/currentEventLivePaths";
-import type { Occurrence } from "@/shared/types/features/period/period.types";
+import type { Occurrence } from "@/shared/types/common/period/period.types";
 import type { LiveSessionOverview } from "@/features/events/types/event.live.overview.types";
 import LiveHeaderPopoverShell from "../LiveHeaderPopoverShell/LiveHeaderPopoverShell";
 import LiveHeaderMetricBar from "../LiveHeaderMetricBar/LiveHeaderMetricBar";

@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo } from "react";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { UIHorizontalAlignment } from "@/shared/types/ui/placement.types";
-import { FormQuestion, FormImage } from "@/features/form/types/form-content.types";
+import { FormQuestion, FormImage } from "@/shared/types/form/form-content.types";
 import { BuilderMediaAlignmentContext } from "./BuilderMediaAlignmentContext";
 import { BuilderMediaAlignmentContextValue, BuilderMediaAlignmentProviderProps } from "./types";
 import { AlignableMediaItem } from "../../types/builder-media-aligment.types";

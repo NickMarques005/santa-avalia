@@ -13,7 +13,7 @@ import {
 import HoverOverflowListWrap from "@/shared/components/overlay/popover/HoverOverflowListWrap";
 import clsx from "clsx";
 import styles from "./EventResourcesSummarySection.module.scss";
-import type { EventCompactResources } from "@/features/events/types/event.compact.resources.types";
+import type { EventCompactResources } from "@/shared/types/event/event.compact.resources.types";
 import ResourcesListFloatingPanel from "./components/ResourcesListFloatingPanel";
 import { mapResourceItems } from "./helpers/resourceListItems";
 import type { PillItem, ResourceType } from "./types";

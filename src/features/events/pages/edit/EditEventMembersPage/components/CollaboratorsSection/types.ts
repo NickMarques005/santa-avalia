@@ -1,4 +1,4 @@
-import { AcademicEvent, EventMember } from "@/features/events/types/event.types";
+import { AcademicEvent, EventMember } from "@/shared/types/event/event.types";
 
 export interface CollaboratorsSectionProps {
   members: EventMember[];

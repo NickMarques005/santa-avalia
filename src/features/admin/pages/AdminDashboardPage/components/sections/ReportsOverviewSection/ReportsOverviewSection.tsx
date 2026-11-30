@@ -4,7 +4,7 @@ import DashboardCardSection from "@/shared/components/layout/dashboard/Dashboard
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { CompleteAdminPaths } from "@/shared/constants/paths/app/admin/adminPaths";
 import { ReportOverviewData } from "@/features/reports/types/report-overview.types";
-import type { ReportType } from "@/features/reports/types/report.types";
+import type { ReportType } from "@/shared/types/report/report.types";
 import { useGetAdminReportsOverview } from "@/features/admin/services/dashboard/adminDashboard.api";
 import styles from "./ReportsOverviewSection.module.scss";
 import ReportTypeCard from "./components/ReportTypeCard";

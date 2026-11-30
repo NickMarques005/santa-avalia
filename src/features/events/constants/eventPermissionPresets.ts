@@ -1,9 +1,9 @@
-import { EVENT_ROLE_PERMISSIONS } from "@/features/events/types/event.permissions.types";
+import { EVENT_ROLE_PERMISSIONS } from "@/shared/types/event/event.permissions.types";
 import type {
   EventPermissionPreset,
   EventRolePermissions,
   EventRolePermissionsMap,
-} from "@/features/events/types/event.permissions.types";
+} from "@/shared/types/event/event.permissions.types";
 import { DefaultEventRolePermissions } from "./defaultEventRolePermissions";
 
 const allTrue = (): Partial<EventRolePermissions> =>

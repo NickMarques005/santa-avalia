@@ -1,5 +1,5 @@
 import React from "react";
-import { FormAssignment } from "@/features/form/types/form-assignment.types";
+import { FormAssignment } from "@/shared/types/form/form-assignment.types";
 
 // Edição de 1 vínculo form×projeto já existente (accessMode/relativeWeight/
 // gradedEvaluators). FormAssignment sozinho não carrega projectId de forma

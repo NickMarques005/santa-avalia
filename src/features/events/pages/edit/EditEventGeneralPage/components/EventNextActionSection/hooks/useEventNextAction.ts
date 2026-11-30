@@ -5,7 +5,7 @@ import useNow from "@/shared/hooks/time/now/useNow";
 import { useEventProjectCount } from "@/features/events/hooks/useEventProjectCount";
 import { useOpenGenerateReport } from "@/features/reports/hooks/useOpenGenerateReport";
 import { eventReportOrigin } from "@/features/reports/helpers/reportOrigin.helpers";
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 import { useGeneralPageNavigation } from "../../../hooks/useGeneralPageNavigation";
 import { resolveEventNextAction } from "../helpers/resolveEventNextAction";
 import type { EventNextAction } from "../types";

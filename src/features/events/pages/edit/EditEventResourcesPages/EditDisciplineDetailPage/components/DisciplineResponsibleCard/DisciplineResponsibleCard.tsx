@@ -1,7 +1,7 @@
 import React from "react";
 import { FaUser } from "react-icons/fa6";
 import AvatarWrap from "@/shared/components/primitives/avatar/AvatarWrap";
-import { AcademicResponsible } from "@/features/disciplines/types/discipline.types";
+import { AcademicResponsible } from "@/shared/types/discipline/discipline.types";
 import styles from "./DisciplineResponsibleCard.module.scss";
 
 interface DisciplineResponsibleCardProps {

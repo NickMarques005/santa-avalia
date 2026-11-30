@@ -13,7 +13,7 @@ import SectionGrid from "@/shared/components/composition/grid/SectionGrid";
 import SectionGridItem from "@/shared/components/composition/grid/SectionGridItem";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import AddUserToEventFloatingPanel from "@/features/events/components/AddUserToEventFloatingPanel";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 import { useNavigate } from "react-router-dom";
 import {
   buildProjectDetailPath,

@@ -2,8 +2,8 @@ import React, { useMemo, useState } from "react";
 import clsx from "clsx";
 import { LuChevronDown, LuEyeOff, LuGitBranch, LuSkipForward } from "react-icons/lu";
 import styles from "./PreviewLogicTrail.module.scss";
-import type { FormSection } from "@/features/form/types/form.types";
-import type { FormResponses } from "@/features/form/types/form.response.types";
+import type { FormSection } from "@/shared/types/form/form.types";
+import type { FormResponses } from "@/shared/types/form/form.response.types";
 import { toAnswersByQuestionId } from "@/shared/lib/form-flow/formFlow";
 import { explainFormFlow, type FlowJumpCause } from "@/shared/lib/form-flow/formFlowTrail";
 

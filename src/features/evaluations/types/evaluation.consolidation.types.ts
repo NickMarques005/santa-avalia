@@ -1,4 +1,4 @@
-import type { EvaluationContextType } from "./evaluation.types";
+import type { EvaluationContextType } from "../../../shared/types/evaluation/evaluation.types";
 
 // Contratos de leitura da consolidação (Fase 4b) — espelham `consolidation.dto.ts` do backend. Tudo é CALCULADO no
 // servidor (a partir do `finalPercentage` das avaliações concluídas e não descartadas); o front só exibe.

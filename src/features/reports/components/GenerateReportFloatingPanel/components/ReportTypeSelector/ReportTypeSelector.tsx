@@ -7,7 +7,7 @@ import {
   REPORT_TYPE_DESCRIPTIONS,
   REPORT_TYPE_FILLED_ICON,
 } from "@/features/reports/constants/reportTypeVisuals";
-import type { ReportType } from "@/features/reports/types/report.types";
+import type { ReportType } from "@/shared/types/report/report.types";
 
 interface ReportTypeSelectorProps {
   // `undefined` = ainda não escolhido (página `/criar`, onde os passos começam em aberto).

@@ -11,7 +11,7 @@ import { formatDateCompactLabel } from "@/shared/utils/date/formatDate";
 import {
   FormOverviewItem,
   isProjectFormItem,
-} from "@/features/form/types/form.item.types";
+} from "@/shared/types/form/form.item.types";
 import {
   FORM_STATUS_LABEL,
   FORM_STATUS_VARIANT,

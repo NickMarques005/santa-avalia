@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { format, parseISO, startOfMonth } from "date-fns";
-import type { EventPeriod, Occurrence } from "@/shared/types/features/period/period.types";
+import type { EventPeriod, Occurrence } from "@/shared/types/common/period/period.types";
 import BasePopover from "@/shared/components/overlay/popover/BasePopover";
 import DefaultBottomSheet from "@/shared/components/overlay/bottom-sheet/DefaultBottomSheet";
 import useNow from "@/shared/hooks/time/now/useNow";

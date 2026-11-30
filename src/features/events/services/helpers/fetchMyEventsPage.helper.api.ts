@@ -2,10 +2,10 @@ import { PaginatedResult } from "@/shared/types/api/pagination.types";
 import {
   MyEventItem,
   MyEventsMeta,
-} from "@/features/events/types/event.item.types";
+} from "@/shared/types/event/event.item.types";
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { EVENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { EventStatus } from "@/features/events/types/event.structure.types";
+import type { EventStatus } from "@/shared/types/event/event.structure.types";
 
 interface FetchMyEventsPageArgs {
   pageParam: number;

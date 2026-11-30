@@ -1,7 +1,7 @@
 import { useInfiniteRequestQuery } from "@/resources/api/useInfiniteRequestQuery";
 import { fetchPagination } from "@/resources/api/FetchPagination";
 import { MY_FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import { BuilderEventFolder } from "@/features/form-builder/types/form-builder-import.types";
+import { BuilderEventFolder } from "@/shared/types/form-builder/form-builder-import.types";
 
 const DEFAULT_LIMIT = 10;
 

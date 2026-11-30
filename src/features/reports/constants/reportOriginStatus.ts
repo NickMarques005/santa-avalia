@@ -1,6 +1,6 @@
 import { EVALUATION_RESOURCE_STATUS } from "@/features/evaluations/constants/evaluationResourceStatus.config";
-import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
-import type { ProjectStatus } from "@/features/projects/types/project.types";
+import type { EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
+import type { ProjectStatus } from "@/shared/types/project/project.types";
 import type { ResourceStatusEntry } from "@/shared/constants/component/resource-status-tone.config";
 
 // Status da origem escolhida no passo 2 do relatório: o badge aparece na opção do dropdown e o aviso

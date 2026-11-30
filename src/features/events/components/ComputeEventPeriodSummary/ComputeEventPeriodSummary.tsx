@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./ComputeEventPeriodSummary.module.scss";
-import { EventPeriod } from "@/shared/types/features/period/period.types";
+import { EventPeriod } from "@/shared/types/common/period/period.types";
 import { useEventPeriodSummary } from "@/features/events/hooks/useEventPeriodSummary";
 import { MdOutlineNearbyError } from "react-icons/md";
 import { PiWarningFill } from "react-icons/pi";

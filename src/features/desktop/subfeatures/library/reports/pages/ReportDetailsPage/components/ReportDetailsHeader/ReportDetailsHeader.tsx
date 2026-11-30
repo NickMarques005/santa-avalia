@@ -15,7 +15,7 @@ import { REPORT_FORMAT_CONFIG } from "@/features/events/pages/edit/EditEventReso
 import { formatReportFileSize } from "@/features/reports/helpers/formatReportFileSize";
 import { getReportSubject } from "@/features/reports/helpers/getReportSubject";
 import { canDownloadReport, canShareReport } from "@/features/reports/hooks/useReportActions";
-import type { ReportItem } from "@/features/reports/types/report.types";
+import type { ReportItem } from "@/shared/types/report/report.types";
 
 type HeaderAction = "save_template" | "delete";
 

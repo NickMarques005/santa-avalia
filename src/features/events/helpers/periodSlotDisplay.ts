@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { eachDayOfInterval, format, getDay, parseISO } from "date-fns";
-import type { EventPeriod, EventPeriodSlot } from "@/shared/types/features/period/period.types";
+import type { EventPeriod, EventPeriodSlot } from "@/shared/types/common/period/period.types";
 import { formatMonthDayFromISOString } from "@/shared/utils/date/formatDate";
 
 // Paleta dos horários da agenda — fonte única pro card do horário, o calendário e o

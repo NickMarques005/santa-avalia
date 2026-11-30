@@ -1,5 +1,5 @@
-import { FormContent, isFormQuestion } from "@/features/form/types/form-content.types";
-import { FormSection } from "@/features/form/types/form.types";
+import { FormContent, isFormQuestion } from "@/shared/types/form/form-content.types";
+import { FormSection } from "@/shared/types/form/form.types";
 import {
   FormBuilderDragPreviewItem,
   FormBuilderDragPreviewKind,

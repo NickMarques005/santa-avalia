@@ -1,7 +1,7 @@
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import HorizontalScrollSlider from "@/shared/components/media/slider/HorizontalScrollSlider/HorizontalScrollSlider";
-import { FormQuestionType } from "@/features/form/types/form-question-config.types";
+import { FormQuestionType } from "@/shared/types/form/form-question-config.types";
 import styles from "./ToolboxTopBar.module.scss";
 import { ToolboxTopBarProps } from "./types";
 import { BUILDER_TOOLBOX_CATEGORIES } from "../../../../../constants/toolbox.categories.options";

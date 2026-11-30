@@ -1,4 +1,4 @@
-import { EventPillItem } from "@/features/events/types/event.item.types";
+import { EventPillItem } from "@/shared/types/event/event.item.types";
 
 export interface EventPillsRowProps<T extends EventPillItem = EventPillItem> {
   events: T[];

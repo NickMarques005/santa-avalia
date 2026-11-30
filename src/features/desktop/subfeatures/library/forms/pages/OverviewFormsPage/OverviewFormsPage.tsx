@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo } from "react";
 import { Navigate } from "react-router-dom";
 import { useEligibleSelection, type SelectionEligibility } from "@/shared/hooks/ui/selection/useEligibleSelection";
-import { isProjectFormItem, type FormOverviewItem } from "@/features/form/types/form.item.types";
+import { isProjectFormItem, type FormOverviewItem } from "@/shared/types/form/form.item.types";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
 import { FORMS_BIN_SLUG, FORMS_DEFAULT_TAB, FORMS_TAB_EMPTY_DESCRIPTION, FORMS_TAB_SLUG } from "@/features/form/constants/formOverview.constants";
 import ScreenFrame from "@/shared/components/composition/screen/ScreenFrame";

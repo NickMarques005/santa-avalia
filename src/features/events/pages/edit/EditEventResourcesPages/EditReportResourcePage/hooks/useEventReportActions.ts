@@ -2,7 +2,7 @@ import { useCallback, useMemo } from "react";
 import useReportActions from "@/features/reports/hooks/useReportActions";
 import { useNavigationHelper } from "@/shared/hooks/navigation/helper/useNavigationHelper";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
-import type { ReportItem } from "@/features/reports/types/report.types";
+import type { ReportItem } from "@/shared/types/report/report.types";
 import type { ReportItemActionHandlers } from "../constants/reportItem.actions";
 
 // Ações das linhas/cards de relatório do evento: abrir (detalhe na biblioteca), baixar, compartilhar e excluir — as três

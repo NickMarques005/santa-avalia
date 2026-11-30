@@ -1,5 +1,5 @@
 // formSettings.config.ts
-import { FormSettings, SettingOption, SettingSection } from "@/features/form/types/form-settings.types";
+import { FormSettings, SettingOption, SettingSection } from "@/shared/types/form/form-settings.types";
 import { formVisibilityOptions } from "@/features/form/constants/formVisibility.constants";
 
 /**

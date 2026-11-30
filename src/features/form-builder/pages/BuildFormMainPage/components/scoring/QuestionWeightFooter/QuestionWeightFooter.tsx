@@ -20,8 +20,8 @@ import {
   questionHasChoiceWeights,
   questionHasGridWeights,
   questionHasScaleScoring,
-} from "@/features/form/types/form-question-config.types";
-import { isFormQuestion } from "@/features/form/types/form-content.types";
+} from "@/shared/types/form/form-question-config.types";
+import { isFormQuestion } from "@/shared/types/form/form-content.types";
 import ChoiceWeightsSection from "../sections/ChoiceWeightsSection";
 import { withOtherAsOption } from "@/shared/lib/scoring/rescale";
 import RubricSection from "../sections/RubricSection";

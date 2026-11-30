@@ -13,7 +13,7 @@ import { REPORT_STATUS_CONFIG } from "@/features/admin/constants/report-status.m
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import { getReportSubject } from "@/features/reports/helpers/getReportSubject";
 import { formatReportFileSize } from "@/features/reports/helpers/formatReportFileSize";
-import type { ReportItem, ReportStatus } from "@/features/reports/types/report.types";
+import type { ReportItem, ReportStatus } from "@/shared/types/report/report.types";
 import { formatCompactRelativeTime } from "@/shared/utils/date/formatDate";
 import styles from "./ReportsTableColumns.module.scss";
 

@@ -19,7 +19,7 @@ import ScreenContent from "@/shared/components/composition/screen/ScreenFrame/Sc
 import useEvaluationNavigation from "@/shared/hooks/navigation/nav-types/useEvaluationNavigation";
 import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
 import type { EvaluationOverviewBannerItem } from "@/features/evaluations/types/evaluation.overview.types";
-import type { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import type { EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
 
 const EVALUATIONS_PAGE_SIZE = GRID_PAGE_SIZE;
 // "Continue de onde parou": as mais recentes entre as em andamento.

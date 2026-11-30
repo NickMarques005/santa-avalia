@@ -7,7 +7,7 @@ import { useUnpublishMyForm } from "@/features/form/services/useUnpublishMyForm.
 import { useUnpublishEventForm } from "@/features/form/services/useUnpublishEventForm.api";
 import { validateFormForPublish } from "@/shared/lib/publish/publishValidation";
 import { withEffectiveScoring } from "@/shared/lib/scoring/sync";
-import type { Form } from "@/features/form/types/form.types";
+import type { Form } from "@/shared/types/form/form.types";
 import type { ValidationResult } from "@/shared/lib/scoring/validation";
 import { cancelScheduledAutoSave } from "@/app/stores/form-builder/helpers/autoSaveScheduler.helpers";
 import { formToastService } from "@/resources/toast/formToastService";

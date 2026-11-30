@@ -1,4 +1,4 @@
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 import type { UpdateEventInfoPayload } from "@/features/events/types/event.update.types";
 import type { Response } from "@/shared/types/api/response.types";
 

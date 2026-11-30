@@ -4,7 +4,7 @@ import BaseGrid from "@/shared/components/display/grid/BaseGrid";
 import MyEventGridCard from "@/features/events/components/_cards/MyEventGridCard";
 import SkeletonMyEventGridCard from "@/shared/components/feedback/skeleton/card/event/SkeletonMyEventGridCard";
 import { useUser } from "@/app/contexts/global/user/UserContext";
-import type { MyEventItem } from "@/features/events/types/event.item.types";
+import type { MyEventItem } from "@/shared/types/event/event.item.types";
 import { MyEventsAwaitingDateGridProps } from "./types";
 import styles from "./MyEventsAwaitingDateGrid.module.scss";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";

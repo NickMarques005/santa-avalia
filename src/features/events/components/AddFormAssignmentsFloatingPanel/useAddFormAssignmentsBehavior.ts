@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useCreateFormAssignmentsBulk } from "@/features/form/services/form-assignment/useCreateFormAssignmentsBulk.api";
-import type { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evaluator.types";
-import type { EventMember } from "@/features/events/types/event.types";
+import type { FormAssignedEvaluator } from "@/shared/types/form/form-assigned-evaluator.types";
+import type { EventMember } from "@/shared/types/event/event.types";
 
 function extractErrorMessage(error: unknown, fallback: string): string {
   return error instanceof Error && error.message ? error.message : fallback;

@@ -1,8 +1,8 @@
 import { nanoid } from "nanoid";
 import type { StateCreator } from "zustand";
 import type { FormBuilderStore, EditActions } from "../types";
-import type { FormSection } from "@/features/form/types/form.types";
-import type { FormContent } from "@/features/form/types/form-content.types";
+import type { FormSection } from "@/shared/types/form/form.types";
+import type { FormContent } from "@/shared/types/form/form-content.types";
 import { createFormBuilderAction } from "@/features/form-builder/types/form-builder-history.types";
 import { recordHistory } from "../middlewares/history.middleware";
 import {
@@ -16,7 +16,7 @@ import { infoToastService } from "@/resources/toast/infoToastService";
 import { reconcileScoringInStore } from "../helpers/scoring-reconcile.helpers";
 import { pruneDanglingLogicInStore } from "../helpers/logic-prune.helpers";
 import { cloneSectionsWithFreshIds, remapVisibilityRule } from "../helpers/clone-sections.helpers";
-import { isFormQuestion } from "@/features/form/types/form-content.types";
+import { isFormQuestion } from "@/shared/types/form/form-content.types";
 import { updateStateWithSections } from "../helpers/form-sync.helpers";
 import { triggerFormBuilderAutoSave } from "./persistence.actions";
 

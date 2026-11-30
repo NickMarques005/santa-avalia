@@ -5,7 +5,7 @@ import {
   mergeEventSettingsEnvelope,
   type EventDetailQueryData,
 } from "@/features/events/helpers/mergeEventInfoIntoCache";
-import type { EventSettings } from "@/features/events/types/event.settings.types";
+import type { EventSettings } from "@/shared/types/event/event.settings.types";
 
 export interface UseEventSettingsUpdateServiceParams {
   id: string;

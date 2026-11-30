@@ -1,4 +1,4 @@
-import type { Evaluation } from "@/features/evaluations/types/evaluation.types";
+import type { Evaluation } from "@/shared/types/evaluation/evaluation.types";
 
 // Payload de `evaluation:updated` (room pessoal do avaliador): a avaliação completa SEM o que é só da gestão
 // (`discardReason`/`discardedById`). Chega a cada autosave, envio, bloqueio, reabertura e descarte.

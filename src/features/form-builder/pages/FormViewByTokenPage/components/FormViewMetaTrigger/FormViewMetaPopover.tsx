@@ -4,7 +4,7 @@ import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import AvatarGroup from "@/shared/components/primitives/group/AvatarGroup";
 import images from "@/shared/utils/ui/images/images";
 import styles from "./FormViewMetaPopover.module.scss";
-import { FormUser } from "@/features/form/types/form.types";
+import { FormUser } from "@/shared/types/form/form.types";
 
 interface FormViewMetaPopoverProps {
   isOpen: boolean;

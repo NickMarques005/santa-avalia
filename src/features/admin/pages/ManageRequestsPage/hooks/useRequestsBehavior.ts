@@ -4,7 +4,7 @@ import { useRequestFilters } from "./useRequestFilters";
 import { useRequestManagementService } from "@/features/admin/hooks/useRequestManagementService";
 import { useCommittedValue } from "@/shared/hooks/sync/useCommittedValue";
 import { InvitationFilterType } from "@/features/invitation/constants/userInvitationFilterDropdown.options";
-import { RequestType } from "@/features/request/types/request.types";
+import { RequestType } from "@/shared/types/request/request.types";
 
 const PAGINATION_SIZE = 20;
 

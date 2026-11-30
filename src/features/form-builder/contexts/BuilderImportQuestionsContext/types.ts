@@ -1,4 +1,4 @@
-import { FormWithSections } from "../../types/form-builder-import.types";
+import { FormWithSections } from "../../../../shared/types/form-builder/form-builder-import.types";
 import {
   FlatMappedForm,
   MappedFormImportableItem,

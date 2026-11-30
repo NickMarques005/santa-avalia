@@ -1,6 +1,6 @@
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { MY_FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { Form } from "@/features/form/types/form.types";
+import type { Form } from "@/shared/types/form/form.types";
 
 // GET forms/view/:viewToken — requer autenticação, somente leitura,
 // disponível em qualquer status (RDN-3M §6). Mesmo shape de `Form` do

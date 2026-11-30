@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { MY_FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { FormOverviewItem } from "@/features/form/types/form.item.types";
+import type { FormOverviewItem } from "@/shared/types/form/form.item.types";
 
 export interface ArchiveMyFormVars {
   formId: string;

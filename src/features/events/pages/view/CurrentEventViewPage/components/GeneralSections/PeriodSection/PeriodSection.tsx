@@ -13,7 +13,7 @@ import {
 
 import styles from "./PeriodSection.module.scss";
 import type { PeriodSectionProps } from "./types";
-import type { EventPeriodSlot } from "@/shared/types/features/period/period.types";
+import type { EventPeriodSlot } from "@/shared/types/common/period/period.types";
 import {
   formatDay,
   formatMonthShort,

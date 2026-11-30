@@ -1,6 +1,6 @@
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { REPORT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { ReportShareLink } from "@/features/reports/types/report.types";
+import type { ReportShareLink } from "@/shared/types/report/report.types";
 import type { Response } from "@/shared/types/api/response.types";
 
 // Links do relatório (mais novo primeiro), sem o token — ele só existe na resposta da criação. `active` vencido já vem `expired`.

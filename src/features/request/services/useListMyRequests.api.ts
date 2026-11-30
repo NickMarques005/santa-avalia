@@ -1,7 +1,7 @@
 import { useQuery, UseQueryResult } from "@tanstack/react-query";
 import { REQUEST_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { Response } from "@/shared/types/api/response.types";
-import { RequestData } from "@/features/request/types/request.types";
+import { RequestData } from "@/shared/types/request/request.types";
 
 type Data = Response<RequestData[]>;
 

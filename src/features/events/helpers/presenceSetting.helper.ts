@@ -1,4 +1,4 @@
-import type { EventCollaborationSettings } from "@/features/events/types/event.settings.types";
+import type { EventCollaborationSettings } from "@/shared/types/event/event.settings.types";
 
 export type PresenceSurface = keyof NonNullable<EventCollaborationSettings["presence"]>;
 

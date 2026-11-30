@@ -1,6 +1,6 @@
 import type { EvaluatorInfo } from "./evaluator.types";
-import type { EvaluationStatus } from "./evaluation.types";
-import type { FormThemeColor } from "@/features/form/types/form-theme.types";
+import type { EvaluationStatus } from "../../../shared/types/evaluation/evaluation.types";
+import type { FormThemeColor } from "@/shared/types/form/form-theme.types";
 
 // Item de avaliação de modo geral — usado em qualquer lista/grid/card que
 // precise exibir uma avaliação sem carregar o peso de Evaluation completo

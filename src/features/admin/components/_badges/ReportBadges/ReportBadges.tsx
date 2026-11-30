@@ -9,7 +9,7 @@ import type {
   ReportListOrigin,
   ReportStatus,
   ReportType,
-} from "@/features/reports/types/report.types";
+} from "@/shared/types/report/report.types";
 import styles from "./ReportBadges.module.scss";
 
 // Badges de relatório do admin: fundo tingido + ícone, sem "dot" (regra de design do projeto).

@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from "react";
 import { PrintContextValue, PrintProviderProps } from "./types";
 import { PrintDocumentType, PrintState, PrintStatus } from "@/shared/types/print/print.types";
-import { DEFAULT_FORM_PRINT_OPTIONS, FormPrintOptions } from "@/features/form/types/form-print.types";
+import { DEFAULT_FORM_PRINT_OPTIONS, FormPrintOptions } from "@/shared/types/form/form-print.types";
 import { PrintContext } from "./PrintContext";
 
 export const PrintProvider: React.FC<PrintProviderProps> = ({ children }) => {

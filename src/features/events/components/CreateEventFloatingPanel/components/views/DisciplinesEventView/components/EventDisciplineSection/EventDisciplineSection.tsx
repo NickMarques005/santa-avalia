@@ -3,7 +3,7 @@ import { generateFakeId } from "@/shared/utils/id/generateFakeId";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import { FcGraduationCap } from "react-icons/fc";
 import { EventDisciplineSectionProps } from "./types";
-import { DisciplineItem } from "@/features/disciplines/types/discipline.types";
+import { DisciplineItem } from "@/shared/types/discipline/discipline.types";
 import DisciplineInput from "./components/DisciplineInput";
 import styles from "./EventDisciplineSection.module.scss";
 import ContentGroup from "@/shared/components/composition/group/ContentGroup";

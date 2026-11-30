@@ -1,4 +1,4 @@
-import { TextValidationCategory, TextValidationOperator, LengthValidationOperator, RegexValidationOperator } from "@/features/form/types/form-question-config.types";
+import { TextValidationCategory, TextValidationOperator, LengthValidationOperator, RegexValidationOperator } from "@/shared/types/form/form-question-config.types";
 import { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
 
 // Opções de categoria de validação

@@ -1,8 +1,8 @@
 import type { IconType } from "react-icons";
 // builder-drag.types.ts
-import { FormSection } from "@/features/form/types/form.types";
-import { FormContent, FormContentType } from "@/features/form/types/form-content.types";
-import { FormQuestionType } from "@/features/form/types/form-question-config.types";
+import { FormSection } from "@/shared/types/form/form.types";
+import { FormContent, FormContentType } from "@/shared/types/form/form-content.types";
+import { FormQuestionType } from "@/shared/types/form/form-question-config.types";
 
 // Tipos de drag & drop para o form builder
 export type DragItemType = "section" | "content";

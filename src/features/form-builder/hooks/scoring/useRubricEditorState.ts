@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { RubricLevel } from "@/features/form/types/form-scoring.types";
+import { RubricLevel } from "@/shared/types/form/form-scoring.types";
 import { validateRubricLevels } from "@/shared/lib/scoring/rubrics";
 
 /**

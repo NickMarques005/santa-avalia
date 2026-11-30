@@ -1,8 +1,8 @@
-import { DEFAULT_FORM_SETTINGS, FormSettings } from "@/features/form/types/form-settings.types";
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { DEFAULT_FORM_SETTINGS, FormSettings } from "@/shared/types/form/form-settings.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
 import { EventFormBasicFieldsValues } from "@/features/form/constants/eventFormFieldsSchema";
 import { FormGlobalSettings } from "@/features/settings/types/formGlobalSettings.types";
-import type { EventFormBuilderSettings } from "@/features/events/types/event.settings.types";
+import type { EventFormBuilderSettings } from "@/shared/types/event/event.settings.types";
 import { resolveFormBuilderPrefs } from "@/features/form/helpers/resolveFormBuilderPrefs.helper";
 
 /**

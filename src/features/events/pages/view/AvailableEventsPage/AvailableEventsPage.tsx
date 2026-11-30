@@ -12,7 +12,7 @@ import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-pane
 import { useAvailableEventsPageBehavior } from "./hooks/useAvailableEventsPageBehavior";
 import { useEventJoinAction } from "@/features/events/hooks/useEventJoinAction";
 import useEventNavigation from "@/shared/hooks/navigation/nav-types/useEventNavigation";
-import type { FeaturedEventItem } from "@/features/events/types/event.item.types";
+import type { FeaturedEventItem } from "@/shared/types/event/event.item.types";
 
 const AvailableEventsPage: React.FC = () => {
   const { controls, categories, data, status } =

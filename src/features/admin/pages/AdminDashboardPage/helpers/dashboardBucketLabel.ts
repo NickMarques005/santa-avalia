@@ -1,5 +1,5 @@
 import { MONTH_LABELS, WEEKDAY_LABELS } from "@/shared/constants/labels/default-period.labels";
-import type { TimelinePeriodKey } from "@/shared/types/features/period/period.types";
+import type { TimelinePeriodKey } from "@/shared/types/common/period/period.types";
 
 /** Rótulo do eixo X para o início de um bucket (UTC) — mesmo formato de `groupSubmissionsByPeriod`. */
 export function dashboardBucketLabel(period: TimelinePeriodKey, iso: string): string {

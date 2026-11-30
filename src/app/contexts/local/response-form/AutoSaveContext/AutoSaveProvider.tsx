@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { AutoSaveContext } from "./AutoSaveContext";
 import { AutoSaveProviderProps } from "./types";
-import { AutoSaveStatus, FormResponses, FormScoringData } from "@/features/form/types/form.response.types";
+import { AutoSaveStatus, FormResponses, FormScoringData } from "@/shared/types/form/form.response.types";
 import { formatHourFromISOString } from "@/shared/utils/date/formatDate";
 import { useResponseFormData } from "@/app/contexts/local/response-form/ResponseFormDataContext";
 import { useResponseScoringData } from "@/app/contexts/local/response-form/ResponseScoringDataContext";

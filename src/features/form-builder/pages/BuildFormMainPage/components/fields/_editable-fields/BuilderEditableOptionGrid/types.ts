@@ -1,5 +1,5 @@
 import { GridConfig } from "@/shared/types/components/base-fields.types";
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
 
 export interface BuilderEditableOptionGridProps {
   questionId?: string;

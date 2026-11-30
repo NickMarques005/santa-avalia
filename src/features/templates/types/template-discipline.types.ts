@@ -1,6 +1,6 @@
 import { GeneralTemplate, TemplateVisibility } from "./template-base.types";
-import { AcademicResponsible } from "@/features/disciplines/types/discipline.types";
-import { DynamicImage } from "@/shared/types/features/image/image.types";
+import { AcademicResponsible } from "@/shared/types/discipline/discipline.types";
+import { DynamicImage } from "@/shared/types/common/image/image.types";
 
 // Não estende Discipline (recurso de evento) — um template é desacoplado de
 // qualquer evento, então campos como eventId não fazem sentido aqui. Só

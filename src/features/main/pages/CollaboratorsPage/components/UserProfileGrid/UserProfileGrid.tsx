@@ -2,7 +2,7 @@
 import React from "react";
 import UserProfileCard from "../../../../../user/components/_cards/UserProfileCard";
 import SkeletonCardGrid from "@/shared/components/feedback/skeleton/grid/SkeletonCardGrid";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 import styles from "./UserProfileGrid.module.scss";
 import { UserProfileGridProps } from "./types";
 import VirtualizedGrid from "@/shared/components/display/grid/VirtualizedGrid";

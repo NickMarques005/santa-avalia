@@ -6,7 +6,7 @@ import EventResourceStatusBadge from "@/features/events/components/EventResource
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import { REPORT_TYPE_DESCRIPTIONS } from "@/features/reports/constants/reportTypeVisuals";
 import { formatReportFileSize } from "@/features/reports/helpers/formatReportFileSize";
-import type { ReportItem } from "@/features/reports/types/report.types";
+import type { ReportItem } from "@/shared/types/report/report.types";
 import { formatCompactRelativeTime } from "@/shared/utils/date/formatDate";
 import {
   getReportItemActions,

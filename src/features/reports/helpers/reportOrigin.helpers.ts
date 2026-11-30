@@ -1,7 +1,7 @@
-import { isEventFinished, type EventStatus } from "@/features/events/types/event.structure.types";
+import { isEventFinished, type EventStatus } from "@/shared/types/event/event.structure.types";
 import type { PresentationStatus } from "@/features/presentations/types/presentation.types";
 import { canScheduleReport } from "@/features/reports/helpers/canScheduleReport";
-import type { EventReportAppearance } from "@/features/reports/types/report.types";
+import type { EventReportAppearance } from "@/shared/types/report/report.types";
 import type { ReportOriginSource } from "@/features/reports/types/reportOrigin.types";
 
 // O mínimo de um evento que o relatório precisa (AcademicEvent e MyEventItem satisfazem).

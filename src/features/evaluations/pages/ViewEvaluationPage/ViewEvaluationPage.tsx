@@ -6,8 +6,8 @@ import { useGetEvaluationDetail } from "@/features/evaluations/services";
 import { evaluationAnswersToFormResponses, evaluationAnswersToScoringData } from "@/features/evaluations/helpers/evaluationAnswers.helpers";
 import { useAppFormScoringCalculations } from "@/shared/hooks/app-form/useAppFormScoringCalculations";
 import { syncScoringWithSettings } from "@/shared/lib/scoring/sync";
-import { DEFAULT_FORM_SETTINGS } from "@/features/form/types/form-settings.types";
-import { DEFAULT_FORM_SCORING_CONFIG } from "@/features/form/types/form-scoring.types";
+import { DEFAULT_FORM_SETTINGS } from "@/shared/types/form/form-settings.types";
+import { DEFAULT_FORM_SCORING_CONFIG } from "@/shared/types/form/form-scoring.types";
 import { buildActiveSections, resolveFormFlow, toAnswersByQuestionId } from "@/shared/lib/form-flow/formFlow";
 import FormResponseRenderer from "@/features/form-engine/components/response/FormResponseRenderer";
 import FormBuilderLoaderBox from "@/shared/components/feedback/loader/FormBuilderLoaderBox";
@@ -20,8 +20,8 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { ResponseAttachmentsProvider } from "@/app/contexts/local/response-form/ResponseAttachmentsContext";
 import { EvaluationVideoPlaybackProvider } from "@/app/contexts/local/response-form/ResponseVideoPlaybackContext";
-import type { EvaluationAttachment } from "@/features/evaluations/types/evaluation.types";
-import { CompleteEvaluationsPaths } from "@/features/evaluations/constants/evaluationPaths";
+import type { EvaluationAttachment } from "@/shared/types/evaluation/evaluation.types";
+import { CompleteEvaluationsPaths } from "@/shared/constants/paths/evaluationPaths";
 import { LuChartColumn } from "react-icons/lu";
 
 // Identidade estável: um `[]` novo a cada render refaria o valor do contexto de anexos.

@@ -4,7 +4,7 @@ import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptySt
 import { LuClipboardX, LuSearchX } from "react-icons/lu";
 import FormOverviewGridCard from "@/features/form/components/_cards/FormOverviewGridCard";
 import useFormsPresence from "@/features/form-builder/services/useFormsPresence.api";
-import type { FormOverviewItem } from "@/features/form/types/form.item.types";
+import type { FormOverviewItem } from "@/shared/types/form/form.item.types";
 import type { RenderViewType } from "@/shared/types/controls/view.types";
 import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import FormsOverviewTable from "../FormsOverviewTable";

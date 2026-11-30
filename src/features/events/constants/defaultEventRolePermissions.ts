@@ -2,7 +2,7 @@ import {
   EVENT_ROLE_PERMISSIONS,
   EventRolePermissions,
   EventRolePermissionsMap,
-} from "@/features/events/types/event.permissions.types";
+} from "@/shared/types/event/event.permissions.types";
 
 /**
  * Defaults aplicados quando um evento é criado (valores globais iniciais).

@@ -33,7 +33,7 @@ import { useEventChecklistProgress } from "@/features/events/pages/edit/EditEven
 import OnlineMembersPopover from "@/features/events/components/OnlineMembersPopover";
 import { getEventStatusDisplay } from "@/features/events/helpers/eventStatusDisplay";
 import { getUnpublishLockReason } from "@/features/events/helpers/eventStatusHandler";
-import type { EventStatus } from "@/features/events/types/event.structure.types";
+import type { EventStatus } from "@/shared/types/event/event.structure.types";
 
 // Mesmo rótulo/tom do header desktop (helper único), em pill sem dot
 const StatusBadge = ({ status }: { status: EventStatus }) => {

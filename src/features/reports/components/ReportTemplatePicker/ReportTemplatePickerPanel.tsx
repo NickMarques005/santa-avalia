@@ -12,7 +12,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import useDebouncedValue from "@/shared/hooks/time/delay/useDebounceValue";
 import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import { builtinReportPresets } from "@/features/reports/constants/reportPresets.constants";
-import type { ReportContext } from "@/features/reports/types/report.types";
+import type { ReportContext } from "@/shared/types/report/report.types";
 import { REPORT_FORMAT_OPTIONS } from "@/features/reports/components/GenerateReportFloatingPanel/constants/generateReportPanel.constants";
 import { presetFromTemplate } from "@/features/reports/helpers/reportPreset.helpers";
 import type { ReportPreset } from "@/features/reports/types/reportPreset.types";

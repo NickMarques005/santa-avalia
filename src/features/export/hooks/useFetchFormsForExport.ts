@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { fetchFormItemsForImportApi } from "@/resources/api/services/forms/formBuilder.api";
-import type { FormWithSections } from "@/features/form-builder/types/form-builder-import.types";
+import type { FormWithSections } from "@/shared/types/form-builder/form-builder-import.types";
 
 // Busca os dados completos (seções/conteúdo) dos forms selecionados pra
 // exportação — mesmo endpoint já usado pela sidebar de Importar Questões

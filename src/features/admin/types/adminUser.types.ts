@@ -1,7 +1,7 @@
 import type {
   AppUser,
   FilterAppUserStatus,
-} from "@/features/user/types/user.types";
+} from "@/shared/types/user/user.types";
 import type { UserRole } from "@/shared/types/auth/userRole.types";
 
 // Status

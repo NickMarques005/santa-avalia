@@ -6,7 +6,7 @@ import type {
   ReportListSort,
   ReportStatus,
   ReportType,
-} from "@/features/reports/types/report.types";
+} from "@/shared/types/report/report.types";
 
 // Lifecycle (pills da página de gerenciamento)
 

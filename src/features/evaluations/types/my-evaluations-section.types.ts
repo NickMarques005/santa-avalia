@@ -1,4 +1,4 @@
-import type { EvaluationStatus } from "./evaluation.types";
+import type { EvaluationStatus } from "../../../shared/types/evaluation/evaluation.types";
 
 // Resposta de `GET /evaluations/mine/section` — o servidor decide o estado (live > upcoming > done > empty) e monta o conteúdo.
 export type MyEvaluationsSectionState = "live" | "upcoming" | "done" | "empty";

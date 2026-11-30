@@ -10,7 +10,7 @@ import SelectDropdown from "@/shared/components/overlay/dropdown/SelectDropdown/
 import EventsSearchInput from "@/features/events/components/EventsSearchInput";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import type { SelectDropdownOption } from "@/shared/types/components/dropdown.types";
-import type { FormBinSort } from "@/features/form/types/formBin.types";
+import type { FormBinSort } from "@/shared/types/form/formBin.types";
 import type { FormBinBehavior } from "../../hooks/useFormBinBehavior";
 import styles from "./FormBinControls.module.scss";
 

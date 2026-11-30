@@ -1,7 +1,7 @@
 import React from "react";
 import BaseList from "@/shared/components/display/list/BaseList";
 import styles from "./EventOrganizerList.module.scss";
-import type { AppUser } from "@/features/user/types/user.types";
+import type { AppUser } from "@/shared/types/user/user.types";
 import { EventOrganizerListProps } from "./types";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import MemberManagementCard from "@/features/user/components/_cards/MemberManagementCard";

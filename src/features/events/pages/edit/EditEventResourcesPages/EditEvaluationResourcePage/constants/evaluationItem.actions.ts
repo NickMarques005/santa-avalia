@@ -2,7 +2,7 @@ import { isManuallyUnlockable, unlockBlockedHint } from "@/features/evaluations/
 import { LuChartColumn, LuEye, LuFileText, LuLock, LuLockOpen, LuUndo2, LuUserX, LuX } from "react-icons/lu";
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import type { BaseEvaluationItem } from "@/features/evaluations/types/evaluation.item.types";
-import type { EvaluationLockReason } from "@/features/evaluations/types/evaluation.types";
+import type { EvaluationLockReason } from "@/shared/types/evaluation/evaluation.types";
 
 export type EvaluationRowActionType =
   | "view"

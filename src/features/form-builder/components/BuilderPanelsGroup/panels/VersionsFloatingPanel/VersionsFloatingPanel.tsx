@@ -32,7 +32,7 @@ import {
 import useFormBuilderNavigation from "@/shared/hooks/navigation/nav-types/useFormBuilderNavigation";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import type { FormBuilderVersionTrigger } from "@/features/form-builder/types/form-builder-version.types";
+import type { FormBuilderVersionTrigger } from "@/shared/types/form-builder/form-builder-version.types";
 import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import styles from "./VersionsFloatingPanel.module.scss";
 import { VersionsFloatingPanelProps } from "./types";

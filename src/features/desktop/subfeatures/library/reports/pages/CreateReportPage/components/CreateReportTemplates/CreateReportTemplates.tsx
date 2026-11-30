@@ -4,7 +4,7 @@ import { TYPE_CONFIG } from "@/features/reports/constants/reportTypeConfig";
 import { ReportTemplatePickerButton } from "@/features/reports/components/ReportTemplatePicker";
 import { useReportTemplatePresets } from "@/features/reports/hooks/useReportTemplatePresets";
 import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
-import type { ReportContext } from "@/features/reports/types/report.types";
+import type { ReportContext } from "@/shared/types/report/report.types";
 import styles from "./CreateReportTemplates.module.scss";
 
 interface CreateReportTemplatesProps {

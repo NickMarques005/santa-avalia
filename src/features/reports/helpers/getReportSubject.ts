@@ -1,6 +1,6 @@
 import type { IconType } from "react-icons";
 import { LuClipboardCheck, LuFolderOpen, LuGraduationCap } from "react-icons/lu";
-import type { ReportItem } from "@/features/reports/types/report.types";
+import type { ReportItem } from "@/shared/types/report/report.types";
 
 export interface ReportSubject {
   icon: IconType;

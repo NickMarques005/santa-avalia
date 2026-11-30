@@ -4,7 +4,7 @@ import {
   isFormTitleDescription,
   isFormImage,
   isFormVideo,
-} from "@/features/form/types/form-content.types";
+} from "@/shared/types/form/form-content.types";
 import { BUILDER_TOOLBOX_FIELD_TOOLS } from "../../constants/toolbox.field-tools.options";
 import { IconType } from "react-icons";
 import { LuCircleHelp, LuFileQuestion, LuImage, LuVideo } from "react-icons/lu";

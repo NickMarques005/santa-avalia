@@ -10,9 +10,9 @@ import {
   EVALUATOR_ALLOWED_PERMS,
   EVENT_ROLE_PERMISSION_DEFINITIONS,
   PermissionKey,
-} from "@/features/events/constants/eventRolePermissions";
-import { EventRole } from "@/features/events/types/event.structure.types";
-import type { EventPermissionPreset } from "@/features/events/types/event.permissions.types";
+} from "@/shared/constants/permissions/eventRolePermissions";
+import { EventRole } from "@/shared/types/event/event.structure.types";
+import type { EventPermissionPreset } from "@/shared/types/event/event.permissions.types";
 import { isEditableRole } from "@/shared/utils/permissions/eventOrganizerPermissions";
 import styles from "../SettingsAtoms.module.scss";
 

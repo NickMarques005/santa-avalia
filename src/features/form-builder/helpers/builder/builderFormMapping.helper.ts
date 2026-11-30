@@ -1,4 +1,4 @@
-import { Form } from "@/features/form/types/form.types";
+import { Form } from "@/shared/types/form/form.types";
 import {
   FlatMappedForm,
   MappedFormImportableItem,

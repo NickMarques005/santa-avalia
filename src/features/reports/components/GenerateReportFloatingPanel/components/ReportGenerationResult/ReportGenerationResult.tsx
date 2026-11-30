@@ -18,7 +18,7 @@ import { useReportSocketStatus } from "@/features/reports/hooks/useReportSocketS
 import type {
   ReportFormatType,
   ReportStatus,
-} from "@/features/reports/types/report.types";
+} from "@/shared/types/report/report.types";
 
 interface ReportGenerationResultProps {
   reportId: string;

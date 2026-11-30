@@ -3,7 +3,7 @@ import { GridPaginationModel } from "@mui/x-data-grid";
 import { TbFileSearch } from "react-icons/tb";
 import BaseList from "@/shared/components/display/list/BaseList";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import type { ReportItem } from "@/features/reports/types/report.types";
+import type { ReportItem } from "@/shared/types/report/report.types";
 import EditResourceReportListCard from "../EditResourceReportListCard";
 import { ReportItemActionHandlers } from "../../constants/reportItem.actions";
 

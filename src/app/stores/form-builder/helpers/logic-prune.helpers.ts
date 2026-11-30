@@ -1,5 +1,5 @@
 import type { FormBuilderStore } from "../types";
-import { isFormQuestion } from "@/features/form/types/form-content.types";
+import { isFormQuestion } from "@/shared/types/form/form-content.types";
 import { pruneDanglingLogic } from "@/shared/lib/form-flow/pruneDanglingLogic";
 import { syncFormToYDoc } from "../middlewares/yjsSync.middleware";
 import { updateStateWithSections } from "./form-sync.helpers";

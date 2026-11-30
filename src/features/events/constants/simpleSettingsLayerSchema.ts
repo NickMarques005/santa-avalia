@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { deadlineSchema, eventVisibilityEnum } from "./eventSettingsSchema";
-import { EVENT_PERMISSION_PRESETS } from "@/features/events/types/event.permissions.types";
+import { EVENT_PERMISSION_PRESETS } from "@/shared/types/event/event.permissions.types";
 
 const eventRoleSchema = z.enum([
   "organizador",

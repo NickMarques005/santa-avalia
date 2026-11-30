@@ -7,7 +7,7 @@ import React, {
 } from "react";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import styles from "./AddMembersSection.module.scss";
-import { AppUser } from "@/features/user/types/user.types";
+import { AppUser } from "@/shared/types/user/user.types";
 import SearchMemberOptionCard from "@/features/user/components/_cards/SearchMemberOptionCard";
 import MuiAutoCompleteInput from "@/shared/mui/components/input/MuiAutoCompleteInput";
 

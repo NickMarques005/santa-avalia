@@ -5,7 +5,7 @@ import type {
     FormBuilderEditSelectionContextValue,
     FormBuilderEditSelectionProviderProps,
 } from "./types";
-import { SelectedBuilderItem } from "@/features/form-builder/types/form-builder-selection.types";
+import { SelectedBuilderItem } from "@/shared/types/form-builder/form-builder-selection.types";
 
 const FormBuilderEditSelectionProvider: React.FC<
     FormBuilderEditSelectionProviderProps

@@ -12,7 +12,7 @@ import TagBadge from "@/features/desktop/subfeatures/activities/tasks/components
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
 import { FormOverviewGridCardProps } from "./types";
 import styles from "./FormOverviewGridCard.module.scss";
-import { isProjectFormItem } from "@/features/form/types/form.item.types";
+import { isProjectFormItem } from "@/shared/types/form/form.item.types";
 import {
   FORM_STATUS_LABEL,
   FORM_STATUS_VARIANT,

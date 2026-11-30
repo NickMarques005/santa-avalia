@@ -1,7 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import { LuGraduationCap } from "react-icons/lu";
-import type { DisciplineItem } from "@/features/disciplines/types/discipline.types";
+import type { DisciplineItem } from "@/shared/types/discipline/discipline.types";
 import styles from "./LiveProjectDisciplineBadge.module.scss";
 
 interface LiveProjectDisciplineBadgeProps {

@@ -8,7 +8,7 @@ import type {
   SorterControls,
   ViewToggleControls,
 } from "@/shared/types/controls/control.types";
-import type { MyEventLifecycleCounts, MyEventsCounts } from "@/features/events/types/event.item.types";
+import type { MyEventLifecycleCounts, MyEventsCounts } from "@/shared/types/event/event.item.types";
 import type {
   PublicationStatusFilter,
 } from "@/features/events/types/event-controls.types";

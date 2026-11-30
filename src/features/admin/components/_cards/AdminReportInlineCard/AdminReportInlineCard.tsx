@@ -8,7 +8,7 @@ import {
   getAvatarColor,
   getAvatarTextColor,
 } from "@/features/admin/constants/user-status.map.labels";
-import { ReportType } from "@/features/reports/types/report.types";
+import { ReportType } from "@/shared/types/report/report.types";
 import type { AdminReportItem } from "@/features/admin/types/adminReport.types";
 import type { AdminReportMenuAction } from "../adminReportCard.types";
 import { buildAdminReportMenuOptions } from "../shared/adminReportMenuOptions";

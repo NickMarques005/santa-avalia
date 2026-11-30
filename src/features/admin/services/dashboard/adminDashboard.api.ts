@@ -1,7 +1,7 @@
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { ADMIN_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { Response } from "@/shared/types/api/response.types";
-import type { TimelinePeriodKey } from "@/shared/types/features/period/period.types";
+import type { TimelinePeriodKey } from "@/shared/types/common/period/period.types";
 import type { ReportOverviewData } from "@/features/reports/types/report-overview.types";
 import type {
   AdminAttentionEvent,

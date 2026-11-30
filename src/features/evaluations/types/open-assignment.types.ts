@@ -1,5 +1,5 @@
-import type { Evaluation, EvaluationLockReason, EvaluationStatus } from "./evaluation.types";
-import type { EvaluationTimer } from "./evaluationTimer.types";
+import type { Evaluation, EvaluationLockReason, EvaluationStatus } from "../../../shared/types/evaluation/evaluation.types";
+import type { EvaluationTimer } from "../../../shared/types/evaluation/evaluationTimer.types";
 
 // Vínculos "abertos" que o usuário pode avaliar por conta própria (GET events/:id/open-assignments).
 // available = pode começar · scheduled = a sessão ainda não abriu · mine = já tem avaliação ("Continuar") · full = lotado.

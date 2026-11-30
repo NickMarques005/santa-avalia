@@ -1,5 +1,5 @@
 import { format } from "date-fns";
-import type { EventSettings } from "@/features/events/types/event.settings.types";
+import type { EventSettings } from "@/shared/types/event/event.settings.types";
 
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 

@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 import type {
   EventReadinessFixTarget,
   EventReadinessIssue,

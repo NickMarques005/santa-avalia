@@ -1,5 +1,5 @@
 import React, { useRef, useMemo } from "react";
-import MainHeader from "@/shared/components/navigation/header/MainHeader";
+import MainHeader from "@/features/app/components/headers/MainHeader";
 import styles from "./DefaultStructure.module.scss";
 import { Outlet } from "react-router-dom";
 import MainPageFooter from "@/shared/components/navigation/footer/MainPageFooter";
@@ -11,7 +11,7 @@ import MainPaths from "@/shared/constants/paths/mainPaths";
 import { MainHeaderOptionKey } from "@/shared/constants/options/menu/app/MainHeaderMenu.options";
 import MainBottomNavigation from "@/shared/components/navigation/nav-bar/MainBottomNavigation";
 import AccountMenuPopover from "@/shared/components/overlay/popover/AccountMenuPopover";
-import AwaitingApprovalPopover from "@/shared/components/overlay/popover/AwaitingApprovalPopover";
+import AwaitingApprovalPopover from "@/features/access/components/AwaitingApprovalPopover";
 import useDefaultToggleBehavior from "../../hooks/useDefaultToggleBehavior";
 import useScrollbarWidth from "@/shared/hooks/ui/scroll/useScrollbarWidth";
 import AuthNavigationDrawer from "@/shared/components/overlay/drawer/AuthNavigationDrawer";
@@ -22,7 +22,7 @@ import {
   HeaderBadgesMeta,
 } from "@/shared/types/components/header.types";
 import { MAIN_LAYOUT_SCROLL_ID } from "@/shared/constants/layout/scroll.constants";
-import { AppUserStatus } from "@/features/user/types/user.types";
+import { AppUserStatus } from "@/shared/types/user/user.types";
 import NotificationController from "@/features/notifications/controller/NotificationController";
 import { useNotifications } from "@/app/contexts/global/app/notifications/NotificationsContext/useNotifications";
 

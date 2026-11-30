@@ -17,7 +17,7 @@ import FormOverviewGridCard from "@/features/form/components/_cards/FormOverview
 import SkeletonFormOverviewGridCard from "@/shared/components/feedback/skeleton/card/form/SkeletonFormOverviewGridCard";
 import { CompleteBuildFormPaths } from "@/shared/constants/paths/app/form-builder/buildFormSubPaths";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
-import type { FormOverviewItem } from "@/features/form/types/form.item.types";
+import type { FormOverviewItem } from "@/shared/types/form/form.item.types";
 
 const PAGE_SIZE = 24;
 // Altura fixa da linha (a virtualização precisa dela): capa 140px + título em 2 linhas + descrição + rodapé.

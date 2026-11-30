@@ -1,4 +1,4 @@
-import { ReportItem } from "@/features/reports/types/report.types";
+import { ReportItem } from "@/shared/types/report/report.types";
 import type { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 
 export interface ReportsGridProps {

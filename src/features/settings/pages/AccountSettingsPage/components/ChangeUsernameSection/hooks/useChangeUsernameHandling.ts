@@ -5,7 +5,7 @@ import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { settingsAccountValidationSchema } from "@/features/settings/constants/settingsAccountSchema";
 import { isDefaultRequestError } from "@/shared/types/type-guards/isRequestError";
 import { useChangeUsername } from "@/features/settings/services/account";
-import { UserData } from "@/features/user/types/user.types";
+import { UserData } from "@/shared/types/user/user.types";
 
 type Values = { username: string };
 type Errors = Partial<Record<keyof Values, string>>;

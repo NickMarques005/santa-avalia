@@ -5,7 +5,7 @@ import {
   fetchRelatedEventApi,
 } from "@/resources/api/services/forms/formBuilder.api";
 import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
-import { DEFAULT_FORM_SCORING_CONFIG } from "@/features/form/types/form-scoring.types";
+import { DEFAULT_FORM_SCORING_CONFIG } from "@/shared/types/form/form-scoring.types";
 import {
   syncFormSnapshotBaseline,
   resetCheckpointState,

@@ -1,4 +1,4 @@
-import { PublicEventStatus } from "./event.item.types";
+import { PublicEventStatus } from "../../../shared/types/event/event.item.types";
 
 // Tipos genéricos reutilizáveis
 

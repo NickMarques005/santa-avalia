@@ -1,6 +1,6 @@
 import { DragStartEvent, DragOverEvent } from "@dnd-kit/core";
-import { FormSection } from "@/features/form/types/form.types";
-import { FormQuestionType } from "@/features/form/types/form-question-config.types";
+import { FormSection } from "@/shared/types/form/form.types";
+import { FormQuestionType } from "@/shared/types/form/form-question-config.types";
 import {
   BuilderDragParsedId,
   BuilderCanvasRef,

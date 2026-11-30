@@ -1,5 +1,5 @@
 import { useState, useCallback } from "react";
-import { FormSelectionOrigin } from "@/features/form-builder/types/form-builder-import.types";
+import { FormSelectionOrigin } from "@/shared/types/form-builder/form-builder-import.types";
 
 // Hook para gerenciar seleção de formulários
 // Controla quais forms estão selecionados para importação, junto da origem

@@ -1,5 +1,5 @@
 import React from "react";
-import type { DisciplineItem } from "@/features/disciplines/types/discipline.types";
+import type { DisciplineItem } from "@/shared/types/discipline/discipline.types";
 import HoverOverflowListWrap from "@/shared/components/overlay/popover/HoverOverflowListWrap";
 import LiveProjectDisciplineBadge from "../LiveProjectDisciplineBadge/LiveProjectDisciplineBadge";
 import styles from "./LiveProjectDisciplineBadges.module.scss";

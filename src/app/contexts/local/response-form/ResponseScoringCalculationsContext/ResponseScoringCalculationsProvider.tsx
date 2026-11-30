@@ -4,7 +4,7 @@ import { ResponseScoringCalculationsContextValue, ResponseScoringCalculationsPro
 import { useAppFormScoringCalculations } from "@/shared/hooks/app-form/useAppFormScoringCalculations";
 import { useResponseScoringData } from "@/app/contexts/local/response-form/ResponseScoringDataContext";
 import { useResponseFormData } from "@/app/contexts/local/response-form/ResponseFormDataContext";
-import { QuestionScoreResult, SectionScoreResult } from "@/features/form/types/form-scoring-response.types";
+import { QuestionScoreResult, SectionScoreResult } from "@/shared/types/form/form-scoring-response.types";
 
 /**
  * ResponseScoringCalculationsProvider

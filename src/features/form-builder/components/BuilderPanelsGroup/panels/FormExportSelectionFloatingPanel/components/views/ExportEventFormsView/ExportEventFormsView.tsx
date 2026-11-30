@@ -3,7 +3,7 @@ import styles from "./ExportEventFormsView.module.scss";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import images from "@/shared/utils/ui/images/images";
 import EventFolderSection from "@/features/form-builder/components/BuilderPanelsGroup/panels/BuilderFormSelectionFloatingPanel/components/views/EventFormsView/components/EventFolderSection";
-import { BuilderEventFolder } from "@/features/form-builder/types/form-builder-import.types";
+import { BuilderEventFolder } from "@/shared/types/form-builder/form-builder-import.types";
 import { useFormExportSelection } from "@/features/form-builder/contexts/FormExportSelectionContext/useFormExportSelection";
 import BaseLoaderBox from "@/shared/components/feedback/loader/BaseLoaderBox";
 import { useLoadMoreSentinel } from "@/shared/hooks/ui/scroll/useLoadMoreSentinel";

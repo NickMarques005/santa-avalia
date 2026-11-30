@@ -9,7 +9,7 @@ import {
   LuTimerOff,
 } from "react-icons/lu";
 import type { CountdownBannerTone } from "@/shared/components/feedback/banner/DefaultCountdownBanner/types";
-import type { AcademicEvent } from "@/features/events/types/event.types";
+import type { AcademicEvent } from "@/shared/types/event/event.types";
 import { resolveEventSchedule } from "@/features/events/pages/edit/EditEventGeneralPage/helpers/eventSchedule";
 
 export interface StatusBannerState {

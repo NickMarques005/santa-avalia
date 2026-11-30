@@ -1,8 +1,8 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useRequestMutation } from "@/resources/api/useRequestMutation";
 import { FORM_ASSIGNMENT_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
-import type { FormAssignment } from "@/features/form/types/form-assignment.types";
-import type { UpdateFormAssignmentDto } from "@/features/form/types/form-assignment.dto.types";
+import type { FormAssignment } from "@/shared/types/form/form-assignment.types";
+import type { UpdateFormAssignmentDto } from "@/shared/types/form/form-assignment.dto.types";
 
 export interface UpdateFormAssignmentVars {
   eventId: string;

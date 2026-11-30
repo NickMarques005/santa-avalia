@@ -1,6 +1,6 @@
 import React from "react";
 import { LuActivity } from "react-icons/lu";
-import type { SystemMetricItem } from "@/shared/types/features/system/system-overview.types";
+import type { SystemMetricItem } from "@/shared/types/common/system/system-overview.types";
 import styles from "../../SystemOverviewSection.module.scss";
 import { METRIC_ICON } from "@/features/admin/pages/AdminDashboardPage/constants/systemMetrics.config";
 import TrendBadge from "../TrendBadge";

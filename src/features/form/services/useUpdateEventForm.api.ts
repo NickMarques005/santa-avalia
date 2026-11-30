@@ -7,7 +7,7 @@ import {
 } from "@/resources/api/optimisticUpdate";
 import { FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import type { EditFormItem } from "@/features/events/types/edit/resource/resource-overview.types";
-import type { UpdateEventFormDto } from "@/features/form/types/form.dto.types";
+import type { UpdateEventFormDto } from "@/shared/types/form/form.dto.types";
 
 export interface UpdateEventFormVars {
   eventId: string;

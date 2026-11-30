@@ -8,7 +8,7 @@ import {
   LuTriangleAlert,
   LuUserX,
 } from "react-icons/lu";
-import { EvaluationStatus } from "@/features/evaluations/types/evaluation.types";
+import { EvaluationStatus } from "@/shared/types/evaluation/evaluation.types";
 
 // Ícone por status — usado no badge circular do EvaluationPageHeader e no
 // EvaluationStatusPopover. Tom/cor vem de EVALUATION_RESOURCE_STATUS.

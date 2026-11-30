@@ -1,6 +1,6 @@
 import { LuPencil } from "react-icons/lu";
 import { BiSolidCalendarEvent } from "react-icons/bi";
-import { CalendarEventItem } from "@/features/events/types/event.item.types";
+import { CalendarEventItem } from "@/shared/types/event/event.item.types";
 import { CalendarEventPreviewProps } from "./types";
 import styles from "./CalendarEventPreview.module.scss";
 import {

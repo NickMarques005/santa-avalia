@@ -1,7 +1,7 @@
 import React from "react";
 import clsx from "clsx";
-import type { CompactProjectViewItemData } from "@/features/projects/types/project.item.types";
-import type { ProjectStatus } from "@/features/projects/types/project.types";
+import type { CompactProjectViewItemData } from "@/shared/types/project/project.item.types";
+import type { ProjectStatus } from "@/shared/types/project/project.types";
 import MemberAvatars from "../MemberAvatars";
 import styles from "./ProjectCard.module.scss";
 import images from "@/shared/utils/ui/images/images";

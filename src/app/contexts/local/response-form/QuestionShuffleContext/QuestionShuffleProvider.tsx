@@ -1,8 +1,8 @@
 import React, { useMemo } from "react";
 import { QuestionShuffleContext } from "./QuestionShuffleContext";
 import { QuestionShuffleProviderProps } from "./types";
-import { FormSection } from "@/features/form/types/form.types";
-import { FormContent } from "@/features/form/types/form-content.types";
+import { FormSection } from "@/shared/types/form/form.types";
+import { FormContent } from "@/shared/types/form/form-content.types";
 import { collectLogicQuestionIds } from "@/shared/lib/form-flow/formFlow";
 
 class SeededRandom {

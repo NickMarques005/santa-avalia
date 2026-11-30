@@ -1,6 +1,6 @@
 import React from "react";
 import { GridPaginationModel } from "@mui/x-data-grid";
-import type { ReportItem } from "@/features/reports/types/report.types";
+import type { ReportItem } from "@/shared/types/report/report.types";
 import type { ReportListControlsApi } from "@/features/reports/hooks/useReportListControls";
 import ReportListControls from "@/features/reports/components/ReportListControls";
 import EventReportGrid from "../EventReportGrid";

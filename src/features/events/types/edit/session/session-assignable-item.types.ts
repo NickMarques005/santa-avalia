@@ -1,6 +1,6 @@
-import { FormThemeColor } from "@/features/form/types/form-theme.types";
-import { FormStatus } from "@/features/form/types/form.types";
-import { FormAssignedEvaluator } from "@/features/form/types/form-assigned-evaluator.types";
+import { FormThemeColor } from "@/shared/types/form/form-theme.types";
+import { FormStatus } from "@/shared/types/form/form.types";
+import { FormAssignedEvaluator } from "@/shared/types/form/form-assigned-evaluator.types";
 
 // Uma linha da listagem event-wide de FormAssignments (GET
 // /events/:eventId/form-assignments, ver progress/RDN-3H-event-sessions.md

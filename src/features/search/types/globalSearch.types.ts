@@ -1,5 +1,5 @@
-import type { EventStatus } from "@/features/events/types/event.structure.types";
-import type { FormStatus } from "@/features/form/types/form.types";
+import type { EventStatus } from "@/shared/types/event/event.structure.types";
+import type { FormStatus } from "@/shared/types/form/form.types";
 
 /** Espelha `SearchResult` do back (`GET /search`). */
 export interface GlobalSearchResult {

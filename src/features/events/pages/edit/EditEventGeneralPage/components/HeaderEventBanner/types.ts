@@ -1,4 +1,4 @@
-import { AcademicEvent } from "@/features/events/types/event.types";
+import { AcademicEvent } from "@/shared/types/event/event.types";
 
 export interface HeaderEventBannerProps {
   event: AcademicEvent;

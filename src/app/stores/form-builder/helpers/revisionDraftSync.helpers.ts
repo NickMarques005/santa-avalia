@@ -1,5 +1,6 @@
 import type { FormSettings } from "@/shared/types/form/form-settings.types";
 import type { FormScoringConfig } from "@/shared/types/form/form-scoring.types";
+import { applyLeaves, changedLeaves, clone } from "./leafDiff.helpers";
 
 /**
  * Pontuação/configurações do RASCUNHO da revisão ficam fora do Y.Doc: vão por PATCH …/revision. Para várias pessoas
@@ -22,53 +23,8 @@ export interface RevisionDraftPatch {
 const SETTINGS_DEPTH = 2;
 const SCORING_DEPTH = 1;
 
-type Obj = Record<string, unknown>;
-
 /** Último estado do rascunho que o servidor tem (no que este cliente sabe); null = sem revisão aberta. */
 let lastSynced: RevisionDraftValues | null = null;
-
-const isObj = (value: unknown): value is Obj => !!value && typeof value === "object" && !Array.isArray(value);
-const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
-const clone = <T,>(value: T): T => (value === undefined ? value : JSON.parse(JSON.stringify(value)));
-
-const leafPaths = (value: unknown, depth: number, prefix: string[] = []): string[][] =>
-  isObj(value)
-    ? Object.entries(value).flatMap(([key, child]) =>
-        depth > 1 && isObj(child) ? leafPaths(child, depth - 1, [...prefix, key]) : [[...prefix, key]],
-      )
-    : [];
-
-const valueAt = (value: unknown, path: string[]) =>
-  path.reduce<unknown>((node, key) => (isObj(node) ? node[key] : undefined), value);
-
-const setAt = (target: Obj, path: string[], value: unknown) => {
-  let node = target;
-  path.slice(0, -1).forEach((key) => {
-    if (!isObj(node[key])) node[key] = {};
-    node = node[key] as Obj;
-  });
-  node[path[path.length - 1]] = clone(value);
-};
-
-/** Folhas de `current` diferentes de `base`, como objeto parcial — ou null se nada mudou. */
-const changedLeaves = (current: unknown, base: unknown, depth: number): Obj | null => {
-  const patch: Obj = {};
-  let changed = false;
-  for (const path of leafPaths(current, depth)) {
-    const value = valueAt(current, path);
-    if (same(value, valueAt(base, path))) continue;
-    setAt(patch, path, value);
-    changed = true;
-  }
-  return changed ? patch : null;
-};
-
-/** Aplica as folhas de `patch` sobre uma cópia de `base`. */
-const applyLeaves = (base: unknown, patch: unknown, depth: number): Obj => {
-  const next = isObj(base) ? clone(base) : {};
-  for (const path of leafPaths(patch, depth)) setAt(next, path, valueAt(patch, path));
-  return next;
-};
 
 export function markRevisionDraftSynced(values: RevisionDraftValues | null): void {
   lastSynced = values ? clone(values) : null;

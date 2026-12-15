@@ -17,13 +17,16 @@ import type {
  * (Socket.io), o transporte é o próprio y-websocket da conexão Yjs (`yjs/formYjsConnection.ts`): não há
  * room/domain, o escopo é o documento do formulário.
  *
- * `setFocusedItem` publica o estado local; chame ao focar/desfocar um campo de seção ou pergunta.
+ * `setFocusedItem` publica o estado local; chame ao focar um campo de seção ou pergunta. Ao sair, use
+ * `releaseFocusedItem`: o usuário tem UM foco só, e o blur do campo anterior costuma chegar DEPOIS do foco do
+ * próximo (ex.: título → descrição do cabeçalho) — limpar sem conferir apagaria o foco novo.
  */
 export function useFormBuilderAwareness(provider: WebsocketProvider | null): {
   entriesByObject: Map<string, CollaborationEntry<FormBuilderTargetType, FormBuilderField>[]>;
   activeActors: FormBuilderAwarenessState["actor"][];
   remoteDragging: FormBuilderAwarenessState[];
   setFocusedItem: (item: FormBuilderAwarenessState["focusedItem"]) => void;
+  releaseFocusedItem: (item: NonNullable<FormBuilderAwarenessState["focusedItem"]>) => void;
   setDraggingState: (dragging: FormBuilderDraggingState | null) => void;
 } {
   const { user } = useUser();
@@ -121,6 +124,17 @@ export function useFormBuilderAwareness(provider: WebsocketProvider | null): {
     [provider, user, enabled],
   );
 
+  /** Limpa o foco só se ainda for `item` (mesmo tipo e id; e o mesmo campo, quando informado). */
+  const releaseFocusedItem = useCallback(
+    (item: NonNullable<FormBuilderAwarenessState["focusedItem"]>) => {
+      const current = (provider?.awareness.getLocalState() as FormBuilderAwarenessState | null)?.focusedItem;
+      if (!current || current.type !== item.type || current.id !== item.id) return;
+      if (item.field && current.field !== item.field) return;
+      setFocusedItem(undefined);
+    },
+    [provider, setFocusedItem],
+  );
+
   const setDraggingState = useCallback(
     (dragging: FormBuilderDraggingState | null) => {
       if (!provider || !user || !enabled) return;
@@ -136,5 +150,5 @@ export function useFormBuilderAwareness(provider: WebsocketProvider | null): {
     [provider, user, enabled],
   );
 
-  return { entriesByObject, activeActors, remoteDragging, setFocusedItem, setDraggingState };
+  return { entriesByObject, activeActors, remoteDragging, setFocusedItem, releaseFocusedItem, setDraggingState };
 }

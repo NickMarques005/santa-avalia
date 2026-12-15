@@ -36,15 +36,19 @@ const BuilderThemeSidebar: React.FC = () => {
           animate="visible"
           exit="hidden"
         >
-          <ThemeSidebarHeader onClose={closeThemeSidebar} />
-          {otherActiveActors.length > 0 && (
-            <CollaboratorStack
-              otherActors={otherActiveActors}
-              isSelfActive={isSelfActive}
-              verb="também personalizando o tema"
-              className={styles.presenceStack}
-            />
-          )}
+          <ThemeSidebarHeader
+            onClose={closeThemeSidebar}
+            presence={
+              otherActiveActors.length > 0 && (
+                <CollaboratorStack
+                  otherActors={otherActiveActors}
+                  isSelfActive={isSelfActive}
+                  verb="também personalizando o tema"
+                  size={18}
+                />
+              )
+            }
+          />
           <div className={styles.scrollContent}>
             <div
               onFocus={() => announceStart("theme-block", THEME_HEADER_BLOCK_ID)}

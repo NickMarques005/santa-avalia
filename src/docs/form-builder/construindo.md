@@ -23,7 +23,7 @@ Ao sair do editor, o formulário pode continuar aberto para você voltar de onde
 
 ## Edição em equipe
 
-Em formulários de **evento**, vários membros editam ao mesmo tempo: as mudanças de estrutura aparecem para todos e dá para ver quem está no formulário. Formulários próprios têm um único editor.
+Em formulários de **evento**, vários membros editam ao mesmo tempo: as mudanças de estrutura aparecem para todos e dá para ver quem está no formulário e em qual campo. Nome, cabeçalho, tema, configurações e pontuação também chegam sem recarregar, com um aviso de quem alterou. Cada campo é salvo separadamente, então editar um campo nunca desfaz o que outra pessoa mudou em outro. Se duas pessoas mudarem o mesmo campo, fica a última versão salva. Formulários próprios têm um único editor.
 
 ## Quando a estrutura trava
 

@@ -20,6 +20,7 @@ import MarqueeSelectionBox from "@/shared/components/utility/selection/MarqueeSe
 import BuilderFloatingSaveBadge from "../BuilderFloatingSaveBadge";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import RemoteDragStackOverlay from "../../../../components/collaboration/RemoteDragStackOverlay";
+import { useFormBuilderYjs } from "@/features/form-builder/contexts/FormBuilderYjsContext";
 import FormStructureLockedBanner from "../FormStructureLockedBanner";
 import PresentationFormSyncBanner from "../PresentationFormSyncBanner";
 import { FormRevisionBanner } from "../FormRevision";
@@ -40,6 +41,18 @@ const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
   const updateHeaderDescription = useFormBuilderStore(
     (s) => s.updateHeaderDescription,
   );
+  const formId = useFormBuilderStore((s) => s.formData?.id ?? "");
+
+  // Presença no cabeçalho do form: quem edita o título/descrição agora
+  const { entriesByObject, setFocusedItem, releaseFocusedItem } = useFormBuilderYjs();
+  const headerEntries = entriesByObject.get(formId) ?? [];
+  // Trocar de título para descrição faz o blur do título chegar DEPOIS do foco na descrição: soltar só o próprio
+  // campo evita apagar o foco novo (avatar sumindo/piscando para os outros).
+  const headerFocusHandler = (field: "title" | "description") => (isFocused: boolean) => {
+    const item = { type: "form-header", id: formId, field } as const;
+    if (isFocused) setFocusedItem(item);
+    else releaseFocusedItem(item);
+  };
 
   // Contexts
   const { addNewSection, addNewSectionToEnd } = useBuilderFormActions();
@@ -95,6 +108,9 @@ const BuilderCanvas: React.FC<BuilderCanvasProps> = ({
         imageReferenceUrl={header?.imageReferenceUrl}
         onTitleChange={updateHeaderTitle}
         onDescriptionChange={updateHeaderDescription}
+        editors={headerEntries.filter((entry) => entry.field === "title" || entry.field === "description")}
+        onTitleFocusChange={headerFocusHandler("title")}
+        onDescriptionFocusChange={headerFocusHandler("description")}
         theme={themeColor}
       />
 

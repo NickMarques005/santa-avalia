@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useFormBuilderStore } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
 import { cancelScheduledAutoSave } from "@/app/stores/form-builder/helpers/autoSaveScheduler.helpers";
 import { markRevisionDraftSynced, mergeRemoteRevisionDraft } from "@/app/stores/form-builder/helpers/revisionDraftSync.helpers";
+import { rebaseFormMeta } from "@/app/stores/form-builder/helpers/formMetaSync.helpers";
 import {
   discardFormRevisionApi,
   fetchFormRevisionApi,
@@ -54,6 +55,8 @@ const applyRevisionState = (
   if (settings) useFormBuilderStore.getState().setSettings(settings);
   const state = useFormBuilderStore.getState();
   markRevisionDraftSynced(form.revisionState ? { settings: state.settings.settings, scoring: state.scoring.config } : null);
+  // Pontuação/configurações trocaram de fonte (rascunho × form): a base do PATCH do form acompanha.
+  rebaseFormMeta({ settings: state.settings.settings, scoring: state.scoring.config });
 };
 
 /** Outra pessoa salvou pontuação/configurações do rascunho: aplica o remoto sem perder o que ainda não foi salvo aqui. */

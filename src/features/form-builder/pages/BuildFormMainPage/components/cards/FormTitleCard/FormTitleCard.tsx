@@ -4,6 +4,7 @@ import styles from "./FormTitleCard.module.scss";
 import { FormTitleCardProps } from "./types";
 import AutoExpandTextarea from "@/shared/components/controls/textarea/AutoExpandTextArea";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
+import ObjectPresenceBadge from "@/shared/components/collaboration/ObjectPresenceBadge";
 
 const FormTitleCard: React.FC<FormTitleCardProps> = ({
   title,
@@ -12,6 +13,9 @@ const FormTitleCard: React.FC<FormTitleCardProps> = ({
   imageReferenceUrl,
   onTitleChange,
   onDescriptionChange,
+  editors = [],
+  onTitleFocusChange,
+  onDescriptionFocusChange,
 }) => {
   const { isTabletSmallDown } = useResponsive();
   const [editingTitle, setEditingTitle] = useState(false);
@@ -48,6 +52,7 @@ const FormTitleCard: React.FC<FormTitleCardProps> = ({
   const applyTitle = () => {
     setEditingTitle(false);
     isEditingTitleRef.current = false;
+    onTitleFocusChange?.(false);
 
     // Só chama se mudou
     if (localTitle !== title) {
@@ -62,6 +67,7 @@ const FormTitleCard: React.FC<FormTitleCardProps> = ({
   const applyDescription = () => {
     setEditingDescription(false);
     isEditingDescriptionRef.current = false;
+    onDescriptionFocusChange?.(false);
 
     // Só chama se mudou
     if (localDescription !== description) {
@@ -73,6 +79,7 @@ const FormTitleCard: React.FC<FormTitleCardProps> = ({
     e: React.MouseEvent<HTMLHeadingElement, MouseEvent>,
   ) => {
     e.preventDefault();
+    if (!isEditingTitleRef.current) onTitleFocusChange?.(true);
     setEditingTitle(true);
     isEditingTitleRef.current = true;
   };
@@ -81,6 +88,7 @@ const FormTitleCard: React.FC<FormTitleCardProps> = ({
     e: React.MouseEvent<HTMLDivElement, MouseEvent>,
   ) => {
     e.preventDefault();
+    if (!isEditingDescriptionRef.current) onDescriptionFocusChange?.(true);
     setEditingDescription(true);
     isEditingDescriptionRef.current = true;
   };
@@ -107,6 +115,14 @@ const FormTitleCard: React.FC<FormTitleCardProps> = ({
       )}
       <div className={styles.titleCard}>
         <div className={clsx(styles.accentBar, "theme-accent-bar")} />
+        {/* Quem está editando o cabeçalho agora: avatares no canto, como nos cards de pergunta */}
+        {editors.length > 0 && (
+          <ObjectPresenceBadge
+            entries={editors}
+            className={styles.presenceBadge}
+            labelRenderer={(entry) => `${entry.actor.name} está editando`}
+          />
+        )}
 
         <div className={styles.content}>
           {imageReferenceUrl && !isTabletSmallDown && (
@@ -143,6 +159,7 @@ const FormTitleCard: React.FC<FormTitleCardProps> = ({
                       setLocalTitle(title || "");
                       setEditingTitle(false);
                       isEditingTitleRef.current = false;
+                      onTitleFocusChange?.(false);
                     }
                   }}
                   placeholder="Título do formulário"
@@ -182,6 +199,7 @@ const FormTitleCard: React.FC<FormTitleCardProps> = ({
                       setLocalDescription(description || "");
                       setEditingDescription(false);
                       isEditingDescriptionRef.current = false;
+                      onDescriptionFocusChange?.(false);
                     }
                   }}
                   placeholder="Descrição do formulário"

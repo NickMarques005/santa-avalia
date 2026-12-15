@@ -24,6 +24,7 @@ import { BuilderItemDisplacementProvider } from "../BuilderItemDisplacementConte
 import { BuilderSearchItemProvider } from "../BuilderSearchItemContext";
 import { BuilderScoringProvider } from "../BuilderScoringContext";
 import { FormBuilderYjsProvider } from "../FormBuilderYjsContext";
+import { useFormMetaRemoteSync } from "../../hooks/collaboration/useFormMetaRemoteSync";
 
 /**
  * Componente interno que inicializa os shortcuts
@@ -32,6 +33,12 @@ import { FormBuilderYjsProvider } from "../FormBuilderYjsContext";
 const ShortcutsInitializer: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   useInitializeBuilderShortcuts();
   return <>{children}</>;
+};
+
+// Nome, cabeçalho, tema, configurações e pontuação que outro colaborador salvou chegam ao store
+const FormMetaRemoteSync = () => {
+  useFormMetaRemoteSync();
+  return null;
 };
 
 /**
@@ -88,6 +95,7 @@ const BuilderWorkspaceProviderGroup: React.FC<BuilderWorkspaceProviderGroupProps
                                               <BuilderClipboardMenuProvider>
                                                 {/* Inicializa shortcuts após todos os providers */}
                                                 <ShortcutsInitializer>
+                                                  <FormMetaRemoteSync />
                                                   {children}
                                                 </ShortcutsInitializer>
                                               </BuilderClipboardMenuProvider>

@@ -75,7 +75,7 @@ const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
   const isBeingCut = isItemBeingCut(sectionId);
   const { isItemSelected, selectSection } = useFormBuilderSelection();
   const scrollDataAttributes = useSectionScrollDataAttributes(sectionId);
-  const { entriesByObject: awarenessEntries, setFocusedItem, remoteDragging } =
+  const { entriesByObject: awarenessEntries, setFocusedItem, releaseFocusedItem, remoteDragging } =
     useFormBuilderYjs();
   const presenceEntries = awarenessEntries.get(sectionId) ?? [];
   // Dimming remoto: alguém mais está arrastando esta seção agora? (só
@@ -139,10 +139,10 @@ const BuilderSectionCard: React.FC<BuilderSectionCardProps> = ({
   // no título, botão de lápis, dropdown de ações) sem precisar duplicar a
   // chamada em cada um.
   useEffect(() => {
-    setFocusedItem(
-      editingTitle ? { type: "section", id: sectionId, field: "title" } : undefined,
-    );
-  }, [editingTitle, sectionId, setFocusedItem]);
+    const item = { type: "section", id: sectionId, field: "title" } as const;
+    if (editingTitle) setFocusedItem(item);
+    else releaseFocusedItem(item);
+  }, [editingTitle, sectionId, setFocusedItem, releaseFocusedItem]);
   const applyTitle = () => {
     setEditingTitle(false);
     const trimmedTitle = localTitle.trim();

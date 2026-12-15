@@ -16,6 +16,8 @@ import {
 } from "@/features/form-builder/constants/formBuilderActionDropdown.options";
 import FormBuilderTabBar from "../FormBuilderTabBar";
 import TitleCustomInput from "@/shared/components/controls/input/TitleCustomInput";
+import FormPresenceAvatars from "@/features/form-builder/components/FormPresenceAvatars";
+import { useFormBuilderYjs } from "@/features/form-builder/contexts/FormBuilderYjsContext";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { useCurrentBuildForm } from "@/features/form-builder/contexts/CurrentBuildFormContext";
 import FormLogoContainer from "../../../FormLogoContainer";
@@ -71,7 +73,20 @@ const FormBuilderWorkspaceHeader: FC = () => {
     return () => observer.disconnect();
   }, [isMobileLargeDown]);
 
+  // Presença no nome do form: quem está renomeando agora (avatares no canto inferior direito do campo)
+  const { entriesByObject, setFocusedItem, releaseFocusedItem } = useFormBuilderYjs();
+  // Uma vez por pessoa (a mesma pessoa em duas abas tem dois estados de awareness)
+  const nameEditors = [
+    ...new Map(
+      (entriesByObject.get(currentForm?.id ?? "") ?? [])
+        .filter((entry) => entry.field === "name")
+        .map((entry) => [entry.actor.id, entry.actor]),
+    ).values(),
+  ];
+
   const titleMaxWidth = titleSlotWidth > 0 ? titleSlotWidth : 500;
+  // Enquanto o usuário renomeia, o nome salvo por outra pessoa não sobrescreve o que ele digita
+  const isEditingTitleRef = useRef(false);
 
   const {
     // Ações de UI
@@ -84,10 +99,15 @@ const FormBuilderWorkspaceHeader: FC = () => {
   } = useBuilderMainMenu();
 
   useEffect(() => {
-    if (currentForm?.title) {
+    if (currentForm?.title && !isEditingTitleRef.current) {
       setFormTitle(currentForm.title);
     }
   }, [currentForm?.title]);
+
+  const onTitleFocus = () => {
+    isEditingTitleRef.current = true;
+    if (currentForm?.id) setFocusedItem({ type: "form-header", id: currentForm.id, field: "name" });
+  };
 
   const onTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newTitle = e.target.value;
@@ -95,6 +115,8 @@ const FormBuilderWorkspaceHeader: FC = () => {
   };
 
   const onTitleBlur = async () => {
+    isEditingTitleRef.current = false;
+    if (currentForm?.id) releaseFocusedItem({ type: "form-header", id: currentForm.id, field: "name" });
     if (currentForm && formTitle !== currentForm.title) {
       try {
         await updateFormTitle(formTitle);
@@ -181,10 +203,12 @@ const FormBuilderWorkspaceHeader: FC = () => {
                 <TitleCustomInput
                   value={formTitle}
                   onChange={onTitleChange}
+                  onFocus={onTitleFocus}
                   onBlur={onTitleBlur}
                   placeholder="Nome do formulário"
                   minWidth={Math.min(160, titleMaxWidth)}
                   maxWidth={titleMaxWidth}
+                  adornment={<FormPresenceAvatars actors={nameEditors} placement="inline" size={18} />}
                 />
               </MuiTooltip>
             </div>

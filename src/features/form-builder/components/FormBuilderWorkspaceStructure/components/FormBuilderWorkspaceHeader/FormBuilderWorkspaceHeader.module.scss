@@ -32,7 +32,10 @@
 .titleInputWrapper {
   flex: 1;
   min-width: 0;
-  overflow: hidden; // o título nunca invade as ações à direita
+  // O título nunca invade as ações à direita; na vertical fica livre para os avatares de presença,
+  // que descem um pouco abaixo do campo
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 .tabDropdownWrapper {

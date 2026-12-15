@@ -3,15 +3,17 @@ import type { FormQuestionType } from "@/shared/types/form/form-question-config.
 
 /**
  * Schema do awareness do form builder: cobre os 4 tipos de card do canvas
- * (question/image/title-description e section).
+ * (question/image/title-description e section) e o cabeçalho do form
+ * (`form-header`, id = formId: título/descrição do cabeçalho e o nome na barra).
  */
 export type FormBuilderTargetType =
   | "section"
   | "question"
   | "image"
   | "video"
-  | "title-description";
-export type FormBuilderField = "title" | "description" | "options" | "config";
+  | "title-description"
+  | "form-header";
+export type FormBuilderField = "title" | "description" | "options" | "config" | "name";
 
 export interface FormBuilderAwarenessState {
   actor: CollaborationActor;

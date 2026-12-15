@@ -42,7 +42,7 @@ const BuilderEditableOptions: React.FC<BuilderEditableOptionsProps> = ({
   // Awareness por campo "options" — só faz sentido pra perguntas
   // reais (grid/preview não passam questionId aqui do mesmo jeito, mas
   // `questionId` já é opcional na prop, então o guard cobre isso).
-  const { entriesByObject: awarenessEntries, setFocusedItem } = useFormBuilderYjs();
+  const { entriesByObject: awarenessEntries, setFocusedItem, releaseFocusedItem } = useFormBuilderYjs();
   const optionsEditors = questionId
     ? (awarenessEntries.get(questionId) ?? []).filter(
         (entry) => entry.field === "options",
@@ -50,14 +50,10 @@ const BuilderEditableOptions: React.FC<BuilderEditableOptionsProps> = ({
     : [];
   useEffect(() => {
     if (!questionId) return;
-    setFocusedItem(
-      editingId !== null
-        ? { type: "question", id: questionId, field: "options" }
-        : isSelected
-          ? { type: "question", id: questionId }
-          : undefined,
-    );
-  }, [editingId, isSelected, questionId, setFocusedItem]);
+    if (editingId !== null) setFocusedItem({ type: "question", id: questionId, field: "options" });
+    else if (isSelected) setFocusedItem({ type: "question", id: questionId });
+    else releaseFocusedItem({ type: "question", id: questionId });
+  }, [editingId, isSelected, questionId, setFocusedItem, releaseFocusedItem]);
 
   // imageId "original" (já persistido no backend) de cada opção no momento
   // em que este componente montou — mesma lógica de originalRef em

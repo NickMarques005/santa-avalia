@@ -26,6 +26,8 @@ export interface FormBuilderYjsContextValue {
   // Drags remotos em andamento (`useFormBuilderAwareness.remoteDragging`).
   remoteDragging: FormBuilderAwarenessState[];
   setFocusedItem: (item: FormBuilderAwarenessState["focusedItem"]) => void;
+  // Limpa o foco só se ainda for este (ver `useFormBuilderAwareness`)
+  releaseFocusedItem: (item: NonNullable<FormBuilderAwarenessState["focusedItem"]>) => void;
   setDraggingState: (dragging: FormBuilderDraggingState | null) => void;
 }
 

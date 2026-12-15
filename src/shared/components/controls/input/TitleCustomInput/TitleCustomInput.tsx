@@ -18,6 +18,7 @@ function formatCssWidth(v: number | string | undefined, fallbackPx: number): str
 const TitleCustomInput: FC<TitleCustomInputProps & React.InputHTMLAttributes<HTMLInputElement>> = ({
   value,
   onChange,
+  onFocus,
   onBlur,
   onKeyDown,
   placeholder = "Nome do formulário",
@@ -27,6 +28,7 @@ const TitleCustomInput: FC<TitleCustomInputProps & React.InputHTMLAttributes<HTM
   className,
   inputClassName,
   containerStyle,
+  adornment,
 }) => {
   const cssVars = {
     ["--accent-color"]: accentColor,
@@ -45,6 +47,7 @@ const TitleCustomInput: FC<TitleCustomInputProps & React.InputHTMLAttributes<HTM
         className={clsx(styles.customInput, inputClassName)}
         minWidth={minWidth}
         maxWidth={maxWidth}
+        onFocus={onFocus}
         onBlur={onBlur}
         // Campo único: Enter confirma saindo do foco (quem usa salva no onBlur).
         onKeyDown={(e) => {
@@ -54,6 +57,7 @@ const TitleCustomInput: FC<TitleCustomInputProps & React.InputHTMLAttributes<HTM
           e.currentTarget.blur();
         }}
       />
+      {adornment && <span className={styles.adornment}>{adornment}</span>}
     </div>
   );
 };

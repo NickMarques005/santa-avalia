@@ -47,6 +47,15 @@
   transition-timing-function: cubic-bezier(0.7,0,0.9,1);
 }
 
+// Canto inferior direito do campo, um pouco abaixo do texto: segue a largura do auto size (e o ellipsis)
+.adornment {
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  z-index: 1;
+  display: inline-flex;
+}
+
 .customInput {
   font-size: 1.125rem;
   font-weight: 400;

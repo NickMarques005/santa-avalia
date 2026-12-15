@@ -12,6 +12,7 @@ import {
 } from "./persistence.actions";
 import { fetchFormRevisionApi, revisionScopeOf } from "@/resources/api/services/forms/formRevision.api";
 import { markRevisionDraftSynced } from "../helpers/revisionDraftSync.helpers";
+import { markFormMetaSynced, readFormMeta } from "../helpers/formMetaSync.helpers";
 
 // Junta chamadas concorrentes para o mesmo formId. O StrictMode monta o efeito duas vezes e cada chamada
 // gravaria seu snapshot "form.load", deixando `history.past` com 2+ entradas sem edição: `canUndo()`
@@ -130,6 +131,8 @@ export const createApiActions: StateCreator<
       markRevisionDraftSynced(
         hasOpenRevision ? { settings: get().settings.settings, scoring: get().scoring.config } : null,
       );
+      // Base do diff do PATCH do form: título, cabeçalho, tema… (ver formMetaSync.helpers).
+      markFormMetaSynced(readFormMeta(get()));
 
       // Busca dados relacionados se for event form
       if (form.type === "event") {

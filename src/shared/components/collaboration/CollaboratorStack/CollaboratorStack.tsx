@@ -15,6 +15,7 @@ const CollaboratorStack: React.FC<CollaboratorStackProps> = ({
   otherActors,
   isSelfActive,
   verb = "editando",
+  size = 24,
   className,
 }) => {
   const label = useMemo(() => {
@@ -39,14 +40,18 @@ const CollaboratorStack: React.FC<CollaboratorStackProps> = ({
               alt={actor.name}
               icon={FaRegUser}
               shape="circle"
-              size={24}
+              size={size}
               color={color}
               className={styles.avatar}
             />
           </span>
         );
       })}
-      {overflow > 0 && <span className={styles.overflow}>+{overflow}</span>}
+      {overflow > 0 && (
+        <span className={styles.overflow} style={{ width: size, height: size }}>
+          +{overflow}
+        </span>
+      )}
     </div>
   );
 };

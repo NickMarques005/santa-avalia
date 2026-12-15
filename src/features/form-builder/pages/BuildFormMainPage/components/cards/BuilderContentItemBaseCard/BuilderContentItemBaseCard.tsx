@@ -71,12 +71,13 @@ const BuilderContentItemBaseCard = <
   // title-description e section). `itemType` já é um
   // `FormBuilderTargetType` válido pros 3 tipos tratados aqui (section usa
   // seu próprio wiring em `BuilderSectionCard`).
-  const { entriesByObject: awarenessEntries, setFocusedItem, remoteDragging } =
+  const { entriesByObject: awarenessEntries, setFocusedItem, releaseFocusedItem, remoteDragging } =
     useFormBuilderYjs();
   const presenceEntries = awarenessEntries.get(itemId) ?? [];
   useEffect(() => {
-    setFocusedItem(isSelected ? { type: itemType, id: itemId } : undefined);
-  }, [isSelected, itemType, itemId, setFocusedItem]);
+    if (isSelected) setFocusedItem({ type: itemType, id: itemId });
+    else releaseFocusedItem({ type: itemType, id: itemId });
+  }, [isSelected, itemType, itemId, setFocusedItem, releaseFocusedItem]);
 
   // Dimming remoto: alguém mais está arrastando este item agora — seja
   // diretamente (drag do próprio item) ou porque a SEÇÃO inteira dele está

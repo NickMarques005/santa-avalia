@@ -47,35 +47,30 @@ const BuilderTitleDescriptionCard: React.FC<
   // de item via `isSelected`; aqui só enriquecemos com o campo específico
   // enquanto o usuário está de fato editando texto, revertendo pro nível
   // de item (ou limpando, se não mais selecionado) ao sair do campo.
-  const { entriesByObject: awarenessEntries, setFocusedItem } = useFormBuilderYjs();
+  const { entriesByObject: awarenessEntries, setFocusedItem, releaseFocusedItem } = useFormBuilderYjs();
   const presenceEntries = awarenessEntries.get(itemId) ?? [];
   const titleEditors = presenceEntries.filter((entry) => entry.field === "title");
   const descriptionEditors = presenceEntries.filter(
     (entry) => entry.field === "description",
   );
-  const handleTitleFocusChange = useCallback(
-    (isFocused: boolean) => {
-      setFocusedItem(
-        isFocused
-          ? { type: "title-description", id: itemId, field: "title" }
-          : isSelected
-            ? { type: "title-description", id: itemId }
-            : undefined,
-      );
+  // Ao sair do campo: volta ao nível do item se ainda selecionado, senão solta o foco — só se ainda for deste
+  // campo (o blur pode chegar depois do foco no outro campo).
+  const handleFieldFocusChange = useCallback(
+    (field: "title" | "description", isFocused: boolean) => {
+      const item = { type: "title-description", id: itemId, field } as const;
+      if (isFocused) setFocusedItem(item);
+      else if (isSelected) setFocusedItem({ type: "title-description", id: itemId });
+      else releaseFocusedItem(item);
     },
-    [itemId, isSelected, setFocusedItem],
+    [itemId, isSelected, setFocusedItem, releaseFocusedItem],
+  );
+  const handleTitleFocusChange = useCallback(
+    (isFocused: boolean) => handleFieldFocusChange("title", isFocused),
+    [handleFieldFocusChange],
   );
   const handleDescriptionFocusChange = useCallback(
-    (isFocused: boolean) => {
-      setFocusedItem(
-        isFocused
-          ? { type: "title-description", id: itemId, field: "description" }
-          : isSelected
-            ? { type: "title-description", id: itemId }
-            : undefined,
-      );
-    },
-    [itemId, isSelected, setFocusedItem],
+    (isFocused: boolean) => handleFieldFocusChange("description", isFocused),
+    [handleFieldFocusChange],
   );
 
   // Features

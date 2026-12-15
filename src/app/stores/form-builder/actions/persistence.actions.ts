@@ -10,6 +10,13 @@ import {
 } from "@/resources/api/services/forms/formBuilder.api";
 import { patchFormRevisionApi, revisionScopeOf } from "@/resources/api/services/forms/formRevision.api";
 import { buildRevisionDraftPatch, markRevisionDraftPatchSaved } from "../helpers/revisionDraftSync.helpers";
+import {
+  FORM_META_KEYS,
+  buildFormMetaPatch,
+  markFormMetaPatchSaved,
+  readFormMeta,
+  rebaseFormMeta,
+} from "../helpers/formMetaSync.helpers";
 import { isFormStructureLocked } from "@/features/form/helpers/isFormStructureLocked.helper";
 import { waitForScreenshotQueue } from "./checkpoint.helpers";
 import { queryClient } from "@/resources/api/queryClient";
@@ -55,7 +62,8 @@ export const createPersistenceActions: StateCreator<
     }
 
     // Em `type:"event"` a estrutura (sections/content) salva pelo Y.Doc; o PATCH leva só
-    // title/description/header/settings/scoring/theme. Em `type:"single"` leva tudo.
+    // title/description/header/settings/scoring/theme — e desses, só as folhas que mudaram (formMetaSync.helpers),
+    // para não desfazer o que um colaborador salvou em outro campo. Em `type:"single"` leva também as seções.
     // `formSnapshot` só vai quando mudou desde o último save confirmado: reenviar uma referência temp do
     // Cloudinary já consumida faz o backend responder 500 "Resource not found".
     const snapshotChanged = formData.formSnapshot !== lastSyncedFormSnapshot;
@@ -75,16 +83,18 @@ export const createPersistenceActions: StateCreator<
     const revisionPayload =
       revisionPatch || revisionSections ? { ...(revisionPatch ?? {}), ...(revisionSections ? { sections: revisionSections } : {}) } : null;
 
+    const metaKeys = FORM_META_KEYS.filter(
+      (key) => !(revisionOpen && key === "settings") && !(scoringFrozen && key === "scoring"),
+    );
+    const metaPatch = buildFormMetaPatch(readFormMeta(state), metaKeys);
     const payload: PatchFormPayload = {
-      title: formData.title,
-      description: formData.description,
-      header: formData.header,
-      ...(revisionOpen ? {} : { settings: state.settings.settings }),
-      ...(scoringFrozen ? {} : { scoring: state.scoring.config }),
-      theme: state.theme,
+      ...(metaPatch as PatchFormPayload | null),
       ...(snapshotChanged ? { formSnapshot: formData.formSnapshot } : {}),
       ...(formData.type === "single" && !scoringFrozen ? { sections: state.sections.sections } : {}),
     };
+    const hasFormPatch = Object.keys(payload).length > 0;
+    // Cabeçalho local inteiro no envio: decide se o devolvido pelo servidor pode ser absorvido (abaixo).
+    const sentHeader = formData.header;
 
     try {
       set((s) => ({
@@ -97,7 +107,7 @@ export const createPersistenceActions: StateCreator<
       }));
 
       const [updated, revisionSaved] = await Promise.all([
-        patchFormApi(formData.id, payload),
+        hasFormPatch ? patchFormApi(formData.id, payload) : Promise.resolve(null),
         revisionPayload
           ? patchFormRevisionApi(revisionScope ?? null, formData.id, revisionPayload).then((saved) => {
               if (revisionPatch) markRevisionDraftPatchSaved(revisionPatch);
@@ -106,15 +116,16 @@ export const createPersistenceActions: StateCreator<
           : Promise.resolve(null),
       ]);
       // Seções que o backend devolveu do rascunho (imagens já fora de temp/), mesma regra de absorção do PATCH do form.
-      const savedSections = revisionSections ? revisionSaved?.sections : updated.sections;
+      const savedSections = revisionSections ? revisionSaved?.sections : updated?.sections;
       const sentSections = revisionSections ?? payload.sections;
-      const savedAt = updated.updatedAt ?? new Date().toISOString();
+      const savedAt = updated?.updatedAt ?? new Date().toISOString();
+      if (metaPatch) markFormMetaPatchSaved(metaPatch);
 
       persistenceMetadata.lastSavedAt = savedAt;
       if (snapshotChanged) {
         // Rebaseia com o `formSnapshot` confirmado pelo backend (já com id permanente, fora de `temp/`), não com o
         // enviado. É esse id que `captureVersionSnapshot` (versioning.actions.ts) reaproveita na versão.
-        lastSyncedFormSnapshot = updated.formSnapshot ?? formData.formSnapshot;
+        lastSyncedFormSnapshot = updated?.formSnapshot ?? formData.formSnapshot;
       }
 
       set((s) => {
@@ -126,7 +137,9 @@ export const createPersistenceActions: StateCreator<
         // edição feita com o PATCH em voo. `formSnapshot` não é editado pelo usuário e é absorvido direto.
         const headerUnchanged =
           payload.header !== undefined &&
-          JSON.stringify(s.formData?.header) === JSON.stringify(payload.header);
+          JSON.stringify(s.formData?.header) === JSON.stringify(sentHeader);
+        // O cabeçalho absorvido é o do servidor: vira a base do próximo diff.
+        if (headerUnchanged && updated?.header) rebaseFormMeta({ header: updated.header });
         const sectionsUnchanged =
           sentSections !== undefined &&
           JSON.stringify(s.sections.sections) === JSON.stringify(sentSections);
@@ -137,13 +150,13 @@ export const createPersistenceActions: StateCreator<
             ? {
                 ...s.formData,
                 updatedAt: savedAt,
-                ...(headerUnchanged && updated.header
+                ...(headerUnchanged && updated?.header
                   ? { header: updated.header }
                   : {}),
                 ...(sectionsUnchanged && savedSections
                   ? { sections: savedSections }
                   : {}),
-                ...(snapshotChanged ? { formSnapshot: updated.formSnapshot ?? null } : {}),
+                ...(snapshotChanged ? { formSnapshot: updated?.formSnapshot ?? null } : {}),
               }
             : null,
           sections:

@@ -104,7 +104,7 @@ const FormBuilderYjsProvider: React.FC<FormBuilderYjsProviderProps> = ({ childre
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formId, formType, user?.id, connectionGeneration]);
 
-  const { entriesByObject, activeActors, remoteDragging, setFocusedItem, setDraggingState } =
+  const { entriesByObject, activeActors, remoteDragging, setFocusedItem, releaseFocusedItem, setDraggingState } =
     useFormBuilderAwareness(provider);
 
   return (
@@ -116,6 +116,7 @@ const FormBuilderYjsProvider: React.FC<FormBuilderYjsProviderProps> = ({ childre
         activeActors,
         remoteDragging,
         setFocusedItem,
+        releaseFocusedItem,
         setDraggingState,
       }}
     >

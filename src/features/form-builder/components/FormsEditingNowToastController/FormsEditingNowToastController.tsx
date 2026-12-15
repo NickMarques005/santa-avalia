@@ -6,6 +6,7 @@ import { useAppReady } from "@/shared/hooks/app/useAppReady";
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { MY_FORM_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import { CompleteDesktopPaths } from "@/shared/constants/paths/app/desktop/desktopPaths";
+import { CompleteBuildFormPaths } from "@/shared/constants/paths/app/form-builder/buildFormSubPaths";
 import { FORMS_EDITING_NOW_PARAM, FORMS_TAB_SLUG } from "@/features/form/constants/formOverview.constants";
 import FormsEditingNowToast from "@/shared/components/feedback/toast/FormsEditingNowToast";
 import useFormsPresence from "@/features/form-builder/services/useFormsPresence.api";
@@ -18,7 +19,7 @@ let closedThisSession = false;
 
 /**
  * Toast "forms que você editou estão sendo editados agora": UM aviso para todos os forms, persistente (sai só no X
- * ou em "Ver"). A lista vem uma vez ao entrar; com o toast aberto, a presença ao vivo atualiza o MESMO toast (quem
+ * ou na ação: "Abrir formulário" com um form, "Ver formulários" com vários). A lista vem uma vez ao entrar; com o toast aberto, a presença ao vivo atualiza o MESMO toast (quem
  * saiu some; sem ninguém em nenhum form, o toast fecha).
  */
 const FormsEditingNowToasts: React.FC<{ userId: string }> = ({ userId }) => {
@@ -57,8 +58,13 @@ const FormsEditingNowToasts: React.FC<{ userId: string }> = ({ userId }) => {
     };
     // Na prática são forms de evento (form avulso só o dono edita) → aba Projetos.
     const tab = items.every((item) => item.type === "event") ? "project" : "mine";
+    // Um form só: abre direto no builder; vários: lista da biblioteca filtrada por "editando agora".
     const view = () => {
       close();
+      if (items.length === 1) {
+        navigate(CompleteBuildFormPaths.ROOT.replace(":id", encodeURIComponent(items[0].formId)));
+        return;
+      }
       navigate(`${CompleteDesktopPaths.LIBRARY_FORMS}/${FORMS_TAB_SLUG[tab]}?${FORMS_EDITING_NOW_PARAM}=1`);
     };
 

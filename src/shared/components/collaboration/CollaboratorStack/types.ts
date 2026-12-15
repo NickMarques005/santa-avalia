@@ -10,5 +10,7 @@ export interface CollaboratorStackProps {
   // Domínios sem edição de campo (ex: Gestão, só ações/botões) devem passar
   // algo como "nesta página" pra não afirmar uma edição que não existe.
   verb?: string;
+  // Tamanho dos avatares (default 24)
+  size?: number;
   className?: string;
 }

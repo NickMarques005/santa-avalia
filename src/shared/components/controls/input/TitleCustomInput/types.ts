@@ -6,4 +6,6 @@ export type TitleCustomInputProps  = {
   className?: string;
   inputClassName?: string;
   containerStyle?: React.CSSProperties;
+  // Fica no canto inferior direito do campo e acompanha a largura dele (ex.: avatares de quem está editando)
+  adornment?: React.ReactNode;
 };

@@ -1,0 +1,46 @@
+// Medidas em px do palco (1600×1000). O fundo é o do palco da seção: aqui
+// entram só o glow framboesa e as linhas diagonais
+
+.glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 1100px 360px at 78% 112%, rgba(220, 36, 78, 0.72) 0%, rgba(214, 36, 78, 0) 100%);
+}
+
+// Linhas "/" finas; a máscara radial apaga as pontas
+.lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 340px;
+  background: repeating-linear-gradient(135deg, rgba(255, 120, 150, 0.2) 0 1px, transparent 1px 22px);
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 0 0, #000 15%, transparent 72%);
+  mask-image: radial-gradient(ellipse 100% 100% at 0 0, #000 15%, transparent 72%);
+}
+
+// Camada da cena (conteúdo do painel + overlays), no sistema do palco
+.scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+
+  &[data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+// Crossfade: a que sai some primeiro, a que entra vem logo atrás
+@media (prefers-reduced-motion: no-preference) {
+  .scene {
+    transition:
+      opacity 0.3s ease,
+      visibility 0s linear 0.3s;
+
+    &[data-active="true"] {
+      transition: opacity 0.4s ease 0.12s;
+    }
+  }
+}

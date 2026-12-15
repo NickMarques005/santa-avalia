@@ -1,0 +1,16 @@
+// Quem usa pode trocar a cor das iniciais (--avatar-text) e a proporção da
+// fonte em relação ao diâmetro (--avatar-font-ratio), num ancestral
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px #ebe6e8;
+  font-size: calc(var(--avatar-size) * var(--avatar-font-ratio, 0.31));
+  font-weight: 500;
+  color: var(--avatar-text, #4a1022);
+}

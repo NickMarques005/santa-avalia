@@ -22,13 +22,13 @@ const ITEMS: ResultsItem[] = [
   {
     id: "result",
     title: "Resultado na hora",
-    description: "Ranking e pódio assim que o último avaliador envia.",
+    description: "Notas consolidadas assim que o último avaliador envia, e a premiação que você define.",
     icon: LuTrendingUp,
   },
   {
     id: "public",
     title: "Página pública",
-    description: "Top 10 e avaliações por projeto, com visibilidade controlada.",
+    description: "Projetos premiados e avaliações por projeto, com visibilidade controlada.",
     icon: LuGlobe,
   },
   {
@@ -98,7 +98,7 @@ const ResultsSection = ({ id, stageConfig = STAGE_CONFIG, forcedActive }: Result
 
       <div className={styles.textCol}>
         <SectionTitle id="results-title" lead="Do último voto" highlight="ao relatório." reveal="flip" />
-        <p className={styles.subtitle}>Ranking na hora, página pública do evento e relatórios com a sua marca.</p>
+        <p className={styles.subtitle}>Resultado na hora, premiação na página pública do evento e relatórios com a sua marca.</p>
 
         <div className={styles.list}>
           {ITEMS.map(({ id: itemId, title, description, icon: Icon }, index) => (

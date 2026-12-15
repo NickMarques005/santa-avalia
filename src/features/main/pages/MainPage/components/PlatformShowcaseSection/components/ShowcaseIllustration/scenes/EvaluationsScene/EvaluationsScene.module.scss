@@ -1,0 +1,493 @@
+// Medidas em px do palco (1500×600). A composição 2:1 da referência foi
+// recomposta em 5:2 a ~0,8 da escala original, sem cortar nenhum card
+
+// Vermelho das notas e da rubrica marcada (o carmim da referência)
+$red: #dc2547;
+$red-soft: #fde9ed;
+$text: #1f1a1d;
+$text-soft: #5f575c;
+$text-muted: #8b8287;
+$line: #ebe6e8;
+$track: #eeeaec;
+
+.scene {
+  position: absolute;
+  inset: 0;
+  color: $text;
+  font-weight: 400;
+}
+
+// ── Janela: visão geral ──────────────────────────────────────────────
+
+.window {
+  left: 408px;
+  top: 70px;
+  width: 852px;
+  height: 491px;
+}
+
+.overview {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px 30px 0 56px;
+}
+
+.overviewTitle {
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: -0.01em;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: 327px 1fr;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.kpi {
+  display: flex;
+  align-items: center;
+  height: 102px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid $line;
+}
+
+.kpiIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 9px;
+  background: #f3f1f2;
+  color: #4a4347;
+
+  svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+.kpiText {
+  display: flex;
+  flex-direction: column;
+  width: 170px;
+  margin-left: 14px;
+}
+
+.kpiLabel {
+  font-size: 12px;
+  color: #3a3438;
+}
+
+.kpiValue {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.kpiDelta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  color: $text-muted;
+  white-space: nowrap;
+}
+
+.kpiDeltaIcon {
+  width: 10px;
+  height: 10px;
+  color: var(--success-text);
+}
+
+.kpiDeltaValue {
+  color: var(--success-text);
+}
+
+.sparkline {
+  flex-shrink: 0;
+  width: 74px;
+  height: 34px;
+  overflow: visible;
+}
+
+.sparkLine {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.teal {
+  color: #2bb39a;
+
+  .sparkLine {
+    stroke: currentColor;
+  }
+
+  .sparkArea {
+    fill: rgba(43, 179, 154, 0.12);
+  }
+}
+
+.violet .sparkLine {
+  stroke: #8b6cf0;
+}
+
+.evalCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+  margin: 18px 0 0 17px;
+}
+
+.evalCard {
+  display: flex;
+  flex-direction: column;
+  height: 214px;
+  padding: 10px 12px 14px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid $line;
+}
+
+.evalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px 0 7px;
+  border-radius: 7px;
+  background: var(--success-bg);
+  color: var(--success-text);
+  font-size: 12px;
+  font-weight: 500;
+
+  svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+.menu {
+  width: 16px;
+  height: 16px;
+  color: #4a4347;
+}
+
+.evalVisual {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+// O ícone vem só com traço: o preenchimento rosado é por CSS
+.star {
+  fill: #eedfe2;
+  stroke: #c8a6ad;
+  stroke-width: 1.4;
+}
+
+.ring {
+  position: relative;
+  width: 48px;
+  height: 48px;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    rotate: -90deg;
+  }
+}
+
+.ringTrack,
+.ringValue {
+  fill: none;
+  stroke-width: 4;
+}
+
+.ringTrack {
+  stroke: var(--success-bg);
+}
+
+.ringValue {
+  stroke: var(--success-text);
+  stroke-linecap: round;
+}
+
+.ringLabel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.evalMeta {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  padding-left: 8px;
+}
+
+.evalEvent {
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: $text-muted;
+}
+
+.evalTitle {
+  min-height: 38px;
+  margin-top: 6px;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.evalDate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: $text-soft;
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+// ── Card: formulário sendo preenchido ────────────────────────────────
+
+.cardTitle {
+  display: block;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.formCard {
+  left: 94px;
+  top: 176px;
+  width: 378px;
+  height: 376px;
+  padding: 26px 24px 22px 26px;
+}
+
+.criteria {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.criterion {
+  display: grid;
+  grid-template-columns: 37px 1fr;
+  gap: 14px;
+}
+
+.criterionIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 9px;
+  background: $red-soft;
+  color: $red;
+
+  svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+.criterionBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.criterionName {
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.weight {
+  font-size: 13px;
+  color: $text-soft;
+}
+
+.sliderRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.track,
+.partialBar {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: $track;
+}
+
+.trackFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--fill);
+  border-radius: inherit;
+  background: $red;
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  left: var(--fill);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: $red;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(120, 10, 30, 0.35);
+  translate: -50% -50%;
+}
+
+.valueChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 30px;
+  border-radius: 8px;
+  background: #f6f4f5;
+  border: 1px solid $line;
+  font-size: 13px;
+}
+
+.options {
+  display: flex;
+  gap: 8px;
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: #f1eef0;
+  font-size: 12.5px;
+  color: #3a3438;
+}
+
+.optionSelected {
+  padding: 0 16px;
+  background: $red;
+  color: #ffffff;
+  font-weight: 500;
+  box-shadow: 0 4px 10px -4px rgba(220, 37, 71, 0.6);
+}
+
+.partial {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid $line;
+
+  .partialBar {
+    height: 7px;
+    margin-left: 6px;
+  }
+}
+
+.partialLabel {
+  font-size: 15px;
+}
+
+.partialValue {
+  font-size: 22px;
+  font-weight: 500;
+  color: $red;
+}
+
+// ── Card: consolidação dos avaliadores ───────────────────────────────
+
+.consolidationCard {
+  left: 1134px;
+  top: 48px;
+  width: 274px;
+  height: 229px;
+  padding: 22px 22px 20px;
+}
+
+.evaluators {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 16px;
+}
+
+.evaluator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  & + & {
+    border-left: 1px solid $line;
+  }
+}
+
+.evaluatorScore {
+  font-size: 15px;
+}
+
+.final {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid $line;
+}
+
+.finalLabel {
+  font-size: 16px;
+}
+
+.finalValue {
+  font-size: 28px;
+  font-weight: 500;
+  color: $red;
+}

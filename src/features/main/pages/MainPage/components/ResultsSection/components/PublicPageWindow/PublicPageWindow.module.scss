@@ -120,40 +120,29 @@
   font-size: 13px;
 }
 
-.position {
-  color: #6d4a55;
-}
+.icon {
+  display: grid;
+  place-items: center;
+  color: #c4203f;
 
-.info {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.name {
-  color: #3b0c1a;
-}
-
-// Trilho claro com o preenchimento proporcional à nota
-.bar {
-  position: relative;
-  height: 5px;
-  border-radius: 999px;
-  background: #f2dde3;
-  overflow: hidden;
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(90deg, #c4203f 0%, #e8566e 100%);
-    transform: scaleX(var(--fill));
-    transform-origin: left;
+  svg {
+    width: 15px;
+    height: 15px;
   }
 }
 
-.grade {
-  font-weight: 500;
+.name {
+  overflow: hidden;
   color: #3b0c1a;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.award {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: #8e1830;
+  background: #fbe4e9;
+  white-space: nowrap;
 }

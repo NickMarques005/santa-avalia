@@ -1,0 +1,372 @@
+// Medidas em px do palco (600×525), a ~0,45 da referência (1337×1176).
+// Posições dentro do painel são relativas a ele (que começa em 38×79)
+//
+// Estado base = quadro final da referência (é o que o reduced motion vê).
+// O loop de 10s parte do quadro anterior: as linhas um degrau acima, sem a
+// nova e com o anel em 6/12; a nova entra, as outras descem e a volta
+// acontece devagar no fim
+
+$raspberry: #e3224b;
+$grade-text: #d41a44;
+$text: #2c2a35;
+$muted: #6b6773;
+$line: #efedf1;
+$cycle: 10s;
+// Distância que a pilha desce quando a nova entra
+$step: 83px;
+
+// Painel claro que vaza pela direita
+.panel {
+  position: absolute;
+  top: 79px;
+  left: 38px;
+  width: 700px;
+  height: 366px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fdfdfe;
+  box-shadow: 0 18px 44px rgba(30, 4, 14, 0.28);
+}
+
+.header {
+  position: absolute;
+  top: 38px;
+  left: 27px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 22px;
+  font-size: 14.5px;
+  color: $muted;
+}
+
+.headerDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: $raspberry;
+}
+
+.divider {
+  position: absolute;
+  top: 83px;
+  left: 24px;
+  width: 400px;
+  height: 1px;
+  background: linear-gradient(90deg, #ecebee 70%, rgba(236, 235, 238, 0));
+}
+
+// ── Linhas do feed ───────────────────────────────────────────────────
+
+.row {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-sizing: border-box;
+  border-radius: 12px;
+}
+
+// Iniciais brancas, sem o aro do avatar padrão (2 classes: a ordem dos CSS modules não é garantida)
+.row .avatar {
+  --avatar-text: #ffffff;
+  --avatar-font-ratio: 0.4;
+  border: none;
+  box-shadow: none;
+}
+
+.text {
+  font-size: 15.3px;
+  letter-spacing: -0.005em;
+  color: $text;
+  white-space: nowrap;
+}
+
+.grade {
+  position: absolute;
+  top: 12px;
+  left: 322px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 35px;
+  border-radius: 999px;
+  background: #fde3e9;
+  font-size: 18px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: $grade-text;
+}
+
+.time {
+  position: absolute;
+  left: 350px;
+  font-size: 12px;
+  color: #8a8690;
+}
+
+// A que acabou de chegar: maior, rosada e levantada
+.latest {
+  top: 98px;
+  left: 19px;
+  width: 398px;
+  height: 69px;
+  padding-left: 16px;
+  background: #fce6eb;
+  box-shadow:
+    0 6px 14px rgba(120, 20, 45, 0.1),
+    0 1px 0 rgba(120, 20, 45, 0.06);
+  animation: latest-enter $cycle ease-in-out infinite;
+
+  .grade {
+    top: 17px;
+    left: 281px;
+    width: 54px;
+    background: #fbd1db;
+  }
+}
+
+.stack {
+  position: absolute;
+  top: 181px;
+  left: 14px;
+  width: 402px;
+  animation: stack-down $cycle ease-in-out infinite;
+
+  .row {
+    left: 0;
+    width: 100%;
+    height: 60px;
+    padding-left: 10px;
+    border: 1px solid $line;
+    background: #ffffff;
+  }
+}
+
+.slot0 {
+  top: 0;
+}
+
+.slot1 {
+  top: 70px;
+}
+
+// Penúltima: apagada, cortada pela borda do painel
+.slot2 {
+  top: 139px;
+  opacity: 0.45;
+  animation: slot-fade-half $cycle ease-in-out infinite;
+}
+
+// A que sai: só aparece (apagada) no quadro anterior
+.slot3 {
+  top: 208px;
+  opacity: 0;
+  animation: slot-fade-out $cycle ease-in-out infinite;
+}
+
+@keyframes stack-down {
+  0%,
+  10%,
+  92%,
+  100% {
+    transform: translateY(-$step);
+  }
+
+  24%,
+  80% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes latest-enter {
+  0%,
+  16%,
+  94%,
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.97);
+  }
+
+  30%,
+  82% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slot-fade-half {
+  0%,
+  10%,
+  92%,
+  100% {
+    opacity: 1;
+  }
+
+  24%,
+  80% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes slot-fade-out {
+  0%,
+  10%,
+  92%,
+  100% {
+    opacity: 0.45;
+  }
+
+  22%,
+  80% {
+    opacity: 0;
+  }
+}
+
+// ── Progresso ────────────────────────────────────────────────────────
+
+// Cartão por cima do canto do painel
+.progress {
+  position: absolute;
+  top: 35px;
+  left: 435px;
+  width: 154px;
+  height: 161px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 14px 34px rgba(40, 5, 15, 0.22);
+}
+
+.ring {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  width: 115px;
+  height: 115px;
+  // Começa às 12h e corre no sentido horário
+  transform: rotate(-90deg);
+}
+
+.track,
+.arc {
+  fill: none;
+}
+
+.track {
+  stroke: #ececef;
+}
+
+.arc {
+  stroke: #e8264f;
+}
+
+.arcNew {
+  animation: arc-new $cycle ease-in-out infinite;
+}
+
+@keyframes arc-new {
+  0%,
+  24%,
+  90%,
+  100% {
+    opacity: 0;
+  }
+
+  32%,
+  82% {
+    opacity: 1;
+  }
+}
+
+.count,
+.countLabel,
+.status {
+  position: absolute;
+  left: 20px;
+  width: 115px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.count {
+  top: 49px;
+  height: 30px;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: $text;
+}
+
+// 6 e 7 empilhados no mesmo lugar, trocando junto com a fatia nova
+.digits {
+  display: inline-grid;
+
+  > span {
+    grid-area: 1 / 1;
+  }
+}
+
+.before {
+  opacity: 0;
+  animation: digit-out $cycle ease-in-out infinite;
+}
+
+.after {
+  animation: digit-in $cycle ease-in-out infinite;
+}
+
+@keyframes digit-out {
+  0%,
+  24%,
+  90%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+
+  32%,
+  82% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes digit-in {
+  0%,
+  24%,
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  32%,
+  82% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.countLabel {
+  top: 79px;
+  font-size: 11px;
+  color: #5b5862;
+}
+
+.status {
+  top: 133px;
+  gap: 7px;
+  height: 18px;
+  font-size: 12px;
+  color: #1fa35b;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22b062;
+}

@@ -4,9 +4,9 @@ import { LuArrowRight } from "react-icons/lu";
 import styles from "./WorkflowSection.module.scss";
 import { WorkflowSectionProps, WorkflowStep } from "./types";
 import { WORKFLOW_STEPS } from "./constants/workflowSteps";
-import { PREVIEW_SLOTS, toSlotProps } from "../../constants/previewSlots";
+import { WORKFLOW_SCENES } from "./constants/workflowScenes";
+import WorkflowIllustration from "./components/WorkflowIllustration";
 import SectionTitle from "../SectionTitle";
-import PreviewSlot from "../PreviewSlot";
 import { useReveal } from "../../hooks/useReveal";
 
 const WorkflowSection = ({ id, showcaseSectionId, formsSectionId, onOpenShowcaseTab }: WorkflowSectionProps) => {
@@ -52,6 +52,7 @@ const WorkflowSection = ({ id, showcaseSectionId, formsSectionId, onOpenShowcase
           {WORKFLOW_STEPS.map((step, index) => {
             const isLast = index === WORKFLOW_STEPS.length - 1;
             const targetId = step.showcaseTab ? showcaseSectionId : formsSectionId;
+            const Scene = WORKFLOW_SCENES[step.id];
 
             return (
               <li
@@ -76,8 +77,11 @@ const WorkflowSection = ({ id, showcaseSectionId, formsSectionId, onOpenShowcase
                 </div>
 
                 <div className={styles.slotArea}>
-                  <div className={styles.slotHolder}>
-                    <PreviewSlot {...toSlotProps(PREVIEW_SLOTS.workflow[step.id])} />
+                  {/* A cena ocupa o recorte inteiro: o recuo do painel já vem nela */}
+                  <div className={styles.illustrationHolder}>
+                    <WorkflowIllustration>
+                      <Scene />
+                    </WorkflowIllustration>
                   </div>
                 </div>
               </li>

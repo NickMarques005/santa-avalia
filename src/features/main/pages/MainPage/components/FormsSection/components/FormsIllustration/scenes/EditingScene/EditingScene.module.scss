@@ -1,0 +1,198 @@
+@use "../../../../../../styles/landing" as *;
+
+// Medidas em px do palco (1600×1000), quase 1:1 com a referência (1586×992)
+
+$text: #2c2832;
+$red: #e0234a;
+$line: #e7e4e8;
+
+// Só escopo para a animação das questões (o QuestionList se posiciona sozinho)
+.questions {
+  display: contents;
+}
+
+// ── Menu de contexto ─────────────────────────────────────────────────
+
+.menu {
+  position: absolute;
+  top: 377px;
+  left: 1098px;
+  display: flex;
+  flex-direction: column;
+  width: 419px;
+  padding: 11px;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(30, 10, 20, 0.04),
+    0 24px 50px -12px rgba(30, 10, 20, 0.28);
+  transform-origin: 0 0;
+}
+
+.menuItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 65px;
+  padding: 0 28px 0 22px;
+  font-size: 25px;
+  color: #3a3540;
+}
+
+// Fundo do hover numa camada, para poder entrar sozinho
+.menuItemHover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 14px;
+  background: #fde7ec;
+}
+
+.menuItemHover {
+  isolation: isolate;
+}
+
+.menuIcon {
+  width: 34px;
+  height: 34px;
+  color: #4a4550;
+  stroke-width: 1.8;
+}
+
+.menuLabel {
+  flex: 1;
+}
+
+.menuShortcut {
+  font-size: 22px;
+  color: #aaa4ad;
+}
+
+.menuItemDanger {
+  color: $red;
+
+  .menuIcon {
+    color: $red;
+  }
+}
+
+.menuDivider {
+  height: 2px;
+  margin: 10px 13px 10px;
+  background: #ebe8ec;
+}
+
+// ── Atalho (sobre a borda de baixo do painel) ────────────────────────
+
+.shortcut {
+  position: absolute;
+  top: 860px;
+  left: 640px;
+  display: flex;
+  align-items: center;
+  height: 79px;
+  padding: 0 26px 0 22px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(30, 10, 20, 0.04),
+    0 18px 40px -12px rgba(30, 10, 20, 0.3);
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 17px;
+  border-radius: 9px;
+  background: #efedef;
+  font-family: inherit;
+  font-size: 23px;
+  color: $text;
+}
+
+.plus {
+  margin: 0 11px;
+  font-size: 24px;
+  color: $text;
+}
+
+.shortcutDivider {
+  width: 2px;
+  height: 52px;
+  margin: 0 18px;
+  background: #e3dfe3;
+}
+
+.shortcutLabel {
+  font-size: 23px;
+  color: $text;
+}
+
+// ── Entrada (a cada vez que a aba fica ativa) ────────────────────────
+
+// As questões ganham a seleção uma depois da outra, o menu abre com
+// "Duplicar (2)" em hover e o atalho aparece por último
+@keyframes select-in {
+  from {
+    border-color: $line;
+    background-color: #ffffff;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    translate: -10px -8px;
+    scale: 0.94;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="done"] [data-active="true"] {
+    // Partes do QuestionList, marcadas por atributo
+    .questions [data-selected="true"] {
+      animation: select-in 0.4s ease-out backwards;
+      animation-delay: calc(0.7s + var(--i, 0) * 0.45s);
+    }
+
+    .questions [data-check] {
+      animation: pop-in 0.4s $landing-reveal-pop backwards;
+      animation-delay: calc(0.8s + var(--i, 0) * 0.45s);
+    }
+
+    .menu {
+      animation: menu-in 0.5s $landing-reveal-ease 1.75s backwards;
+    }
+
+    .menuItemHover::before {
+      animation: fade-in 0.35s ease-out 2.15s backwards;
+    }
+
+    .shortcut {
+      animation: rise-in 0.6s $landing-reveal-ease 2.6s backwards;
+    }
+  }
+}

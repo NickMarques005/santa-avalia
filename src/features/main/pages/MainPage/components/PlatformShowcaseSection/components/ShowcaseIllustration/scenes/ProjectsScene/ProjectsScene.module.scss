@@ -1,0 +1,327 @@
+// Medidas em px do palco (1500×600). A composição 2:1 da referência foi
+// recomposta em 5:2 a ~0,8 da escala original: a janela sangra à direita e
+// embaixo (como na referência) e a grade ficou mais baixa para caber inteira
+
+$red: #d81e45;
+$text: #1f1a2e;
+$text-soft: #5f575c;
+$line: #e8e5ea;
+
+.scene {
+  position: absolute;
+  inset: 0;
+  color: $text;
+  font-weight: 400;
+}
+
+// ── Janela: projetos do evento ───────────────────────────────────────
+
+// Levemente girada a partir do canto de cima à esquerda; passa da borda à direita
+.window {
+  --address-width: 900px;
+  left: 400px;
+  top: 16px;
+  width: 1150px;
+  height: 640px;
+  transform-origin: 0 0;
+  rotate: -1.2deg;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px 0 0 75px;
+}
+
+// Recuado para o card em destaque não cobrir o começo
+.title {
+  margin-left: 25px;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: -0.01em;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0 0 47px;
+  border-bottom: 1px solid $line;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 14px 0 2px;
+  color: #4a4347;
+  font-size: 15px;
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  & + & {
+    margin-left: 20px;
+  }
+}
+
+.tabActive {
+  padding: 0 18px 0 22px;
+  margin-bottom: -1px;
+  color: $red;
+  box-shadow: inset 0 -2px 0 $red;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 290px);
+  grid-auto-rows: 196px;
+  gap: 14px 18px;
+  margin: 16px 0 0 47px;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 2px dashed #f08ea2;
+}
+
+.projectCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid $line;
+}
+
+.projectCover {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  height: 92px;
+  padding: 0 0 2px 26px;
+}
+
+.light {
+  background: linear-gradient(120deg, #ffdbe3 0%, #fbc3cf 55%, #f7aabb 100%);
+}
+
+.dark {
+  background: linear-gradient(120deg, #7d0c27 0%, #a3163a 55%, #c4284a 100%);
+}
+
+.projectBody {
+  position: relative;
+  flex: 1;
+  padding: 9px 14px 10px;
+}
+
+.projectTitle {
+  display: block;
+  max-width: 170px;
+  margin-top: 7px;
+  font-size: 15.5px;
+  line-height: 1.3;
+}
+
+.projectBody .team {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+}
+
+.badges {
+  display: flex;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px 0 7px;
+  border-radius: 999px;
+  background: var(--success-bg);
+  color: var(--success-text);
+  font-size: 11.5px;
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+.team {
+  display: flex;
+
+  > * + * {
+    margin-left: -6px;
+  }
+}
+
+// ── Card: projeto em destaque ────────────────────────────────────────
+
+.featured {
+  left: 100px;
+  top: 108px;
+  width: 413px;
+  padding: 8px;
+}
+
+.featuredCover {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px 22px 18px;
+  border-radius: 14px;
+  color: #ffffff;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, 0.12) 60%, rgba(255, 255, 255, 0) 75%),
+    linear-gradient(160deg, #b3123a 0%, #c92048 55%, #dd4a6a 100%);
+}
+
+.featuredFolder {
+  margin-left: 92px;
+}
+
+.featuredTitle {
+  margin-top: 20px;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.featuredSubtitle {
+  margin-top: 3px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.discipline {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 32px;
+  margin-top: 14px;
+  padding: 0 16px 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 14.5px;
+
+  svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+.featuredBadges {
+  margin-top: 12px;
+  gap: 8px;
+
+  .badge {
+    height: 27px;
+    padding: 0 12px 0 8px;
+    font-size: 13px;
+    font-weight: 500;
+
+    // Check cheio: círculo verde com o traço branco
+    svg {
+      width: 15px;
+      height: 15px;
+      fill: var(--success-text);
+      stroke: #ffffff;
+    }
+  }
+}
+
+.featuredTeam {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid $line;
+}
+
+.teamLabel {
+  font-size: 16px;
+}
+
+.featuredFooter {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px 6px;
+  font-size: 12.5px;
+  color: #3a3438;
+}
+
+.footerItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  svg {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    color: $text-soft;
+  }
+}
+
+.footerLines {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.footerDivider {
+  width: 1px;
+  height: 30px;
+  background: $line;
+}
+
+// ── Pílula: checklist de publicação ──────────────────────────────────
+
+.checklist {
+  --card-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  left: 1053px;
+  top: 448px;
+  width: 372px;
+  height: 58px;
+  padding: 0 22px 0 24px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.progress {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: #eeeaec;
+}
+
+.progressFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--fill);
+  border-radius: inherit;
+  background: #22c55e;
+}
+
+.progressValue {
+  color: #16a34a;
+}

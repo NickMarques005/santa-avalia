@@ -1,10 +1,13 @@
-import { CSSProperties } from "react";
-import { LuGlobe, LuLock } from "react-icons/lu";
+import { LuAward, LuGlobe, LuLock, LuStar, LuTrophy } from "react-icons/lu";
 import styles from "./PublicPageWindow.module.scss";
-import { RESULTS_EVENT, RESULTS_RANKING } from "../../constants/resultsData";
-import { barFill, formatGrade } from "../../helpers/ranking";
+import { RESULTS_AWARDS, RESULTS_EVENT } from "../../constants/resultsData";
 
-// Janela de navegador com a página pública do evento e o Top 10
+const AWARD_ICON = { trophy: LuTrophy, star: LuStar, ribbon: LuAward };
+
+// Um projeto por linha, com o prêmio que ganhou (sem nota: a nota pública é opcional no evento)
+const AWARDED = RESULTS_AWARDS.flatMap((award) => award.projects.map((project) => ({ project, award })));
+
+// Janela de navegador com a página pública do evento e os projetos premiados
 const PublicPageWindow = () => (
   <div className={styles.window}>
     <div className={styles.chrome}>
@@ -24,23 +27,22 @@ const PublicPageWindow = () => (
         <LuGlobe /> Público
       </span>
       <span className={styles.title}>{RESULTS_EVENT.name}</span>
-      <span className={styles.subtitle}>Top 10</span>
+      <span className={styles.subtitle}>Premiados</span>
 
-      <ol className={styles.list}>
-        {RESULTS_RANKING.map((project) => (
-          <li key={project.name} className={styles.row}>
-            <span className={styles.position}>{project.position}</span>
-            <span className={styles.info}>
-              <span className={styles.name}>{project.name}</span>
-              <span
-                className={styles.bar}
-                style={{ "--fill": barFill(project.grade) } as CSSProperties}
-              />
-            </span>
-            <span className={styles.grade}>{formatGrade(project.grade)}</span>
-          </li>
-        ))}
-      </ol>
+      <ul className={styles.list}>
+        {AWARDED.map(({ project, award }) => {
+          const Icon = AWARD_ICON[award.icon];
+          return (
+            <li key={`${award.name}-${project}`} className={styles.row}>
+              <span className={styles.icon}>
+                <Icon />
+              </span>
+              <span className={styles.name}>{project}</span>
+              <span className={styles.award}>{award.name}</span>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   </div>
 );

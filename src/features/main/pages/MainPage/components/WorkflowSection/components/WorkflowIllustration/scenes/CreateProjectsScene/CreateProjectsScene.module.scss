@@ -1,0 +1,279 @@
+@use "../../../../../../styles/landing" as *;
+
+// Medidas em px do palco (1200×900), a ~0,83 da referência (1448×1086).
+// Posições dentro do painel são relativas a ele (que começa em 83×70)
+
+$red: #d42a4a;
+$red-deep: #c8193c;
+$text: #262234;
+$line: #ececee;
+
+// Aqui o painel acaba antes da borda de baixo (em 731px)
+.panel {
+  --panel-bottom: 169px;
+}
+
+.header {
+  position: absolute;
+  top: 46px;
+  left: 50px;
+  display: flex;
+  align-items: center;
+}
+
+.headerIcon {
+  width: 53px;
+  height: 53px;
+  color: $red;
+  stroke-width: 1.8;
+}
+
+.title {
+  margin-left: 36px;
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: $text;
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 46px;
+  margin-left: 21px;
+  border-radius: 999px;
+  background: #ececee;
+  font-size: 25px;
+  color: #4a4347;
+}
+
+// Passa da borda do painel, como na referência
+.action {
+  position: absolute;
+  top: 29px;
+  left: 883px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 79px;
+  padding: 0 40px 0 36px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e8384f 0%, #d92742 100%);
+  color: #ffffff;
+  font-size: 28px;
+  white-space: nowrap;
+
+  svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+// ── Lista ────────────────────────────────────────────────────────────
+
+.rows {
+  position: absolute;
+  top: 135px;
+  left: 43px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 1100px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  height: 102px;
+  padding: 0 48px 0 27px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 2px solid $line;
+}
+
+.rowNew {
+  height: 120px;
+  margin-bottom: 14px;
+  background: #fde3e9;
+  border: 1.5px solid #f7c6d0;
+  box-shadow: 0 16px 30px -16px rgba(200, 30, 70, 0.4);
+
+  .rowIcon {
+    background: #f9ccd6;
+  }
+}
+
+.rowIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 86px;
+  height: 86px;
+  border-radius: 18px;
+  background: #fdecef;
+  color: $red-deep;
+
+  svg {
+    width: 50px;
+    height: 50px;
+    stroke-width: 1.8;
+  }
+}
+
+.rowName {
+  margin-left: 35px;
+  font-size: 33px;
+  color: $text;
+}
+
+.newBadge {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  margin-left: 27px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #fbc5d0;
+  color: $red-deep;
+  font-size: 25px;
+}
+
+// Iniciais brancas e maiores, como nos avatares da referência
+.team {
+  --avatar-text: #ffffff;
+  --avatar-font-ratio: 0.42;
+  display: flex;
+  gap: 7px;
+  margin-left: auto;
+
+  .rowNew & {
+    gap: 0;
+
+    > * + * {
+      margin-left: -11px;
+    }
+  }
+}
+
+// ── Arquivo importado (sobre o painel) ───────────────────────────────
+
+.fileChip {
+  --overlay-radius: 16px;
+  display: flex;
+  align-items: center;
+  top: 673px;
+  left: 58px;
+  width: 402px;
+  height: 114px;
+  padding: 0 22px 0 36px;
+  rotate: 4deg;
+}
+
+// Folha vermelha com a ponta dobrada
+.fileIcon {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+  justify-content: center;
+  width: 54px;
+  height: 66px;
+  padding-bottom: 9px;
+  border-radius: 6px;
+  background: $red;
+  clip-path: polygon(0 0, 70% 0, 100% 26%, 100% 100%, 0 100%);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 30%;
+    height: 26%;
+    background: linear-gradient(225deg, transparent 50%, #f08a9b 50%);
+  }
+}
+
+.fileText {
+  display: flex;
+  flex-direction: column;
+  margin-left: 29px;
+}
+
+.fileName {
+  font-size: 25px;
+  font-weight: 500;
+  color: $text;
+}
+
+.fileRows {
+  font-size: 21px;
+  color: #6b6470;
+}
+
+.fileCheck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #2fa84f;
+  color: #ffffff;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 3;
+  }
+}
+
+// ── Entrada ──────────────────────────────────────────────────────────
+
+// Quando o card entra na tela: as linhas de baixo começam no lugar da nova e
+// descem enquanto ela entra deslizando no topo; o arquivo sai da borda
+// esquerda do painel e assenta inclinado. Altura da nova + o espaço até a próxima
+$new-row-offset: 144px;
+
+@keyframes rows-down {
+  from {
+    translate: 0 (-$new-row-offset);
+  }
+}
+
+@keyframes new-row-in {
+  from {
+    opacity: 0;
+    translate: -48px 0;
+  }
+}
+
+@keyframes file-out {
+  from {
+    opacity: 0;
+    translate: 90px -8px;
+    rotate: 0deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="done"] .row {
+    animation: rows-down 0.75s $landing-reveal-ease 1.6s backwards;
+  }
+
+  [data-reveal="done"] .rowNew {
+    animation: new-row-in 0.7s $landing-reveal-ease 1.85s backwards;
+  }
+
+  [data-reveal="done"] .fileChip {
+    animation: file-out 0.8s $landing-reveal-ease 1.3s backwards;
+  }
+}

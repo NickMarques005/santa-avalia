@@ -1,0 +1,232 @@
+// Medidas em px do palco (600×525), a ~0,45 da referência (1333×1180).
+// Posições dentro do mostrador são relativas a ele (que começa em 76×53)
+//
+// Estado base = quadro final (05:42, alerta na tela): é o que o reduced
+// motion vê. A animação roda uma vez e para: a contagem sobe de segundo em
+// segundo, o âmbar cresce junto e o alerta entra por último com um tremor
+
+$raspberry: #e3224b;
+$amber: #f8a12e;
+$text: #353742;
+$orange: #d9680e;
+// Altura de um segundo na faixa que conta
+$tick: 1.1em;
+$count-delay: 0.5s;
+$count-duration: 3s;
+
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+// Mostrador branco com o anel por dentro
+.dial {
+  position: absolute;
+  top: 53px;
+  left: 76px;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(30, 4, 14, 0.35);
+}
+
+// ── Anel ─────────────────────────────────────────────────────────────
+
+// Três camadas iguais: a volta toda, o excedido e a tampa que o revela
+.ring {
+  position: absolute;
+  top: 26px;
+  left: 26px;
+  width: 298px;
+  height: 298px;
+  // Começa às 12h e corre no sentido horário
+  transform: rotate(-90deg);
+
+  circle {
+    fill: none;
+  }
+}
+
+.full circle,
+.cover circle {
+  stroke: $raspberry;
+}
+
+.over circle {
+  stroke: $amber;
+}
+
+// Tampa framboesa sobre o trecho que ainda não excedeu: gira junto com a
+// contagem até sair de cima do âmbar e some no fim
+.cover {
+  opacity: 0;
+  animation: cover-turn $count-duration linear $count-delay both;
+}
+
+@keyframes cover-turn {
+  0% {
+    opacity: 1;
+    transform: rotate(-90deg);
+  }
+
+  99% {
+    opacity: 1;
+    transform: rotate(calc(-90deg + var(--cover-turn)));
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(calc(-90deg + var(--cover-turn)));
+  }
+}
+
+// ── Textos ───────────────────────────────────────────────────────────
+
+.label,
+.clock,
+.exceeded {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.label {
+  top: 108px;
+  font-size: 17px;
+  line-height: 22px;
+  color: #4b4855;
+}
+
+.clock {
+  top: 134px;
+  font-size: 68px;
+  font-weight: 500;
+  line-height: $tick;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  color: $text;
+}
+
+.exceeded {
+  top: 219px;
+  left: 95px;
+  right: auto;
+  align-items: center;
+  width: 172px;
+  height: 40px;
+  border-radius: 999px;
+  background: #fde5c9;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: $tick;
+  font-variant-numeric: tabular-nums;
+  color: $orange;
+}
+
+// Janela de um segundo; a faixa com todos sobe um item por passo
+.window {
+  display: inline-block;
+  height: $tick;
+  overflow: hidden;
+}
+
+.strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--steps) * -#{$tick}));
+  animation: count-up $count-duration steps(var(--steps), end) $count-delay both;
+}
+
+@keyframes count-up {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(calc(var(--steps) * -#{$tick}));
+  }
+}
+
+// ── Alerta ───────────────────────────────────────────────────────────
+
+// Entra por cima do pé do mostrador e vaza pela direita
+.alert {
+  position: absolute;
+  top: 347px;
+  left: 208px;
+  width: 420px;
+  height: 88px;
+  box-sizing: border-box;
+  border: 1.5px solid #f0a14b;
+  border-radius: 17px;
+  background: #fff2e4;
+  box-shadow: 0 16px 36px rgba(30, 4, 14, 0.3);
+  animation: alert-enter 1s ease-out calc(#{$count-delay} + #{$count-duration} + 0.2s) both;
+}
+
+.alertIcon {
+  position: absolute;
+  top: 20px;
+  left: 23px;
+  width: 38px;
+  height: 38px;
+  stroke-width: 1.8;
+  color: #e0791b;
+}
+
+.alertTitle,
+.alertText {
+  position: absolute;
+  left: 77px;
+  white-space: nowrap;
+}
+
+.alertTitle {
+  top: 23px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #2c2a35;
+}
+
+.alertText {
+  top: 52px;
+  font-size: 14.4px;
+  color: #5b5862;
+}
+
+@keyframes alert-enter {
+  0% {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  45% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  58% {
+    transform: translateX(-4px);
+  }
+
+  70% {
+    transform: translateX(3px);
+  }
+
+  82% {
+    transform: translateX(-2px);
+  }
+
+  92% {
+    transform: translateX(1px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

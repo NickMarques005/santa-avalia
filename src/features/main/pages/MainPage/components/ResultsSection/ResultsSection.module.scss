@@ -25,7 +25,7 @@
   column-gap: 4%;
   // Mesmo ritmo entre seções do PlatformSections ($section-gap); embaixo o
   // respiro inteiro, porque o CTA é uma faixa com borda e no estado "reports"
-  // o pódio recuado desce até a base do palco
+  // o card da premiação recuado desce até a base do palco
   padding-block: clamp(4rem, 7vw, 6rem) clamp(7.5rem, 11vw, 10rem);
 
   @include is-tablet-small-down {

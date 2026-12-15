@@ -1,0 +1,12 @@
+// Medidas em px do palco (1600×1000). As questões do builder, no mesmo lugar
+// nas cenas Edição e Pesos
+
+.questions {
+  position: absolute;
+  top: 342px;
+  left: 297px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 808px;
+}

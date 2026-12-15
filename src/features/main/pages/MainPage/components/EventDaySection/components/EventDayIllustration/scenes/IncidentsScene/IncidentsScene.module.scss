@@ -1,0 +1,418 @@
+// Medidas em px do palco (600×525), a 0,44 da referência (1402×1122), com
+// +6px no eixo y. Posições internas são relativas ao painel (33×102)
+//
+// Estado base = quadro da referência (tempo esgotado, menu aberto, hover no
+// "Prorrogar"): é o que o reduced motion vê. O loop de 8s parte da linha
+// normal, estoura o tempo, abre o menu, prorroga e volta ao normal
+
+$raspberry: #e3224b;
+$text: #2d2a33;
+$muted: #5f6170;
+$cycle: 8s;
+
+// Painel claro que vaza pela direita; o menu escapa por baixo dele
+.panel {
+  position: absolute;
+  top: 102px;
+  left: 33px;
+  width: 600px;
+  height: 224px;
+  border-radius: 18px;
+  background: #fdfdfe;
+  box-shadow: 0 18px 44px rgba(30, 4, 14, 0.28);
+}
+
+// ── Cabeçalho ────────────────────────────────────────────────────────
+
+.liveDot {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: $raspberry;
+}
+
+.livePill {
+  position: absolute;
+  top: 18px;
+  left: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 87px;
+  height: 28px;
+  border-radius: 999px;
+  background: #fbdde4;
+  font-size: 15px;
+  color: $raspberry;
+}
+
+.session {
+  position: absolute;
+  top: 20px;
+  left: 143px;
+  font-size: 17.5px;
+  line-height: 24px;
+  color: $muted;
+}
+
+// ── Linhas ───────────────────────────────────────────────────────────
+
+.row {
+  position: absolute;
+  left: 18px;
+  right: 0;
+  height: 72px;
+}
+
+// Divisória do cabeçalho em cima da primeira linha
+.first {
+  top: 60px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -18px;
+    right: 0;
+    height: 1px;
+    background: #ebe9ee;
+  }
+}
+
+.second {
+  top: 132px;
+}
+
+// Fundo da linha conforme o status (âmbar estourado, verde prorrogado)
+.tint {
+  position: absolute;
+  inset: 1px 0 0;
+  border-radius: 10px 0 0 10px;
+}
+
+.overdueTint {
+  border-bottom: 1px solid #f1e3cc;
+  background: #fdf1de;
+  animation: overdue-show $cycle ease-in-out infinite;
+}
+
+.extendedTint {
+  background: #eef9f1;
+  opacity: 0;
+  animation: extended-show $cycle ease-in-out infinite;
+}
+
+// Iniciais brancas, sem o aro do avatar padrão (2 classes: a ordem dos CSS modules não é garantida)
+.row .avatar {
+  --avatar-text: #ffffff;
+  --avatar-font-ratio: 0.38;
+  position: absolute;
+  top: 12px;
+  left: 13px;
+  border: none;
+  box-shadow: none;
+}
+
+.project {
+  position: absolute;
+  top: 22px;
+  left: 75px;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+  color: $text;
+  white-space: nowrap;
+}
+
+.status {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border-radius: 999px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+// Tempo esgotado e prorrogado no mesmo lugar
+.overdue {
+  top: 18px;
+  left: 324px;
+  width: 143px;
+  background: #fde3b6;
+  color: #d97706;
+  animation: overdue-pill $cycle ease-in-out infinite;
+}
+
+.extended {
+  top: 18px;
+  left: 324px;
+  width: 116px;
+  background: #dcf6e4;
+  color: #12a150;
+  opacity: 0;
+  animation: extended-pill $cycle ease-in-out infinite;
+}
+
+.absent {
+  top: 19px;
+  left: 242px;
+  width: 82px;
+  height: 33px;
+  background: #ececef;
+  color: #6b6d7a;
+}
+
+// Três pontos: o fundo cinza é uma camada que acende quando o menu abre
+.more {
+  position: absolute;
+  top: 12px;
+  left: 491px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 49px;
+  border-radius: 9px;
+  color: #3a3740;
+  animation: more-press $cycle ease-in-out infinite;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #e9e5e3;
+    animation: more-active $cycle ease-in-out infinite;
+  }
+
+  svg {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    stroke-width: 3;
+  }
+}
+
+// ── Menu ─────────────────────────────────────────────────────────────
+
+.menu {
+  position: absolute;
+  top: 123px;
+  left: 351px;
+  width: 222px;
+  height: 164px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(30, 4, 14, 0.3);
+  transform-origin: 85% 0;
+  animation: menu-open $cycle ease-in-out infinite;
+}
+
+.item {
+  position: absolute;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 205px;
+  height: 50px;
+  box-sizing: border-box;
+  padding-left: 17px;
+  border-radius: 8px;
+  font-size: 15px;
+  color: $text;
+  white-space: nowrap;
+
+  svg {
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    stroke-width: 2;
+  }
+}
+
+.extend {
+  top: 9px;
+  animation: item-press $cycle ease-in-out infinite;
+}
+
+.reopen {
+  top: 60px;
+}
+
+.noShow {
+  top: 107px;
+}
+
+// Camada com hover por cima do item comum (2 classes: vence o .item)
+.item.hovered {
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #fde3e8;
+  color: $raspberry;
+  animation: item-hover $cycle ease-in-out infinite;
+}
+
+// ── Linha do tempo (8s) ──────────────────────────────────────────────
+// 6–12% estoura · 18–22% botão ativo · 24–30% menu abre · 38–44% hover
+// 52–56% clique · 58–64% prorroga e o menu fecha · 88–96% volta ao normal
+
+@keyframes overdue-show {
+  0%,
+  6% {
+    opacity: 0;
+  }
+
+  12%,
+  58% {
+    opacity: 1;
+  }
+
+  64%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes overdue-pill {
+  0%,
+  6% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  12%,
+  58% {
+    opacity: 1;
+    transform: none;
+  }
+
+  64%,
+  100% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes extended-show {
+  0%,
+  58% {
+    opacity: 0;
+  }
+
+  64%,
+  88% {
+    opacity: 1;
+  }
+
+  96%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes extended-pill {
+  0%,
+  58% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  64%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+
+  96%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes more-active {
+  0%,
+  18% {
+    opacity: 0;
+  }
+
+  22%,
+  60% {
+    opacity: 1;
+  }
+
+  66%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes more-press {
+  0%,
+  20%,
+  26%,
+  100% {
+    transform: none;
+  }
+
+  23% {
+    transform: scale(0.9);
+  }
+}
+
+@keyframes menu-open {
+  0%,
+  24% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+
+  30%,
+  58% {
+    opacity: 1;
+    transform: none;
+  }
+
+  64%,
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+}
+
+@keyframes item-hover {
+  0%,
+  38% {
+    opacity: 0;
+  }
+
+  44%,
+  64% {
+    opacity: 1;
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes item-press {
+  0%,
+  52%,
+  58%,
+  100% {
+    transform: none;
+  }
+
+  55% {
+    transform: scale(0.97);
+  }
+}

@@ -1,0 +1,443 @@
+@use "../../../../../../styles/landing" as *;
+
+// Medidas em px do palco (1600×1000). A referência (1586×992) desenha a
+// moldura mais acima e à esquerda: tudo aqui parte da moldura persistente
+// (painel em 131×118) e as questões ficam compactas para caber até a borda
+
+$text: #2c2832;
+$soft: #3a3540;
+$red: #e0234a;
+$line: #e7e4e8;
+$ana: #f5a524;
+$marcos: #8b3fd9;
+
+// ── Presença (na barra, entre o título e o Publicar) ─────────────────
+
+.presence {
+  position: absolute;
+  top: 150px;
+  // Respiro antes do Publicar
+  left: 968px;
+  display: flex;
+  align-items: center;
+  height: 56px;
+  --avatar-text: #ffffff;
+  --avatar-font-ratio: 0.34;
+}
+
+.avatars {
+  display: flex;
+}
+
+.avatar + .avatar {
+  margin-left: -12px;
+}
+
+.presenceDivider {
+  width: 2px;
+  height: 46px;
+  margin: 0 24px;
+  background: #dedade;
+}
+
+// Sem pill: a bolinha verde só marca a presença ao vivo
+.editingNow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  color: $soft;
+
+  &::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #22b15e;
+  }
+}
+
+// ── Coluna do formulário ─────────────────────────────────────────────
+
+// Mesma caixa do painel da moldura
+.clip {
+  position: absolute;
+  inset: 118px -80px 74px 131px;
+  overflow: hidden;
+  border-radius: 38px;
+}
+
+// Posição relativa ao painel
+.column {
+  position: absolute;
+  top: 200px;
+  left: 166px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 930px;
+}
+
+.section {
+  position: relative;
+  height: 118px;
+  border-radius: 14px;
+  border: 2px solid $line;
+  border-top: 8px solid $red;
+  background: #ffffff;
+}
+
+.sectionTitle {
+  position: absolute;
+  top: 14px;
+  left: 34px;
+  font-size: 32px;
+  line-height: 40px;
+  color: $soft;
+}
+
+.sectionLabel {
+  position: absolute;
+  top: 62px;
+  left: 34px;
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #fbd5de;
+  color: #b31a3e;
+  font-size: 22px;
+}
+
+// Lugar da área de soltar: no fim, a questão solta (a altura cresce da área
+// até o card, empurrando as de baixo)
+.dropSlot {
+  position: relative;
+  height: 124px;
+  overflow: hidden;
+}
+
+// Texto centralizado; some quando o chip chega (a etiqueta do Marcos passaria
+// por cima). No fim a área toda some (a questão solta fica no lugar)
+.dropzone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  height: 64px;
+  justify-content: center;
+  border-radius: 14px;
+  border: 2.5px dashed #ec4a6c;
+  background: #fdf0f3;
+  color: #d81c43;
+  font-size: 22px;
+}
+
+// Questão em que a Ana está digitando e a que o Marcos acabou de soltar
+// (duas classes: vence o card)
+.column .typing {
+  border: 3px solid $ana;
+}
+
+.column .dropped {
+  border: 3px solid $marcos;
+}
+
+.caret {
+  display: inline-block;
+  width: 2.5px;
+  height: 32px;
+  margin-left: 10px;
+  vertical-align: middle;
+  background: $text;
+}
+
+// ── Cursores ─────────────────────────────────────────────────────────
+
+.cursor {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  color: var(--cursor);
+  filter: drop-shadow(0 3px 4px rgba(20, 0, 8, 0.25));
+}
+
+.cursorLabel {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: var(--cursor);
+  color: #ffffff;
+  font-size: 22px;
+  white-space: nowrap;
+  box-shadow: 0 6px 14px -6px rgba(20, 0, 8, 0.4);
+}
+
+// Marcos: posição de soltar, com o chip sobre a área (no fim já foi solto e
+// some; a animação traz o chip desde o botão de texto da toolbar). O cursor segura a ponta
+// do chip e a etiqueta fica ao lado, dentro da faixa da área (sem encostar
+// na questão de baixo)
+.drag {
+  position: absolute;
+  top: 599px;
+  left: 321px;
+  width: max-content;
+  opacity: 0;
+
+  .cursor {
+    top: 17px;
+    left: calc(100% - 31px);
+  }
+
+  .cursorLabel {
+    top: 6px;
+    left: calc(100% + 24px);
+  }
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 50px;
+  // Respiro à direita: é onde o cursor segura o chip
+  padding: 0 50px 0 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(30, 10, 20, 0.05),
+    0 14px 28px -10px rgba(30, 10, 20, 0.35);
+  // Levemente inclinado: está sendo carregado
+  rotate: -2deg;
+  font-size: 22px;
+  color: $text;
+}
+
+.chipGrip {
+  width: 24px;
+  height: 24px;
+  color: #a39ca6;
+}
+
+.chipIcon {
+  width: 26px;
+  height: 26px;
+}
+
+// ── Aviso de salvamento (sobre a borda do painel) ────────────────────
+
+.toast {
+  position: absolute;
+  top: 846px;
+  left: 1056px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 532px;
+  height: 104px;
+  padding: 0 24px 0 20px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(30, 10, 20, 0.04),
+    0 24px 50px -14px rgba(30, 10, 20, 0.35);
+  --avatar-text: #ffffff;
+  --avatar-font-ratio: 0.34;
+}
+
+.toastBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.toastMessage {
+  font-size: 20px;
+  color: $text;
+  white-space: nowrap;
+}
+
+.toastStatus {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  color: #4a4550;
+}
+
+.toastCheck {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #22b15e;
+  color: #ffffff;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 3.2;
+  }
+}
+
+.toastDivider {
+  flex-shrink: 0;
+  width: 2px;
+  height: 56px;
+  background: $line;
+}
+
+.toastTime {
+  font-size: 19px;
+  color: #9a94a0;
+}
+
+// ── Animação ─────────────────────────────────────────────────────────
+
+// Uma vez a cada entrada da aba, sem loop: os avatares entram em sequência e
+// o badge da Ana; o Marcos arrasta o chip do botão de texto da toolbar até a
+// área de soltar e solta: a área some, o espaço cresce e a questão nova entra
+// com o badge dele; o aviso de salvamento vem por último
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+}
+
+@keyframes drag-drop {
+  0% {
+    opacity: 0;
+    translate: -110px -16px;
+  }
+
+  10% {
+    opacity: 1;
+    translate: -110px -16px;
+  }
+
+  60%,
+  78% {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  90%,
+  100% {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+
+@keyframes text-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes zone-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes from-zone-height {
+  from {
+    height: 64px;
+  }
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="done"] [data-active="true"] {
+    .avatar {
+      animation: pop-in 0.45s $landing-reveal-pop backwards;
+
+      @for $i from 1 through 3 {
+        &:nth-child(#{$i}) {
+          animation-delay: 0.45s + ($i - 1) * 0.18s;
+        }
+      }
+    }
+
+    .presenceDivider,
+    .editingNow {
+      animation: fade-in 0.4s ease-out 1.05s backwards;
+    }
+
+    .anaBadge {
+      animation: pop-in 0.45s $landing-reveal-pop 1.2s backwards;
+    }
+
+    .drag {
+      animation: drag-drop 2.2s ease-in-out 1.4s both;
+    }
+
+    .dropzoneText {
+      animation: text-out 0.25s ease-out 2.45s both;
+    }
+
+    .dropzone {
+      animation: zone-out 0.25s ease-out 3.1s both;
+    }
+
+    .dropSlot {
+      animation: from-zone-height 0.45s cubic-bezier(0.16, 1, 0.3, 1) 3.2s backwards;
+    }
+
+    .column .dropped {
+      animation: drop-in 0.45s ease-out 3.3s backwards;
+    }
+
+    .marcosBadge {
+      animation: pop-in 0.45s $landing-reveal-pop 3.65s backwards;
+    }
+
+    .toast {
+      animation: rise-in 0.6s $landing-reveal-ease 3.9s backwards;
+    }
+  }
+
+  .caret {
+    animation: caret-blink 1.1s steps(1) infinite;
+  }
+}

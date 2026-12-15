@@ -5,9 +5,9 @@ import { LuArrowLeft, LuArrowRight } from "react-icons/lu";
 import styles from "./PlatformShowcaseSection.module.scss";
 import { PlatformShowcaseSectionProps } from "./types";
 import { SHOWCASE_TABS } from "./constants/showcaseTabs";
-import { PREVIEW_SLOTS, toSlotProps } from "../../constants/previewSlots";
+import { SHOWCASE_SCENES } from "./constants/showcaseScenes";
+import ShowcaseIllustration from "./components/ShowcaseIllustration";
 import SectionTitle from "../SectionTitle";
-import PreviewSlot from "../PreviewSlot";
 import { useReveal } from "../../hooks/useReveal";
 
 const PANEL_ID = "platform-showcase-panel";
@@ -139,6 +139,7 @@ const PlatformShowcaseSection = ({ id, activeTab, onTabChange }: PlatformShowcas
               aparece: a altura é sempre a do maior, sem pular ao trocar */}
           {SHOWCASE_TABS.map((tab) => {
             const isActive = tab.id === active.id;
+            const Scene = SHOWCASE_SCENES[tab.id];
 
             return (
               <div
@@ -157,7 +158,9 @@ const PlatformShowcaseSection = ({ id, activeTab, onTabChange }: PlatformShowcas
                 </div>
 
                 <div className={styles.slotCol}>
-                  <PreviewSlot {...toSlotProps(PREVIEW_SLOTS.showcase[tab.id])} />
+                  <ShowcaseIllustration active={isActive}>
+                    <Scene />
+                  </ShowcaseIllustration>
                 </div>
               </div>
             );

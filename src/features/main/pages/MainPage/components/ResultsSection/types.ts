@@ -40,9 +40,15 @@ export interface ResultsProject {
   scores: Record<string, number>;
 }
 
-export interface RankedProject extends ResultsProject {
-  position: number;
+export interface GradedProject extends ResultsProject {
   grade: number;
+}
+
+export interface ResultsAward {
+  name: string;
+  icon: "trophy" | "star" | "ribbon";
+  // Nomes dos projetos premiados
+  projects: string[];
 }
 
 export interface CriterionAverage extends ResultsCriterion {

@@ -1,0 +1,362 @@
+// Medidas em px do palco (600×525), a 0,44 da referência (1402×1122), com
+// +6px no eixo y. Posições dentro da tela são relativas a ela (84×113)
+//
+// Estado base = quadro final (QR na tela, nome digitado): é o que o reduced
+// motion vê. Roda uma vez e para: QR entra, o nome é digitado e o botão pulsa
+
+$raspberry: #e3224b;
+$text: #36333d;
+$muted: #5f6170;
+$qr-delay: 0.2s;
+$typing-delay: 1s;
+$letter-step: 0.07s;
+// 18 letras: o pulso vem logo depois da última
+$pulse-delay: 2.7s;
+
+// ── Celular ──────────────────────────────────────────────────────────
+
+// Moldura prateada, aro escuro e tela; vaza por baixo do card
+.phone {
+  position: absolute;
+  top: 94px;
+  left: 66px;
+  width: 370px;
+  height: 480px;
+  box-sizing: border-box;
+  padding: 7px;
+  border-radius: 52px;
+  background: linear-gradient(135deg, #f1eff2, #c9c6cc);
+  box-shadow: 0 18px 44px rgba(30, 4, 14, 0.35);
+}
+
+.bezel {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  border-radius: 45px;
+  background: #2f2b31;
+}
+
+.screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 34px;
+  background: #fbfbfc;
+}
+
+.notch {
+  position: absolute;
+  top: 0;
+  left: 92px;
+  width: 127px;
+  height: 21px;
+  border-radius: 0 0 18px 18px;
+  background: #2f2b31;
+}
+
+// Botões laterais atrás da moldura
+.sideButton {
+  position: absolute;
+  width: 8px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #b9b5bc, #e6e4e8);
+}
+
+.mute {
+  top: 195px;
+  left: 62px;
+  height: 29px;
+}
+
+.volumeUp {
+  top: 241px;
+  left: 62px;
+  height: 51px;
+}
+
+.volumeDown {
+  top: 302px;
+  left: 62px;
+  height: 50px;
+}
+
+.power {
+  top: 279px;
+  left: 432px;
+  height: 70px;
+}
+
+// ── Conteúdo da tela ─────────────────────────────────────────────────
+
+.tag {
+  position: absolute;
+  top: 40px;
+  left: 29px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 119px;
+  height: 30px;
+  border-radius: 999px;
+  background: #fbdde4;
+  font-size: 13.5px;
+  color: #c8173f;
+}
+
+.title {
+  position: absolute;
+  top: 85px;
+  left: 30px;
+  font-size: 19.5px;
+  line-height: 24.5px;
+  letter-spacing: -0.01em;
+  color: $text;
+  white-space: nowrap;
+}
+
+.project {
+  position: absolute;
+  top: 147px;
+  left: 29px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 272px;
+  height: 59px;
+  box-sizing: border-box;
+  padding-left: 21px;
+  border: 1px solid #e9e9ee;
+  border-radius: 11px;
+  background: #f3f3f6;
+  font-size: 15px;
+  font-weight: 500;
+  color: #2d2a33;
+
+  svg {
+    width: 30px;
+    height: 30px;
+    stroke-width: 1.6;
+    color: $raspberry;
+  }
+}
+
+.label {
+  position: absolute;
+  top: 219px;
+  left: 30px;
+  font-size: 14.5px;
+  color: $muted;
+}
+
+.input {
+  position: absolute;
+  top: 241px;
+  left: 29px;
+  display: flex;
+  align-items: center;
+  width: 282px;
+  height: 36px;
+  box-sizing: border-box;
+  padding-left: 15px;
+  border: 1px solid #dedee4;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 14.5px;
+  color: #2d2a33;
+  white-space: pre;
+}
+
+.action {
+  position: absolute;
+  top: 292px;
+  left: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 283px;
+  height: 39px;
+  border-radius: 7px;
+  background: $raspberry;
+  font-size: 16px;
+  font-weight: 500;
+  color: #ffffff;
+  animation: action-pulse 0.7s ease-in-out $pulse-delay both;
+
+  // Anel que se abre em volta do botão no pulso
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 3px rgba(227, 34, 75, 0.45);
+    opacity: 0;
+    animation: action-ring 0.8s ease-out $pulse-delay;
+  }
+}
+
+.note {
+  position: absolute;
+  top: 347px;
+  left: 114px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 14px;
+  color: #6b6d7a;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #8c8c96;
+  color: #ffffff;
+
+  svg {
+    width: 12px;
+    height: 12px;
+    stroke-width: 3;
+  }
+}
+
+// ── Cartão do QR ─────────────────────────────────────────────────────
+
+.qrCard {
+  position: absolute;
+  top: 59px;
+  left: 373px;
+  width: 209px;
+  height: 220px;
+  border-radius: 22px;
+  background: #fbfbfc;
+  box-shadow: 0 16px 40px rgba(30, 4, 14, 0.32);
+  transform-origin: 30% 60%;
+  animation: qr-enter 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15) $qr-delay both;
+}
+
+.qr {
+  position: absolute;
+  top: 18px;
+  left: 35px;
+  width: 145px;
+  height: 145px;
+  fill: #2a2a2e;
+}
+
+.link {
+  position: absolute;
+  top: 172px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 175px;
+  height: 39px;
+  box-sizing: border-box;
+  padding-left: 13px;
+  border-radius: 999px;
+  background: #e9e9ed;
+  font-size: 14px;
+  color: #3a3740;
+
+  svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 2.2;
+    color: #4a4752;
+  }
+}
+
+@keyframes qr-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.88);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ── Digitação ────────────────────────────────────────────────────────
+
+// Cada letra aparece no seu passo; o cursor acompanha a última que entrou
+.letter {
+  position: relative;
+  animation: letter-in 0.01s linear calc(#{$typing-delay} + var(--i) * #{$letter-step}) both;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    right: -1.5px;
+    bottom: 1px;
+    width: 1.5px;
+    background: $raspberry;
+    opacity: 0;
+    // Visível só até a próxima letra entrar (sem fill: fora disso, opacity 0)
+    animation: caret-step $letter-step linear calc(#{$typing-delay} + var(--i) * #{$letter-step});
+  }
+
+  // Na última, o cursor ainda pisca um pouco antes de sumir
+  &:last-child::after {
+    animation: caret-blink 0.5s step-end calc(#{$typing-delay} + var(--i) * #{$letter-step}) 3;
+  }
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes caret-step {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes caret-blink {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+// ── Pulso do botão ───────────────────────────────────────────────────
+
+@keyframes action-pulse {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  45% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes action-ring {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.12, 1.35);
+  }
+}

@@ -1,0 +1,17 @@
+// O raio vem de quem envolve (coluna, recorte)
+.frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  user-select: none;
+}
+
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  font-family: var(--font-heading);
+}

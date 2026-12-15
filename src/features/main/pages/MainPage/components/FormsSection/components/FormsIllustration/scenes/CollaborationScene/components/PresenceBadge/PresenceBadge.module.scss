@@ -1,0 +1,52 @@
+// Medidas em px do palco (1600×1000). Fica no canto de cima do card da
+// questão (o card é position: relative)
+
+.badge {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  display: flex;
+  padding: 6px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow:
+    0 10px 24px -8px rgba(15, 23, 42, 0.3),
+    0 0 0 1px rgba(15, 23, 42, 0.05);
+  --avatar-text: #ffffff;
+  --avatar-font-ratio: 0.36;
+}
+
+.ring {
+  position: relative;
+  display: inline-flex;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 4px #ffffff,
+    0 0 0 7px currentColor;
+
+  // Bolinha de "ao vivo"
+  &::after {
+    content: "";
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 14px;
+    height: 14px;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.4;
+    scale: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ring::after {
+    animation: blink 1.3s ease-in-out infinite;
+  }
+}

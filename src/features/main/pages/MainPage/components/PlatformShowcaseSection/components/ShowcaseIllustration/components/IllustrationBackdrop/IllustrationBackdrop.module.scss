@@ -1,0 +1,26 @@
+// Medidas em px do palco (1500×600)
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 920px 560px at 100% 100%, rgba(255, 140, 134, 1) 0%, rgba(240, 88, 106, 0.75) 32%, rgba(200, 52, 78, 0.3) 64%, rgba(200, 52, 78, 0) 100%),
+    radial-gradient(ellipse 900px 520px at 95% 10%, rgba(150, 32, 58, 0.6) 0%, rgba(150, 32, 58, 0) 100%),
+    linear-gradient(115deg, #1e070e 0%, #3b0d1c 34%, #75192f 68%, #b22c45 100%);
+}
+
+// Linhas "/" finas; a máscara radial apaga as pontas para o centro da cena
+.lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 320px;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(255, 150, 170, 0.22) 0 1px,
+    transparent 1px 20px
+  );
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 0 0, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 100% 100% at 0 0, #000 20%, transparent 75%);
+}

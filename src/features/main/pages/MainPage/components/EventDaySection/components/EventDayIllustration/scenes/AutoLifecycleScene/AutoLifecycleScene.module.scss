@@ -1,0 +1,295 @@
+// Medidas em px do palco (600×525), a ~0,44 da referência (1359×1158).
+// Posições dentro do painel são relativas a ele (que começa em 42×92)
+//
+// Estado base = quadro final (sessão aberta, selo na tela): é o que o reduced
+// motion vê. Roda uma vez e para: pill e linha de abertura trocam juntos e
+// o selo entra por último, com o raio piscando uma vez
+
+$raspberry: #e3224b;
+$green: #12a150;
+$text: #252331;
+$muted: #6b6d7a;
+$switch-delay: 0.6s;
+$badge-delay: 1.5s;
+
+// Painel claro que vaza pela direita
+.panel {
+  position: absolute;
+  top: 92px;
+  left: 42px;
+  width: 620px;
+  height: 256px;
+  border-radius: 22px;
+  background: #fdfdfe;
+  box-shadow: 0 18px 44px rgba(30, 4, 14, 0.28);
+}
+
+// ── Cabeçalho ────────────────────────────────────────────────────────
+
+.tile {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 78px;
+  border-radius: 14px;
+  background: #fde3e8;
+  color: $raspberry;
+
+  svg {
+    width: 42px;
+    height: 42px;
+    stroke-width: 2.2;
+  }
+}
+
+.title {
+  position: absolute;
+  top: 30px;
+  left: 128px;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: $text;
+}
+
+.subtitle {
+  position: absolute;
+  top: 70px;
+  left: 128px;
+  font-size: 22px;
+  line-height: 28px;
+  color: #5f6170;
+}
+
+.status {
+  position: absolute;
+  top: 25px;
+  left: 403px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 138px;
+  height: 42px;
+  justify-content: center;
+  border-radius: 999px;
+  background: #dcf6e4;
+  font-size: 23px;
+  font-weight: 500;
+  color: $green;
+}
+
+.statusDot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.closed {
+  background: #ececef;
+  color: $muted;
+
+  .statusDot {
+    background: #a3a4ad;
+  }
+}
+
+.divider {
+  position: absolute;
+  top: 122px;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: #e4e3e8;
+}
+
+// ── Horários ─────────────────────────────────────────────────────────
+
+.row {
+  position: absolute;
+  left: 30px;
+  right: 86px;
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+
+.opens {
+  top: 140px;
+}
+
+.closes {
+  top: 190px;
+}
+
+.icon {
+  position: relative;
+  width: 31px;
+  height: 31px;
+  flex-shrink: 0;
+
+  > * {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.clock {
+  width: 31px;
+  height: 31px;
+  stroke-width: 2;
+  color: $muted;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #2fb35f;
+  color: #ffffff;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 3;
+  }
+}
+
+.label {
+  margin-left: 26px;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: $text;
+}
+
+// Nota à direita; antes e depois sobrepostas, alinhadas pela direita
+.note {
+  position: absolute;
+  right: 0;
+  font-size: 19px;
+  color: $muted;
+  white-space: nowrap;
+}
+
+.done {
+  font-weight: 500;
+  color: $green;
+}
+
+// ── Troca (antes → depois) ───────────────────────────────────────────
+
+.before {
+  opacity: 0;
+  animation: switch-out 0.5s ease-out $switch-delay both;
+}
+
+.after {
+  animation: switch-in 0.5s ease-out $switch-delay both;
+}
+
+// O check entra com um pop
+.check.after {
+  animation-name: check-pop;
+}
+
+@keyframes switch-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes switch-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes check-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ── Selo ─────────────────────────────────────────────────────────────
+
+// Sobre o canto de baixo do painel
+.badge {
+  position: absolute;
+  top: 325px;
+  left: 61px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 185px;
+  height: 49px;
+  box-sizing: border-box;
+  padding-left: 24px;
+  border-radius: 999px;
+  background: #e51f5b;
+  box-shadow: 0 10px 24px rgba(40, 4, 16, 0.35);
+  font-size: 21px;
+  color: #ffffff;
+  animation: badge-enter 0.45s ease-out $badge-delay both;
+}
+
+// O raio é um contorno fechado: preenchido como na referência
+.bolt {
+  width: 22px;
+  height: 26px;
+  fill: currentColor;
+  stroke-width: 1.5;
+  animation: bolt-flash 0.6s ease-in-out calc(#{$badge-delay} + 0.45s) both;
+}
+
+@keyframes badge-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bolt-flash {
+  0%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+
+  40% {
+    opacity: 0.25;
+    transform: scale(1.15);
+  }
+}

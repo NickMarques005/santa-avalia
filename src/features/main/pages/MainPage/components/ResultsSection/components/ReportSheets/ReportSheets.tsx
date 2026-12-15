@@ -1,8 +1,8 @@
 import { CSSProperties, ReactNode } from "react";
 import { LuLandmark, LuPlus } from "react-icons/lu";
 import styles from "./ReportSheets.module.scss";
-import { RESULTS_CRITERIA, RESULTS_CRITERION_AVERAGES, RESULTS_EVENT, RESULTS_RANKING } from "../../constants/resultsData";
-import { barFill, formatGrade } from "../../helpers/ranking";
+import { RESULTS_AWARDS, RESULTS_CRITERIA, RESULTS_CRITERION_AVERAGES, RESULTS_EVENT, RESULTS_GRADES } from "../../constants/resultsData";
+import { barFill, formatGrade } from "../../helpers/results";
 
 type SheetFormat = "pdf" | "xlsx" | "docx";
 
@@ -40,19 +40,17 @@ export const PdfSheet = () => (
       {RESULTS_EVENT.name} · {RESULTS_EVENT.evaluators} avaliadores
     </span>
 
-    <span className={styles.sectionBar}>Ranking geral</span>
+    <span className={styles.sectionBar}>Notas dos projetos</span>
     <table className={styles.pdfTable}>
       <thead>
         <tr>
-          <th>Posição</th>
           <th>Projeto</th>
           <th>Nota final</th>
         </tr>
       </thead>
       <tbody>
-        {RESULTS_RANKING.map((project) => (
+        {RESULTS_GRADES.map((project) => (
           <tr key={project.name}>
-            <td>{project.position}</td>
             <td>{project.name}</td>
             <td>{formatGrade(project.grade)}</td>
           </tr>
@@ -110,7 +108,7 @@ export const XlsxSheet = () => (
         </tr>
       </thead>
       <tbody>
-        {RESULTS_RANKING.map((project, index) => (
+        {RESULTS_GRADES.map((project, index) => (
           <tr key={project.name}>
             <th className={styles.rowNumber}>{index + 2}</th>
             <td className={styles.projectCell}>{project.name}</td>
@@ -124,7 +122,7 @@ export const XlsxSheet = () => (
     </table>
 
     <div className={styles.tabs}>
-      <span className={styles.tabActive}>Ranking</span>
+      <span className={styles.tabActive}>Notas</span>
       <span>Por critério</span>
       <span>Avaliadores</span>
       <LuPlus />
@@ -136,8 +134,7 @@ export const XlsxSheet = () => (
 const CHART = { width: 260, height: 120, base: 100, barWidth: 30, minHeight: 34, range: 52 };
 
 export const DocxSheet = () => {
-  const [first, second, third] = RESULTS_RANKING;
-  const gap = (CHART.width - 20 - RESULTS_RANKING.length * CHART.barWidth) / RESULTS_RANKING.length;
+  const gap = (CHART.width - 20 - RESULTS_GRADES.length * CHART.barWidth) / RESULTS_GRADES.length;
 
   return (
     <div className={`${styles.sheet} ${styles.docxSheet}`}>
@@ -148,10 +145,10 @@ export const DocxSheet = () => {
 
       <span className={styles.sectionBar}>Resumo</span>
       <p className={styles.paragraph}>
-        A {RESULTS_EVENT.name} teve {RESULTS_RANKING.length} projetos avaliados por{" "}
-        {RESULTS_EVENT.evaluators} avaliadores. O projeto {first.name} obteve a maior nota ponderada (
-        {formatGrade(first.grade)}), seguido por {second.name} ({formatGrade(second.grade)}) e{" "}
-        {third.name} ({formatGrade(third.grade)}).
+        A {RESULTS_EVENT.name} teve {RESULTS_GRADES.length} projetos avaliados por{" "}
+        {RESULTS_EVENT.evaluators} avaliadores. A premiação reconheceu
+        {" "}
+        {RESULTS_AWARDS.map((award) => `${award.projects.join(" e ")} (${award.name})`).join(", ")}.
       </p>
 
       <span className={styles.subheading}>Nota final por projeto</span>
@@ -164,7 +161,7 @@ export const DocxSheet = () => {
         </defs>
         <line x1="10" y1="10" x2="10" y2={CHART.base} className={styles.chartAxis} />
         <line x1="10" y1={CHART.base} x2={CHART.width - 6} y2={CHART.base} className={styles.chartAxis} />
-        {RESULTS_RANKING.map((project, index) => {
+        {RESULTS_GRADES.map((project, index) => {
           const height = CHART.minHeight + barFill(project.grade) * CHART.range;
           const x = 20 + gap / 2 + index * (CHART.barWidth + gap);
           const center = x + CHART.barWidth / 2;
@@ -175,7 +172,7 @@ export const DocxSheet = () => {
                 {formatGrade(project.grade)}
               </text>
               <text x={center} y={CHART.base + 13} className={styles.chartLabel}>
-                {project.position}
+                {project.name.charAt(0)}
               </text>
             </g>
           );

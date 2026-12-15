@@ -1,14 +1,11 @@
-import { LuCheck, LuCrown, LuRuler, LuUsers } from "react-icons/lu";
+import { LuAward, LuCheck, LuRuler, LuStar, LuTrophy, LuUsers } from "react-icons/lu";
 import styles from "./ResultCard.module.scss";
 import LandingMascot from "../../../LandingMascot";
-import { RESULTS_EVENT, RESULTS_RANKING } from "../../constants/resultsData";
-import { formatGrade } from "../../helpers/ranking";
+import { RESULTS_AWARDS, RESULTS_EVENT } from "../../constants/resultsData";
 
-// Pódio na ordem visual: 2º, 1º, 3º
-const [first, second, third, ...rest] = RESULTS_RANKING;
-const PODIUM = [second, first, third];
+const AWARD_ICON = { trophy: LuTrophy, star: LuStar, ribbon: LuAward };
 
-// Card de vidro vinho com o resultado do evento: pódio e o restante da lista
+// Card de vidro vinho com o resultado do evento: a premiação (sem pódio nem posição)
 const ResultCard = () => (
   <div className={styles.card}>
     <header className={styles.header}>
@@ -28,29 +25,22 @@ const ResultCard = () => (
       </span>
     </div>
 
-    <div className={styles.podium}>
-      {PODIUM.map((project) => {
-        const isFirst = project.position === 1;
+    <ul className={styles.awards}>
+      {RESULTS_AWARDS.map((award) => {
+        const Icon = AWARD_ICON[award.icon];
         return (
-          <div key={project.name} className={`${styles.place} ${isFirst ? styles.placeFirst : ""}`}>
-            <span className={styles.placeName}>{project.name}</span>
-            <span className={styles.placeGrade}>{formatGrade(project.grade)}</span>
-            {isFirst && <LuCrown className={styles.crown} />}
-            <span className={styles.step}>{project.position}º</span>
-          </div>
+          <li key={award.name} className={styles.award}>
+            <span className={styles.awardIcon}>
+              <Icon />
+            </span>
+            <span className={styles.awardText}>
+              <span className={styles.awardName}>{award.name}</span>
+              <span className={styles.awardProjects}>{award.projects.join(" · ")}</span>
+            </span>
+          </li>
         );
       })}
-    </div>
-
-    <ol className={styles.rest}>
-      {rest.map((project) => (
-        <li key={project.name} className={styles.restRow}>
-          <span className={styles.restPosition}>{project.position}º</span>
-          <span className={styles.restName}>{project.name}</span>
-          <span>{formatGrade(project.grade)}</span>
-        </li>
-      ))}
-    </ol>
+    </ul>
   </div>
 );
 

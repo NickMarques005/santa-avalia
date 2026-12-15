@@ -1,0 +1,13 @@
+// Medidas em px do palco (1200×900)
+.overlay {
+  position: absolute;
+  z-index: 1;
+  // A cena troca o raio por --overlay-radius (ex.: chip em pílula)
+  border-radius: var(--overlay-radius, 18px);
+  background: #ffffff;
+  border: 1px solid #ebe6e8;
+  color: #1f1a2e;
+  box-shadow:
+    0 30px 60px -20px rgba(20, 0, 8, 0.5),
+    0 10px 24px -10px rgba(20, 0, 8, 0.3);
+}

@@ -34,7 +34,7 @@ export const SHOWCASE_TABS: ShowcaseTab[] = [
     label: "Relatórios",
     icon: LuChartColumn,
     description:
-      "Veja a média por critério, a distribuição das notas e o ranking do evento. Exporte quando quiser.",
+      "Veja a média por critério, a distribuição das notas e a premiação do evento. Exporte quando quiser.",
     cta: { label: "Ver relatórios", to: CompleteDesktopPaths.LIBRARY_REPORTS },
   },
 ];

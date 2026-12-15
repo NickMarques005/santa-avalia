@@ -1,0 +1,373 @@
+@use "../../../../../../styles/landing" as *;
+
+// Medidas em px do palco (1600×1000). A referência (1586×992) desenha a
+// moldura mais acima: tudo aqui parte da moldura persistente (painel em
+// 131×118, abas acabando em 298) e os cards ficam um pouco mais baixos
+
+$text: #2c2832;
+$muted: #4a4550;
+$red: #e0234a;
+$line: #ebe7ec;
+
+// ── Cabeçalho ────────────────────────────────────────────────────────
+
+.heading {
+  position: absolute;
+  top: 310px;
+  left: 174px;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 44px;
+  color: $text;
+}
+
+.import {
+  position: absolute;
+  top: 304px;
+  right: 30px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 54px;
+  padding: 0 28px 0 24px;
+  border-radius: 999px;
+  border: 2px solid #d9d4da;
+  background: #ffffff;
+  font-size: 22px;
+  color: $text;
+
+  svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.search {
+  position: absolute;
+  top: 366px;
+  left: 174px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 925px;
+  height: 50px;
+  padding-left: 22px;
+  border-radius: 999px;
+  border: 2px solid #e4e0e5;
+  background: #ffffff;
+  font-size: 22px;
+  color: #8a838e;
+
+  svg {
+    width: 26px;
+    height: 26px;
+    color: #6b6470;
+  }
+}
+
+// ── Grade (a 2ª linha é cortada pela borda do painel) ────────────────
+
+// Mesma caixa do painel da moldura
+.clip {
+  position: absolute;
+  inset: 118px -80px 74px 131px;
+  overflow: hidden;
+  border-radius: 38px;
+}
+
+// Posição relativa ao painel
+.grid {
+  position: absolute;
+  top: 310px;
+  left: 43px;
+  display: grid;
+  grid-template-columns: repeat(3, 445px);
+  gap: 18px 30px;
+}
+
+.card {
+  position: relative;
+  height: 256px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 2px solid $line;
+  background: #ffffff;
+}
+
+// Fundo rosado numa camada, para entrar sozinho na seleção
+.selected {
+  border-color: $red;
+  box-shadow: 0 18px 40px -20px rgba(224, 35, 74, 0.5);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #ffffff 35%, #fdecf0 100%);
+  }
+}
+
+.preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 134px;
+  background: #f5f3f5;
+}
+
+// Miniatura do form
+.sheet {
+  position: absolute;
+  top: 18px;
+  left: 34px;
+  right: 34px;
+  bottom: 0;
+  border-radius: 8px 8px 0 0;
+  border-top: 8px solid #c8193c;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(30, 10, 20, 0.08);
+}
+
+.sheetPill {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  width: 76px;
+  height: 14px;
+  border-radius: 999px;
+  background: #f6c3cf;
+}
+
+.sheetLine {
+  position: absolute;
+  top: 40px;
+  left: 16px;
+  width: 270px;
+  height: 5px;
+  border-radius: 3px;
+  background: #efedef;
+}
+
+.sheetLineShort {
+  top: 54px;
+  width: 90px;
+}
+
+.sheetScale {
+  position: absolute;
+  top: 70px;
+  left: 16px;
+  display: flex;
+  gap: 7px;
+
+  span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 4px;
+    border: 1.5px solid #dedade;
+    font-size: 10px;
+    color: #6b6470;
+  }
+}
+
+.check {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: $red;
+  color: #ffffff;
+
+  svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 3;
+  }
+}
+
+.cardName {
+  position: absolute;
+  top: 146px;
+  left: 26px;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 32px;
+  color: $text;
+}
+
+.badge {
+  position: absolute;
+  top: 184px;
+  left: 26px;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #fde1e8;
+  color: #c8193c;
+  font-size: 19px;
+}
+
+.meta {
+  position: absolute;
+  top: 224px;
+  left: 26px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  color: $muted;
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+// ── Popover do card selecionado ──────────────────────────────────────
+
+// Abaixo do card, sobre a miniatura da 2ª linha: nenhum título fica coberto
+.popover {
+  position: absolute;
+  top: 690px;
+  left: 800px;
+  display: flex;
+  flex-direction: column;
+  width: 370px;
+  padding: 10px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(30, 10, 20, 0.04),
+    0 24px 50px -12px rgba(30, 10, 20, 0.3);
+  transform-origin: 50% 0;
+}
+
+.popoverItem {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 50px;
+  padding: 0 16px;
+  font-size: 21px;
+  color: $text;
+
+  svg {
+    width: 26px;
+    height: 26px;
+    color: $muted;
+  }
+}
+
+.popoverItemHover {
+  svg {
+    color: $red;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 12px;
+    background: #fde7ec;
+  }
+}
+
+.popoverMeta {
+  margin: 6px 10px 0;
+  padding: 10px 0 4px;
+  border-top: 1.5px solid #ebe8ec;
+  font-size: 16px;
+  color: #8a838e;
+  white-space: nowrap;
+}
+
+// ── Entrada (a cada vez que a aba fica ativa) ────────────────────────
+
+// A grade entra em cascata, o "Feira de Ciências" ganha a seleção e o
+// popover abre com "Adicionar ao formulário" em hover
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+@keyframes select-in {
+  from {
+    border-color: $line;
+    box-shadow: none;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+    scale: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="done"] [data-active="true"] {
+    .heading,
+    .import,
+    .search {
+      animation: fade-in 0.45s ease-out 0.15s backwards;
+    }
+
+    .card {
+      animation: rise-in 0.55s $landing-reveal-ease backwards;
+      animation-delay: calc(0.3s + var(--i) * 0.09s);
+    }
+
+    .card.selected {
+      animation:
+        rise-in 0.55s $landing-reveal-ease calc(0.3s + var(--i) * 0.09s) backwards,
+        select-in 0.4s ease-out 1.45s backwards;
+    }
+
+    .selected::before {
+      animation: fade-in 0.4s ease-out 1.45s backwards;
+    }
+
+    .check {
+      animation: pop-in 0.4s $landing-reveal-pop 1.6s backwards;
+    }
+
+    .popover {
+      animation: menu-in 0.5s $landing-reveal-ease 2s backwards;
+    }
+
+    .popoverItemHover::before {
+      animation: fade-in 0.35s ease-out 2.45s backwards;
+    }
+  }
+}

@@ -19,7 +19,7 @@ export const STAGE_CONFIG: StageConfig = {
   perspective: 1600,
   mobileZoom: 1.12,
   poses: {
-    // Pódio à frente; página pública atrás à esquerda e folhas atrás à direita
+    // Premiação à frente; página pública atrás à esquerda e folhas atrás à direita
     result: {
       result: pose(51.3, 62, 1.02, 6, 0, 2, -6, 4),
       public: pose(20.5, 51.6, 1, 4, 0.08, 3, 18),

@@ -1,4 +1,4 @@
-import { CriterionAverage, RankedProject, ResultsCriterion, ResultsProject } from "../types";
+import { CriterionAverage, GradedProject, ResultsCriterion, ResultsProject } from "../types";
 
 const gradeFormatter = new Intl.NumberFormat("pt-BR", {
   minimumFractionDigits: 1,
@@ -17,11 +17,11 @@ export const weightedGrade = (project: ResultsProject, criteria: ResultsCriterio
   return weighted / totalWeight;
 };
 
-export const rankProjects = (projects: ResultsProject[], criteria: ResultsCriterion[]): RankedProject[] =>
+// Nota de cada projeto, em ordem alfabética (não existe ranking)
+export const gradeProjects = (projects: ResultsProject[], criteria: ResultsCriterion[]): GradedProject[] =>
   projects
-    .map((project) => ({ ...project, grade: weightedGrade(project, criteria), position: 0 }))
-    .sort((a, b) => b.grade - a.grade)
-    .map((project, index) => ({ ...project, position: index + 1 }));
+    .map((project) => ({ ...project, grade: weightedGrade(project, criteria) }))
+    .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
 
 export const averageByCriterion = (
   projects: ResultsProject[],

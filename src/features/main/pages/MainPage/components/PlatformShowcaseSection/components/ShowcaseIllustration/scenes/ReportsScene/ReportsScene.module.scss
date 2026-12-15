@@ -1,0 +1,379 @@
+// Medidas em px do palco (1500×600). A composição 2:1 da referência foi
+// recomposta em 5:2 a ~0,86 da escala original, sem cortar nenhum card
+
+$red: #e0475e;
+$red-medium: #f08799;
+$red-light: #f8b3be;
+$wine: #7d1430;
+$text: #1f1a2e;
+$text-soft: #5f575c;
+$line: #e8e5ea;
+$track: #eeeaec;
+
+.scene {
+  position: absolute;
+  inset: 0;
+  color: $text;
+  font-weight: 400;
+}
+
+.heading {
+  position: absolute;
+  left: 53px;
+  top: 26px;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 32px;
+  color: #ffffff;
+}
+
+.headingEvent {
+  font-weight: 400;
+  color: rgba(255, 232, 238, 0.86);
+}
+
+// Painéis encostados uns nos outros, como um quadro só (os raios abrem as emendas)
+.panel {
+  --card-radius: 16px;
+  --card-bg: #f8f7fb;
+}
+
+.panelTitle {
+  display: block;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+// ── Média por critério ───────────────────────────────────────────────
+
+.criteria {
+  left: 35px;
+  top: 78px;
+  width: 501px;
+  height: 471px;
+  padding: 26px 30px 0;
+}
+
+.criteriaList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 41px;
+}
+
+.criterion {
+  display: grid;
+  grid-template-columns: 370px 1fr;
+  align-items: center;
+  row-gap: 8px;
+  column-gap: 22px;
+}
+
+.criterionName {
+  grid-column: 1 / -1;
+  font-size: 18px;
+}
+
+.bar {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: $track;
+}
+
+.barFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+}
+
+.red {
+  background: $red;
+}
+
+.wine {
+  background: $wine;
+}
+
+.criterionValue {
+  font-size: 21px;
+}
+
+// ── Distribuição das notas ───────────────────────────────────────────
+
+.distribution {
+  left: 533px;
+  top: 78px;
+  width: 549px;
+  height: 284px;
+  padding: 26px 24px 0;
+}
+
+// Uma coluna por nota; a barra tem 60px e a altura em fração da maior
+.chart {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: end;
+  height: 134px;
+  margin-top: 46px;
+  border-bottom: 1px solid $line;
+}
+
+.column {
+  display: flex;
+  justify-content: center;
+  height: 100%;
+  align-items: flex-end;
+}
+
+.histBar {
+  width: 60px;
+  height: calc(var(--h) * 98px);
+  border-radius: 6px 6px 0 0;
+}
+
+.light {
+  background: $red-light;
+}
+
+.medium {
+  background: $red-medium;
+}
+
+.strong {
+  background: $red;
+}
+
+// Linha tracejada da média, com o rótulo em pílula acima das barras
+.meanMarker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  border-left: 2px dashed $red;
+}
+
+.meanLabel {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #fcd9df;
+  color: #b51f3e;
+  font-size: 15px;
+  white-space: nowrap;
+  translate: -50% -2px;
+}
+
+.axis {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin-top: 13px;
+  font-size: 14px;
+  color: $text-soft;
+  text-align: center;
+}
+
+// ── Premiação ────────────────────────────────────────────────────────
+
+.awards {
+  left: 1082px;
+  top: 78px;
+  width: 358px;
+  height: 284px;
+  padding: 26px 24px 0;
+}
+
+// Um prêmio por linha (ícone, prêmio e projeto), sem ordem nem posição
+.awardList {
+  display: flex;
+  flex-direction: column;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.award {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 0;
+
+  & + & {
+    border-top: 1px solid $line;
+  }
+}
+
+.awardIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #fde9ed;
+  color: $red;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.awardText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.awardName {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.awardProject {
+  font-size: 13px;
+  color: $text-soft;
+}
+
+// ── Nota média do evento ─────────────────────────────────────────────
+
+.average {
+  left: 536px;
+  top: 363px;
+  width: 518px;
+  height: 186px;
+  padding: 30px 26px 0;
+}
+
+.averageRow {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 16px;
+}
+
+.averageValue {
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+  color: $text-soft;
+}
+
+// Triângulo verde para cima
+.deltaArrow {
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 11px solid #2bb36a;
+}
+
+.deltaValue {
+  color: #2bb36a;
+}
+
+// ── Exportar + arquivos ──────────────────────────────────────────────
+
+.export {
+  left: 1053px;
+  top: 363px;
+  width: 387px;
+  height: 186px;
+  padding: 30px 26px 0;
+}
+
+// Arquivos posicionados pelo centro, saindo do painel para a direita e para baixo
+.file {
+  --card-radius: 12px;
+  width: 112px;
+  height: 134px;
+  margin: -67px 0 0 -56px;
+  top: 503px;
+  --card-bg: linear-gradient(170deg, #ffffff 0%, #f1eef4 100%);
+}
+
+.filePDF {
+  left: 1164px;
+  --file-color: #e0364f;
+}
+
+.fileXLSX {
+  left: 1284px;
+  --file-color: #22b35e;
+}
+
+.fileDOCX {
+  left: 1401px;
+  --file-color: #8b5cf6;
+}
+
+.fileLabel {
+  position: absolute;
+  top: 12px;
+  left: -8px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: var(--file-color);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 10px -4px rgba(40, 0, 20, 0.5);
+}
+
+.glyph {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  translate: -50% -50%;
+
+  i {
+    display: block;
+    background: #cfc9d6;
+  }
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  i {
+    width: 52px;
+    height: 8px;
+    border-radius: 4px;
+
+    &:last-child {
+      width: 36px;
+    }
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 14px);
+  gap: 3px;
+  padding: 4px;
+  border-radius: 6px;
+  background: #cfc9d6;
+
+  i {
+    width: 14px;
+    height: 12px;
+    border-radius: 2px;
+    background: #f4f1f6;
+  }
+}

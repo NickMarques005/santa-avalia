@@ -1,0 +1,305 @@
+// Medidas em px do palco (1200×900), a ~0,83 da referência (1448×1086).
+// Posições dentro do painel são relativas a ele (que começa em 83×70) e as
+// do formulário, à área do formulário (.canvas)
+
+$red: #e8304f;
+$red-deep: #b81d3a;
+$text: #262234;
+$line: #e6e3e8;
+$pill-bg: #fbd5dc;
+
+// Aqui o painel acaba antes da borda de baixo (em 742px)
+.panel {
+  --panel-bottom: 158px;
+}
+
+// ── Barra de blocos ──────────────────────────────────────────────────
+
+.toolbar {
+  position: absolute;
+  top: 55px;
+  left: 27px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 86px;
+}
+
+.addTool,
+.tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.addTool {
+  width: 86px;
+  height: 86px;
+  margin-bottom: 3px;
+  background: #fde0e6;
+  color: $red;
+  box-shadow: 0 10px 20px -10px rgba(232, 48, 79, 0.5);
+
+  svg {
+    width: 40px;
+    height: 40px;
+    stroke-width: 2.6;
+  }
+}
+
+.tool {
+  width: 71px;
+  height: 71px;
+  border: 2px solid $line;
+  color: $text;
+
+  svg {
+    width: 30px;
+    height: 30px;
+    stroke-width: 2.2;
+  }
+}
+
+// ── Formulário ───────────────────────────────────────────────────────
+
+// Faixa vermelha no topo e filete à esquerda; vaza pela direita e por baixo
+.canvas {
+  position: absolute;
+  top: 25px;
+  left: 156px;
+  right: 0;
+  bottom: 0;
+  border-top: 13px solid #f23a5c;
+  border-left: 2px solid #ececee;
+  border-top-left-radius: 8px;
+}
+
+.header {
+  position: absolute;
+  top: 34px;
+  left: 42px;
+  display: flex;
+  align-items: center;
+  gap: 31px;
+}
+
+.headerIcon {
+  width: 33px;
+  height: 33px;
+  color: $red;
+}
+
+.title {
+  font-size: 33px;
+  line-height: 40px;
+  letter-spacing: -0.01em;
+  color: $text;
+}
+
+.section {
+  position: absolute;
+  top: 99px;
+  left: 54px;
+  display: flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: $pill-bg;
+  color: #c8193c;
+  font-size: 20px;
+}
+
+.weight {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: $pill-bg;
+  color: $red-deep;
+  font-size: 20px;
+}
+
+.question {
+  position: absolute;
+  top: 161px;
+  left: 54px;
+  width: 881px;
+  height: 180px;
+  border-radius: 14px;
+  border: 2px solid $line;
+}
+
+.questionName {
+  position: absolute;
+  top: 30px;
+  left: 29px;
+  font-size: 27px;
+  line-height: 30px;
+  color: $text;
+}
+
+.questionWeight {
+  position: absolute;
+  top: 19px;
+  right: 20px;
+}
+
+.scale {
+  position: absolute;
+  top: 89px;
+  left: 14px;
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  width: 843px;
+}
+
+.scaleOption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-size: 20px;
+  line-height: 24px;
+  color: #4a4347;
+}
+
+.radio {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  border: 2px solid #b7b2bb;
+}
+
+// Área de soltar: o halo interno pulsa enquanto o card paira sobre ela
+.dropZone {
+  position: absolute;
+  top: 377px;
+  left: 54px;
+  width: 881px;
+  height: 182px;
+  border-radius: 14px;
+  border: 2px dashed #ec3b5a;
+  background: #fdecef;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: rgba(236, 59, 90, 0.09);
+    box-shadow: inset 0 0 0 4px rgba(236, 59, 90, 0.12);
+    opacity: 0;
+  }
+}
+
+.dropLabel {
+  position: absolute;
+  top: 29px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 24px;
+  color: #e0274a;
+}
+
+// ── Card arrastado (sobre o painel) ──────────────────────────────────
+
+.dragGroup {
+  position: absolute;
+  z-index: 1;
+  top: 543px;
+  left: 347px;
+  width: 607px;
+  height: 145px;
+}
+
+.draggedCard {
+  --overlay-radius: 16px;
+  inset: 0;
+  rotate: 5deg;
+}
+
+.handle {
+  position: absolute;
+  top: 52px;
+  left: 24px;
+  width: 34px;
+  height: 34px;
+  color: #b9b3bd;
+}
+
+.draggedName {
+  position: absolute;
+  top: 22px;
+  left: 72px;
+  font-size: 27px;
+  color: $text;
+}
+
+.draggedWeight {
+  position: absolute;
+  top: 44px;
+  right: 34px;
+}
+
+.options {
+  position: absolute;
+  top: 84px;
+  left: 72px;
+  display: flex;
+  gap: 12px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  height: 43px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #fde4ea;
+  color: #8f1230;
+  font-size: 19px;
+}
+
+// Mão "agarrando": contorno escuro e miolo branco, como o cursor do sistema
+.cursor {
+  position: absolute;
+  // Acima do card (o overlay tem z-index 1)
+  z-index: 2;
+  top: 136px;
+  left: 458px;
+  width: 48px;
+  height: 48px;
+  color: #1f1a2e;
+  filter: drop-shadow(0 3px 4px rgba(20, 0, 8, 0.3));
+}
+
+// ── Movimento ────────────────────────────────────────────────────────
+
+// O card (com o cursor) balança de leve sobre a área, que pulsa no mesmo ritmo
+@keyframes card-float {
+  50% {
+    translate: 0 -8px;
+    rotate: -0.8deg;
+  }
+}
+
+@keyframes drop-pulse {
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="done"] .dragGroup {
+    animation: card-float 3.6s ease-in-out 1.6s infinite;
+  }
+
+  [data-reveal="done"] .dropZone::after {
+    animation: drop-pulse 3.6s ease-in-out 1.6s infinite;
+  }
+}

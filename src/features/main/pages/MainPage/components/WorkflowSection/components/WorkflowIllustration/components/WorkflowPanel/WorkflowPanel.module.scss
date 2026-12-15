@@ -1,0 +1,16 @@
+// Medidas em px do palco (1200×900). Sem borda: os lados que vazam não mostram linha
+.panel {
+  position: absolute;
+  top: 70px;
+  left: 83px;
+  right: -60px;
+  // A cena encurta o painel quando ele acaba antes da borda de baixo
+  bottom: var(--panel-bottom, -60px);
+  overflow: hidden;
+  border-radius: 24px;
+  background: #ffffff;
+  color: #1f1a2e;
+  box-shadow:
+    0 40px 80px -30px rgba(20, 0, 8, 0.55),
+    0 12px 30px -14px rgba(20, 0, 8, 0.35);
+}

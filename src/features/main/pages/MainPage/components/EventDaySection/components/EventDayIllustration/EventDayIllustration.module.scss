@@ -1,0 +1,17 @@
+// As cenas animam só transform/opacity em CSS. Os cards rodam no marquee
+// (e duplicados), então cada um pausa sozinho fora da tela. O !important
+// vence as regras das cenas, cuja ordem entre CSS modules não é garantida.
+// Os pseudo-elementos entram à parte: o * não os alcança
+.frame[data-active="false"] *,
+.frame[data-active="false"] *::before,
+.frame[data-active="false"] *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame *,
+  .frame *::before,
+  .frame *::after {
+    animation: none !important;
+  }
+}

@@ -54,7 +54,7 @@ const ResultsStage = ({ active, config, onSelect }: ResultsStageProps) => {
       className={`${styles.viewport} ${isStacked ? styles.cropped : ""}`}
       style={{ aspectRatio: `${config.width} / ${config.height * zoom}` }}
       role="img"
-      aria-label="Resultado do evento com pódio, página pública com o Top 10 e relatórios em PDF, Excel e Word"
+      aria-label="Resultado do evento com a premiação, página pública com os premiados e relatórios em PDF, Excel e Word"
     >
       <div
         className={styles.stage}

@@ -1,0 +1,6 @@
+// Medidas em px do palco (1200×900)
+.glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 900px 420px at 62% 108%, rgba(214, 42, 82, 0.42) 0%, rgba(214, 42, 82, 0) 100%);
+}

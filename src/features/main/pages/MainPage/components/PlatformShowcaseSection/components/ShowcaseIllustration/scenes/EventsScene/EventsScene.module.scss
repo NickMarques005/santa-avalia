@@ -1,0 +1,385 @@
+// Medidas em px do palco (1500×600). A composição 2:1 da referência foi
+// recomposta em 5:2 a ~0,8 da escala original, sem cortar nenhum card
+
+$red: #e0183c;
+$red-deep: #b81d3a;
+$text: #1f1a2e;
+$text-soft: #5f575c;
+$line: #e8e5ea;
+
+.scene {
+  position: absolute;
+  inset: 0;
+  color: $text;
+  font-weight: 400;
+}
+
+// Ponto vermelho do "ao vivo" (indicador de transmissão, como na referência)
+.liveDot {
+  flex-shrink: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: $red;
+}
+
+// ── Janela: calendário do mês ────────────────────────────────────────
+
+.window {
+  --address-width: 710px;
+  left: 80px;
+  top: 33px;
+  width: 956px;
+  height: 534px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px 0 0 34px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+}
+
+.appIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #f0506a 0%, #c41f45 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -8px rgba(196, 31, 69, 0.7);
+
+  svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.title {
+  margin-left: 26px;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.inProgress {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  margin-left: 24px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #fcd5dc;
+  color: #8f1230;
+  font-size: 14px;
+}
+
+.inProgressCount {
+  color: $red;
+  font-weight: 500;
+}
+
+.month {
+  margin: 13px 0 0 4px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+
+// Fundo na cor da linha + gap de 1px = grade com bordas finas; a 8ª coluna
+// continua sob os cards e esmaece até a borda da janela
+.calendar {
+  display: grid;
+  grid-template-columns: 122px repeat(6, 114px) 1fr;
+  grid-template-rows: 32px repeat(5, 64px);
+  gap: 1px;
+  margin: 8px 0 0 4px;
+  padding: 1px 0 0 1px;
+  background: $line;
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, rgba(0, 0, 0, 0.25) 100%);
+  mask-image: linear-gradient(90deg, #000 88%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+.weekDay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7f6f8;
+  font-size: 12.5px;
+  color: $text-soft;
+}
+
+.cell {
+  background: #ffffff;
+}
+
+.cellHighlight {
+  background: #f8cdd5;
+
+  .dayNumber {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 6px 0 0 6px;
+    padding: 0;
+    border-radius: 50%;
+    background: $red-deep;
+    color: #ffffff;
+    font-size: 13px;
+  }
+}
+
+.cellSoft {
+  background: #fde6ec;
+}
+
+.dayNumber {
+  display: inline-block;
+  padding: 10px 0 0 12px;
+  font-size: 14px;
+  color: #2a2530;
+}
+
+.event {
+  align-self: end;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.range {
+  margin: 0 10px 6px 2px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: #ebe8ec;
+  color: #3a3438;
+}
+
+.highlight {
+  margin: 0 2px 2px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #e65d70 0%, #d8455c 100%);
+  color: #ffffff;
+  font-size: 11.5px;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.soft {
+  justify-self: start;
+  margin: 0 0 8px 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f7b6c8;
+  color: #3a0f1e;
+  font-weight: 500;
+}
+
+// ── Pilha de cards dos eventos ───────────────────────────────────────
+
+.eventCard {
+  display: flex;
+  flex-direction: column;
+  width: 298px;
+  height: 379px;
+  overflow: hidden;
+}
+
+.cardFront {
+  left: 923px;
+  top: 81px;
+}
+
+.cardMiddle {
+  left: 1015px;
+  top: 101px;
+}
+
+.cardBack {
+  left: 1091px;
+  top: 125px;
+}
+
+.cover {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 164px;
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 0%, rgba(255, 255, 255, 0.18), transparent 70%),
+    linear-gradient(155deg, #b8325a 0%, #d94a6a 50%, #ef8a8f 100%);
+
+  .cardMiddle & {
+    background: linear-gradient(155deg, #c9405f 0%, #e7707a 55%, #f4a39d 100%);
+  }
+
+  .cardBack & {
+    background: linear-gradient(155deg, #b9546a 0%, #db8a8e 60%, #edb3aa 100%);
+  }
+}
+
+.live,
+.status {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 13px 0 11px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.live {
+  background: $red;
+  color: #ffffff;
+  box-shadow: 0 6px 14px -6px rgba(140, 0, 30, 0.7);
+
+  .liveDot {
+    width: 8px;
+    height: 8px;
+    background: #ffffff;
+  }
+}
+
+.status {
+  padding: 0 13px;
+  font-weight: 500;
+}
+
+.coverIcon {
+  width: 52px;
+  height: 52px;
+  color: rgba(255, 255, 255, 0.85);
+  stroke-width: 1.6;
+}
+
+.date {
+  position: absolute;
+  right: 14px;
+  bottom: -6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 58px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 18px -8px rgba(60, 0, 20, 0.45);
+  line-height: 1.05;
+}
+
+.dateDay {
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.dateMonth {
+  font-size: 14px;
+}
+
+.cardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 20px 18px;
+}
+
+.cardTitle {
+  margin-bottom: 4px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  color: $text-soft;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.evaluators {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid $line;
+}
+
+.evaluatorsLabel {
+  font-size: 14.5px;
+}
+
+.avatars {
+  display: flex;
+
+  > * + * {
+    margin-left: -7px;
+  }
+}
+
+// ── Pílula do evento ao vivo ─────────────────────────────────────────
+
+.livePill {
+  --card-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  left: 820px;
+  top: 477px;
+  width: 468px;
+  height: 55px;
+  padding: 0 22px 0 28px;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.pillDivider {
+  width: 1px;
+  height: 26px;
+  background: $line;
+}
+
+.progress {
+  position: relative;
+  flex-shrink: 0;
+  width: 152px;
+  height: 7px;
+  margin-left: auto;
+  border-radius: 999px;
+  background: #eeeaec;
+}
+
+.progressFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--fill);
+  border-radius: inherit;
+  background: $red;
+}

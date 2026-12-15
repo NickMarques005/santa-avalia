@@ -1,0 +1,78 @@
+// Medidas em px do palco (1500×600)
+.window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #f7f6f7;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 40px 80px -24px rgba(20, 0, 8, 0.55),
+    0 12px 28px -12px rgba(20, 0, 8, 0.35);
+}
+
+.chrome {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 24px;
+  height: 54px;
+  padding: 0 22px;
+  background: #efeef0;
+  border-bottom: 1px solid #e4e2e5;
+}
+
+.dots {
+  display: flex;
+  gap: 9px;
+
+  i {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ef5b5b;
+
+    &:nth-child(2) {
+      background: #f5b83d;
+    }
+
+    &:nth-child(3) {
+      background: #4cc35f;
+    }
+  }
+}
+
+.address {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  // A cena pode alongar a barra (--address-width)
+  max-width: var(--address-width, 590px);
+  height: 31px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #3a3438;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.lock,
+.bookmark {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  color: #6f676c;
+}
+
+.url {
+  flex: 1;
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}

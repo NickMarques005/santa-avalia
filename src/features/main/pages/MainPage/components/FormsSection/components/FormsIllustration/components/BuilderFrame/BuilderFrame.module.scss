@@ -1,0 +1,190 @@
+// Medidas em px do palco (1600×1000). Posições relativas ao painel
+
+$text: #2c2832;
+$red: #e0234a;
+
+// Ancorado em 131×118, vazando pela direita e por baixo (acaba em 926px)
+.panel {
+  position: absolute;
+  top: 118px;
+  left: 131px;
+  right: -80px;
+  bottom: 74px;
+  overflow: hidden;
+  // Contexto próprio: o z-index das abas não pode passar por cima das cenas
+  isolation: isolate;
+  border-radius: 38px;
+  background: #fbfafb;
+  box-shadow: 0 30px 70px -20px rgba(20, 0, 8, 0.55);
+}
+
+.formIcon {
+  position: absolute;
+  top: 27px;
+  left: 53px;
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.title {
+  position: absolute;
+  top: 40px;
+  left: 165px;
+  font-size: 32px;
+  line-height: 40px;
+  color: #3a3540;
+}
+
+// Cortado pela borda direita do painel, como na referência
+.publish {
+  position: absolute;
+  top: 24px;
+  left: 1258px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: 300px;
+  height: 73px;
+  padding-left: 36px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ea3157 0%, #d81c43 100%);
+  color: #ffffff;
+  font-size: 26px;
+
+  svg {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+// ── Abas ─────────────────────────────────────────────────────────────
+
+$tab-width: 240px;
+$tab-gap: 10px;
+
+// O filete de baixo atravessa o painel
+.tabs {
+  position: absolute;
+  top: 114px;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: $tab-gap;
+  height: 66px;
+  padding-left: 43px;
+  border-bottom: 2px solid #e7e4e8;
+}
+
+// Abas de largura igual, para o indicador deslizar só por translate
+.tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: $tab-width;
+  font-size: 26px;
+  color: #4a4550;
+  transition: color 0.35s ease;
+
+  svg {
+    width: 30px;
+    height: 30px;
+    color: #6b6470;
+    transition: color 0.35s ease;
+  }
+
+  &[data-active="true"] {
+    color: $red;
+
+    svg {
+      color: $red;
+    }
+  }
+}
+
+// Fundo e sublinhado da aba ativa, num indicador só que desliza entre elas
+.indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 43px;
+  width: $tab-width;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, rgba(253, 232, 237, 0) 0%, #fde8ed 100%);
+  transform: translateX(calc(var(--tab) * #{$tab-width + $tab-gap}));
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 5px;
+    border-radius: 999px;
+    background: $red;
+  }
+}
+
+// ── Toolbar lateral ──────────────────────────────────────────────────
+
+.toolbar {
+  position: absolute;
+  top: 226px;
+  left: 43px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  // Fora da aba Formulário (Templates) a toolbar sai pela esquerda
+  &[data-hidden="true"] {
+    opacity: 0;
+    visibility: hidden;
+    translate: -48px 0;
+  }
+}
+
+.tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid #e7e4e8;
+  background: #ffffff;
+  color: $text;
+
+  svg {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .indicator {
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .toolbar {
+    transition:
+      opacity 0.35s ease,
+      translate 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s linear 0.45s;
+
+    &[data-hidden="false"] {
+      transition:
+        opacity 0.35s ease 0.1s,
+        translate 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .tab svg {
+    transition: none;
+  }
+}

@@ -1,0 +1,146 @@
+// Medidas em px do palco (1600×1000). Card de uma questão do builder
+
+$text: #2c2832;
+$muted: #6b6470;
+$red: #e0234a;
+$line: #e7e4e8;
+$selected-line: #ec4a6c;
+$selected-bg: #fdecf0;
+
+.question {
+  position: relative;
+  height: 152px;
+  border-radius: 14px;
+  border: 2px solid $line;
+  background: #ffffff;
+
+  &:first-child {
+    height: 158px;
+  }
+}
+
+.selected {
+  border-color: $selected-line;
+  background: $selected-bg;
+}
+
+.handle {
+  position: absolute;
+  top: 28px;
+  left: 18px;
+  width: 32px;
+  height: 32px;
+  color: #a39ca6;
+}
+
+.questionName {
+  position: absolute;
+  top: 25px;
+  left: 89px;
+  font-size: 28px;
+  line-height: 36px;
+  color: $text;
+}
+
+.check {
+  position: absolute;
+  top: 11px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 41px;
+  height: 41px;
+  border-radius: 50%;
+  background: $red;
+  color: #ffffff;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 3;
+  }
+}
+
+// Escala 0–10: caixas com o número, a de 10 mais larga
+.scale {
+  position: absolute;
+  top: 78px;
+  left: 89px;
+  display: flex;
+  gap: 10px;
+}
+
+.scaleBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 47px;
+  height: 55px;
+  padding: 0 6px;
+  border-radius: 9px;
+  border: 2px solid $line;
+  background: #ffffff;
+  font-size: 23px;
+  color: $muted;
+}
+
+.rubric {
+  position: absolute;
+  top: 76px;
+  left: 89px;
+  display: flex;
+  gap: 14px;
+}
+
+.rubricPill {
+  display: flex;
+  align-items: center;
+  height: 55px;
+  padding: 0 31px;
+  border-radius: 999px;
+  background: #fbd5de;
+  color: #b31a3e;
+  font-size: 22px;
+}
+
+// Texto curto: a linha da resposta com o placeholder
+.textInput {
+  position: absolute;
+  top: 76px;
+  left: 89px;
+  display: flex;
+  align-items: center;
+  width: 420px;
+  height: 55px;
+  padding: 0 18px;
+  border-radius: 9px;
+  border: 2px solid $line;
+  color: #a39ca6;
+  font-size: 22px;
+}
+
+// Compacto (Colaboração): mais itens na mesma altura do painel
+.question[data-compact="true"] {
+  height: 124px;
+
+  .handle {
+    top: 18px;
+  }
+
+  .questionName {
+    top: 15px;
+  }
+
+  .scale,
+  .rubric,
+  .textInput {
+    top: 62px;
+  }
+
+  .scaleBox,
+  .rubricPill,
+  .textInput {
+    height: 46px;
+  }
+}

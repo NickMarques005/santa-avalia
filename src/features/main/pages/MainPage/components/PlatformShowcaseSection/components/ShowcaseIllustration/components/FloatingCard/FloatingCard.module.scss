@@ -1,0 +1,33 @@
+@use "../../../../../../styles/landing" as *;
+
+// Medidas em px do palco (1500×600); posição e tamanho vêm da cena
+.card {
+  position: absolute;
+  // A cena troca o raio por --card-radius (ex.: pílula)
+  border-radius: var(--card-radius, 18px);
+  // A cena troca a superfície por --card-bg
+  background: var(--card-bg, #ffffff);
+  border: 1px solid #ebe6e8;
+  color: #1f1a1d;
+  // rotate separado do transform: a entrada anima só translate/scale
+  rotate: var(--card-rotate, 0deg);
+  box-shadow:
+    0 30px 60px -20px rgba(20, 0, 8, 0.45),
+    0 10px 24px -10px rgba(20, 0, 8, 0.25);
+}
+
+@keyframes floating-card-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.96;
+  }
+}
+
+// Toda vez que a aba vira ativa (com a seção já revelada) os cards entram em cascata
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="done"] [data-active="true"] .card {
+    animation: floating-card-in 0.7s $landing-reveal-ease backwards;
+    animation-delay: calc(0.2s + var(--i, 0) * 110ms);
+  }
+}

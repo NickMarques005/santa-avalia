@@ -1,13 +1,13 @@
 import { CSSProperties, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { LuMinus, LuPlus } from "react-icons/lu";
 import styles from "./FormsSection.module.scss";
 import { FormsSectionProps } from "./types";
 import { FORM_FEATURES } from "./constants/formFeatures";
-import { FormFeatureId, PREVIEW_SLOTS, toSlotProps } from "../../constants/previewSlots";
+import { FormFeatureId } from "../../constants/previewSlots";
 import SectionTitle from "../SectionTitle";
-import PreviewSlot from "../PreviewSlot";
 import TitleCheck from "./components/TitleCheck";
+import FormsIllustration from "./components/FormsIllustration";
 import { useReveal } from "../../hooks/useReveal";
 
 const triggerId = (id: string) => `forms-feature-trigger-${id}`;
@@ -81,18 +81,10 @@ const FormsSection = ({ id }: FormsSectionProps) => {
         </div>
 
         <div className={styles.slotCol}>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={openId}
-              className={styles.slotFrame}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-            >
-              <PreviewSlot {...toSlotProps(PREVIEW_SLOTS.forms[openId])} />
-            </motion.div>
-          </AnimatePresence>
+          {/* A moldura do builder fica montada; só a cena da aba troca */}
+          <div className={styles.slotFrame}>
+            <FormsIllustration activeId={openId} />
+          </div>
         </div>
       </div>
     </section>

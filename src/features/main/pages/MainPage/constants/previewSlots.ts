@@ -17,6 +17,7 @@ export interface PreviewSlotSpec {
   src?: string;
 }
 
+// Ids das abas do Showcase e dos passos do Fluxo (ilustrados em código, sem slot)
 export type ShowcaseTabId = "evaluations" | "events" | "projects" | "reports";
 export type WorkflowStepId = "event" | "projects" | "form" | "evaluate";
 export type FormFeatureId =
@@ -25,79 +26,24 @@ export type FormFeatureId =
   | "collaboration"
   | "templates";
 export type EventDayCardId =
-  | "checklist"
-  | "approve"
   | "sessionFirst"
   | "feed"
-  | "deadline"
-  | "autoLifecycle"
-  | "visibility"
-  | "guestLink"
   | "timer"
-  | "autoClose";
+  | "autoLifecycle"
+  | "guestLink"
+  | "incidents";
 
 interface PreviewSlotsMap {
-  showcase: Record<ShowcaseTabId, PreviewSlotSpec>;
-  workflow: Record<WorkflowStepId, PreviewSlotSpec>;
   forms: Record<FormFeatureId, PreviewSlotSpec>;
   eventDay: Record<EventDayCardId, PreviewSlotSpec>;
 }
 
-// Showcase: 5:2, exibido a ~746×298 no desktop
-const SHOWCASE = { aspectRatio: "5 / 2", exportSize: "1500×600" };
-// Fluxo: 4:3 na largura da coluna, sangrando à direita e embaixo
-const WORKFLOW = { aspectRatio: "4 / 3", exportSize: "1200×900" };
 // Formulários: 16:10, exibido a ~780×488 no desktop
 const FORMS = { aspectRatio: "16 / 10", exportSize: "1600×1000" };
-// Dia do evento: exibidos a 300px de largura nos cards (pequeno 300×120, grande 300×262)
-const EVENT_DAY_SMALL = { aspectRatio: "5 / 2", exportSize: "600×240" };
-const EVENT_DAY_LARGE = { aspectRatio: "8 / 7", exportSize: "600×525" };
+// Dia do evento: exibidos a 300×262 nos cards
+const EVENT_DAY = { aspectRatio: "8 / 7", exportSize: "600×525" };
 
 const RAW_SLOTS: PreviewSlotsMap = {
-  showcase: {
-    evaluations: {
-      ...SHOWCASE,
-      label: "Showcase · Avaliações",
-      alt: "Tela de avaliação de projeto com critérios, pesos e nota final",
-    },
-    events: {
-      ...SHOWCASE,
-      label: "Showcase · Eventos",
-      alt: "Lista de eventos com datas, projetos e avaliadores",
-    },
-    projects: {
-      ...SHOWCASE,
-      label: "Showcase · Projetos",
-      alt: "Lista de projetos com o status de cada um",
-    },
-    reports: {
-      ...SHOWCASE,
-      label: "Showcase · Relatórios",
-      alt: "Relatório com média por critério, distribuição das notas e ranking",
-    },
-  },
-  workflow: {
-    event: {
-      ...WORKFLOW,
-      label: "Fluxo · 01 Evento",
-      alt: "Cartão de um evento com datas e totais",
-    },
-    projects: {
-      ...WORKFLOW,
-      label: "Fluxo · 02 Projetos",
-      alt: "Lista de projetos cadastrados",
-    },
-    form: {
-      ...WORKFLOW,
-      label: "Fluxo · 03 Formulário",
-      alt: "Lista de critérios de um formulário",
-    },
-    evaluate: {
-      ...WORKFLOW,
-      label: "Fluxo · 04 Avaliação",
-      alt: "Nota final média com notas por critério",
-    },
-  },
   forms: {
     editing: {
       ...FORMS,
@@ -121,55 +67,35 @@ const RAW_SLOTS: PreviewSlotsMap = {
     },
   },
   eventDay: {
-    checklist: {
-      ...EVENT_DAY_SMALL,
-      label: "Dia do evento · Checklist",
-      alt: "Etapas que faltam antes do evento, com a barra de progresso",
-    },
-    approve: {
-      ...EVENT_DAY_LARGE,
-      label: "Dia do evento · Aprovar avaliadores",
-      alt: "Pedidos de entrada de avaliadores com os botões aprovar e recusar",
-    },
     sessionFirst: {
-      ...EVENT_DAY_LARGE,
+      ...EVENT_DAY,
       label: "Dia do evento · Sessão atual",
       alt: "Projetos da sessão atual no topo da lista do avaliador",
     },
     feed: {
-      ...EVENT_DAY_SMALL,
-      label: "Dia do evento · Feed",
-      alt: "Feed com as avaliações enviadas e os comentários do evento",
-    },
-    deadline: {
-      ...EVENT_DAY_SMALL,
-      label: "Dia do evento · Prazo",
-      alt: "Tempo restante da sessão com as opções para estender o prazo",
-    },
-    autoLifecycle: {
-      ...EVENT_DAY_SMALL,
-      label: "Dia do evento · Início automático",
-      alt: "Contagem regressiva para o início do evento",
-    },
-    visibility: {
-      ...EVENT_DAY_LARGE,
-      label: "Dia do evento · Visibilidade",
-      alt: "Opções de visibilidade do evento: público, não listado, interno e privado",
-    },
-    guestLink: {
-      ...EVENT_DAY_LARGE,
-      label: "Dia do evento · Convidados",
-      alt: "Avaliadores externos convidados por link, com o status de cada um",
+      ...EVENT_DAY,
+      label: "Dia do evento · Acompanhamento",
+      alt: "Evento em andamento com o progresso das avaliações por sessão",
     },
     timer: {
-      ...EVENT_DAY_SMALL,
+      ...EVENT_DAY,
       label: "Dia do evento · Cronômetro",
       alt: "Cronômetro da avaliação com o tempo restante e o tempo excedido sinalizado",
     },
-    autoClose: {
-      ...EVENT_DAY_SMALL,
-      label: "Dia do evento · Fechamento",
-      alt: "Evento encerrado com as avaliações pendentes marcadas e o relatório gerado",
+    autoLifecycle: {
+      ...EVENT_DAY,
+      label: "Dia do evento · Início e fim automáticos",
+      alt: "Contagem regressiva para o início do evento",
+    },
+    guestLink: {
+      ...EVENT_DAY,
+      label: "Dia do evento · Convidados",
+      alt: "Avaliadores externos convidados por link, com o status de cada um",
+    },
+    incidents: {
+      ...EVENT_DAY,
+      label: "Dia do evento · Imprevistos",
+      alt: "Avaliação marcada como não compareceu, avaliação reaberta e sessão prorrogada",
     },
   },
 };
@@ -190,8 +116,6 @@ const withImages = <T extends string>(
   ) as Record<T, PreviewSlotSpec>;
 
 export const PREVIEW_SLOTS: PreviewSlotsMap = {
-  showcase: withImages("showcase", RAW_SLOTS.showcase),
-  workflow: withImages("workflow", RAW_SLOTS.workflow),
   forms: withImages("forms", RAW_SLOTS.forms),
   eventDay: withImages("event_day", RAW_SLOTS.eventDay),
 };

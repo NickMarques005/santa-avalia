@@ -45,3 +45,9 @@
     gap: 0.5rem !important;
   }
 }
+// Premiados: um card por prêmio, em colunas que se ajustam à largura.
+.awardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}

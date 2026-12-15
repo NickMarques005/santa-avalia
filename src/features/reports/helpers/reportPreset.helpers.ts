@@ -3,8 +3,6 @@ import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
 import type { ReportTemplate } from "@/features/templates/types/template-report.types";
 import type { ReportItem } from "@/shared/types/report/report.types";
 
-const TOP_N_BLOCK_ID = "top_n_highlight";
-
 export const presetFromTemplate = (template: ReportTemplate): ReportPreset => ({
   id: template.id,
   templateId: template.id,
@@ -14,7 +12,6 @@ export const presetFromTemplate = (template: ReportTemplate): ReportPreset => ({
   type: template.reportType,
   format: template.format,
   blocks: template.blocks,
-  topN: template.blockParams?.[TOP_N_BLOCK_ID],
   groupBy: template.groupBy,
   appearance: template.appearance,
 });
@@ -36,7 +33,6 @@ export const initialFromConfig = (config: ReportConfig) => ({
   type: config.type,
   format: config.format,
   blocks: config.blocks,
-  topN: config.blockParams?.[TOP_N_BLOCK_ID],
   groupBy: config.groupBy,
   appearance: config.appearance,
 });

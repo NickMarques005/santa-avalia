@@ -67,6 +67,36 @@ export const SettingEvaluationFeedbackPublic: React.FC = () => {
   );
 };
 
+export const SettingEvaluationGradesPublic: React.FC = () => {
+  const { control } = useFormContext<EventSettings>();
+  return (
+    <Controller
+      control={control}
+      name="evaluation.showGradesToPublic"
+      defaultValue={false}
+      render={({ field }) => (
+        <FormControlRow
+          id="evaluation.showGradesToPublic"
+          label="Mostrar a nota dos projetos ao divulgar"
+          description="Depois de publicar os resultados, qualquer visitante vê a nota de cada projeto. Desligado: só os autores do projeto e a organização veem a nota; o público vê apenas a premiação."
+          control={
+            <MuiSwitchButton
+              id={field.name}
+              name={field.name}
+              checked={!!field.value}
+              onChange={(_, checked) => field.onChange(checked)}
+              size="small"
+              aria-label="Mostrar a nota dos projetos ao divulgar"
+            />
+          }
+          compact
+          hasDivider
+        />
+      )}
+    />
+  );
+};
+
 export const SettingEvaluationResultsVisible: React.FC = () => {
   const { control } = useFormContext<EventSettings>();
   return (
@@ -78,7 +108,7 @@ export const SettingEvaluationResultsVisible: React.FC = () => {
         <FormControlRow
           id="evaluation.resultsVisibleToEvaluators"
           label="Resultado visível aos avaliadores"
-          description="Depois que o evento terminar, cada avaliador vê a nota e a posição dos projetos que avaliou. As notas dos outros avaliadores continuam só com a organização."
+          description="Depois que o evento terminar, cada avaliador vê a nota dos projetos que avaliou. As notas dos outros avaliadores continuam só com a organização."
           control={
             <MuiSwitchButton
               id={field.name}
@@ -103,7 +133,7 @@ const RESULT_SCALE_OPTIONS = [
   { value: "100", label: "0 a 100" },
 ];
 
-// Só exibição: o ranking é sempre pelo percentual. Livre a qualquer momento — os resultados passam para a escala nova.
+// Só exibição: ordem por nota e regra da premiação usam sempre o percentual. Livre a qualquer momento — os resultados passam para a escala nova.
 export const SettingEvaluationResultScale: React.FC = () => {
   const { control } = useFormContext<EventSettings>();
   return (
@@ -114,7 +144,7 @@ export const SettingEvaluationResultScale: React.FC = () => {
         <FormControlRow
           id="evaluation.resultMaxScore"
           label="Escala da nota final"
-          description="Em que escala a nota dos projetos aparece no ranking, no pós-evento, na área pública e nos relatórios. A classificação é sempre pelo percentual, então formulários com notas máximas diferentes pesam igual. Automática: a escala dos formulários, quando todos usam a mesma; se forem diferentes, 0 a 10."
+          description="Em que escala a nota dos projetos aparece no pós-evento, na área pública e nos relatórios. A nota mínima da premiação é sempre comparada pelo percentual, então formulários com notas máximas diferentes pesam igual. Automática: a escala dos formulários, quando todos usam a mesma; se forem diferentes, 0 a 10."
           control={
             <SelectDropdown
               options={RESULT_SCALE_OPTIONS}

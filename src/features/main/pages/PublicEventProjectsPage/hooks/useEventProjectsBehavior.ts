@@ -13,8 +13,6 @@ export const PROJECTS_PER_PAGE = GRID_PAGE_SIZE;
 const pageParam = numberParam(1);
 
 export interface UseEventProjectsOptions {
-  /** Resultados do evento publicados: a lista passa a vir ordenada por nota (ranking). */
-  resultsPublished?: boolean;
   /** Só busca quando a aba está liberada (`display.showProjects`). */
   enabled?: boolean;
 }
@@ -39,17 +37,15 @@ export interface UseEventProjectsReturn {
  * Projetos públicos de um evento (`GET /public/events/:slug/projects`) com paginação no servidor derivada da URL
  * (?page=N). Fetch lazy: o hook só existe na sub-rota "Projetos".
  *
- * Ordenação: com os resultados publicados a lista vem por NOTA (melhor primeiro — o ranking do evento); sem
- * resultados, do mais recente. A ordenação por nota só é aceita pela API para evento publicado, então o `sort`
- * nunca revela posição de evento fechado.
+ * Ordenação: sempre do mais recente — não existe ordem por nota na área pública (sem ranking).
  */
 export function useEventProjectsBehavior(
   slug: string | undefined,
-  { resultsPublished = false, enabled = true }: UseEventProjectsOptions = {},
+  { enabled = true }: UseEventProjectsOptions = {},
   itemsPerPage = PROJECTS_PER_PAGE
 ): UseEventProjectsReturn {
   const [page, setPage] = useSearchParam("page", pageParam);
-  const sort: ProjectSortType = resultsPublished ? "gradeDesc" : "dateDesc";
+  const sort: ProjectSortType = "dateDesc";
 
   const query = usePublicEventProjects({ slug, page, limit: itemsPerPage, sort, enabled });
 

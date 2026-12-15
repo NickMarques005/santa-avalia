@@ -1,6 +1,6 @@
 # Relatórios de Apresentação
 
-Uma apresentação também gera relatórios, com o **mesmo resultado da aba Resultados**: a nota, a posição e a situação (aprovado ou reprovado) de cada projeto no relatório são sempre as da tela. As notas aparecem na escala da apresentação (por exemplo, 0 a 10).
+Uma apresentação também gera relatórios, com o **mesmo resultado da aba Resultados**: a nota e a situação (aprovado ou reprovado) de cada projeto no relatório são sempre as da tela. As notas aparecem na escala da apresentação (por exemplo, 0 a 10).
 
 ## Quem gera e quando
 
@@ -11,14 +11,14 @@ A planilha de "Exportar planilha" continua disponível: é a forma rápida de ba
 ## Tipos
 
 - **Avaliação:** uma avaliação, pergunta por pergunta, igual ao [Relatório de Avaliação](/documentacao/relatorios/avaliacoes) do evento.
-- **Projeto:** nota final, posição, situação e as notas de cada avaliador.
-- **Apresentação:** a visão geral, com ranking e participação.
+- **Projeto:** nota final, situação e as notas de cada avaliador.
+- **Apresentação:** a visão geral, com notas, premiação e participação.
 
 Os avaliadores aparecem sempre pelo nome (a apresentação não tem anonimato).
 
 ## Relatório de Projeto
 
-O resumo traz integrantes, disciplinas, nota final, posição, situação e como a nota é calculada (média simples ou com pesos por formulário). Peças opcionais:
+O resumo traz integrantes, disciplinas, nota final, situação e como a nota é calculada (média simples ou com pesos por formulário). Peças opcionais:
 
 - **Notas por avaliador** e **Respostas por avaliação**.
 - **Notas por formulário:** a nota de cada formulário, quanto ele pesa e quantos pontos soma na nota final.
@@ -31,13 +31,14 @@ O resumo traz integrantes, disciplinas, nota final, posição, situação e como
 
 O resumo traz escala, nota de corte, projetos com e sem nota, aprovados e reprovados, avaliações enviadas e a nota média. Peças opcionais:
 
-- **Ranking de projetos:** só quem tem nota, com a situação pela nota de corte. Empates dividem a posição.
+- **Notas dos projetos:** nota final de cada projeto, em ordem alfabética, com a situação pela nota de corte.
+- **Premiação:** as premiações da apresentação e os projetos premiados.
 - **Notas por formulário:** uma linha por projeto e formulário, com participação e pontos na nota final.
 - **Avaliações realizadas**, **Distribuição de notas** e **Projetos sem avaliação**.
 - **Participação dos avaliadores:** atribuídas e concluídas, separando as que o próprio avaliador pegou em um vínculo aberto.
 - **Tempo de avaliação:** tempo médio e maior tempo por projeto, e quantas avaliações passaram do tempo sugerido.
 - **Breakdown por disciplina** (com mais de uma disciplina) e **Seção de atenção** (quem ficou abaixo da nota de corte).
-- **Destaque top N** e **Comparação por critério**.
+- **Comparação por critério**.
 
 Esse relatório pode ser filtrado e agrupado por disciplina, como o do evento (veja [Personalização](/documentacao/relatorios/personalizacao)).
 

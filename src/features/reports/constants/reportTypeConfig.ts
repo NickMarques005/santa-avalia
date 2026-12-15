@@ -52,7 +52,7 @@ export const TYPE_CONFIG: Record<ReportType, ReportTypeConfig> = {
   },
   comparative: {
     label: "Comparativo",
-    sublabel: "Ranking",
+    sublabel: "Notas",
     icon: LuChartBarBig,
     accent: "#d97706",
     accentLight: "#fde68a",

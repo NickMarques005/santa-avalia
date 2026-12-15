@@ -37,6 +37,7 @@ export const DefaultEventSettings: EventSettings = {
   evaluation: {
     anonymous: false,
     feedbackVisibleToPublic: false,
+    showGradesToPublic: false,
     resultsVisibleToEvaluators: false,
   },
 

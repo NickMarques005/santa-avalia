@@ -19,7 +19,7 @@ Antes de publicar, uma **checagem de prontidão** aponta o que falta.
 - avaliadores atribuídos, nenhum vínculo restrito sem avaliador e ninguém avaliando o próprio grupo
 - horários marcados dos avaliadores dentro do período da sessão (ou do evento)
 
-**Avisos** (não bloqueiam): evento sem membros, descrição ou imagem; inscrições abertas sem prazo, prazo depois do fim ou vagas menores que o número de membros; formulário que não gera nota (fica fora do ranking).
+**Avisos** (não bloqueiam): evento sem membros, descrição ou imagem; inscrições abertas sem prazo, prazo depois do fim ou vagas menores que o número de membros; formulário que não gera nota (não entra na nota do projeto).
 
 Ao publicar, o evento fica **Agendado**, início e encerramento passam a ser automáticos e os membros são notificados. Se o início já passou, ele começa assim que for publicado. Veja [Agendamento](/documentacao/eventos/agendamento).
 

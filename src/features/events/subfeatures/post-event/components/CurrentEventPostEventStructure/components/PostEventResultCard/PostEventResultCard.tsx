@@ -8,7 +8,6 @@ import { formatEventScheduleDateTime } from "@/features/events/helpers/formatEve
 import type { usePostEventPublication } from "@/features/events/hooks/usePostEventPublication";
 import images from "@/shared/utils/ui/images/images";
 import type { PostEventResultSummary } from "@/features/events/types/event.postEvent.types";
-import ProjectPodium from "@/shared/components/display/ranking/ProjectPodium";
 import styles from "./PostEventResultCard.module.scss";
 
 interface PostEventResultCardProps {
@@ -27,9 +26,23 @@ const ResultIllustration: React.FC = () => (
   />
 );
 
+// Prévia da tela de resultados (a imagem entra depois). No card estreito a ilustração sai da coluna do texto
+// e vem para cá, no recorte circular do canto inferior esquerdo da prévia.
+const ResultPreview: React.FC = () => (
+  <div className={styles.previewArea} aria-hidden="true">
+    <div className={styles.preview} />
+    <img
+      className={styles.previewIllustration}
+      src={images.event_images.illustrations.post_event_results_illustration}
+      alt=""
+      decoding="async"
+    />
+  </div>
+);
+
 const PostEventResultCard: React.FC<PostEventResultCardProps> = ({ eventSlug, result, publication }) => {
   const openPublicPage = () => window.open(publicEventUrl(eventSlug), "_blank", "noopener,noreferrer");
-  const hasPodium = (result?.podium.length ?? 0) > 0;
+  const hasGrades = (result?.gradedCount ?? 0) > 0;
   const isPublished = Boolean(result?.publishedAt);
 
   const publishButton = (
@@ -54,12 +67,10 @@ const PostEventResultCard: React.FC<PostEventResultCardProps> = ({ eventSlug, re
           <div className={styles.text}>
             <ResultIllustration />
             <h4>Os organizadores ainda não divulgaram o resultado</h4>
-            <p>{publication.blockedReason ?? "A classificação e as notas ficam ocultas até a divulgação oficial."}</p>
+            <p>{publication.blockedReason ?? "A premiação e as notas ficam ocultas até a divulgação oficial."}</p>
             {publication.canManage && <div className={styles.actions}>{publishButton}</div>}
           </div>
-          <div className={styles.podiumSlot}>
-            <ProjectPodium items={[]} locked />
-          </div>
+          <ResultPreview />
         </div>
       );
     }
@@ -69,7 +80,7 @@ const PostEventResultCard: React.FC<PostEventResultCardProps> = ({ eventSlug, re
         <div className={styles.text}>
           <ResultIllustration />
           <h4>
-            {!hasPodium
+            {!hasGrades && !isPublished
               ? "Nenhum projeto recebeu nota"
               : isPublished
                 ? "Resultado divulgado"
@@ -77,11 +88,11 @@ const PostEventResultCard: React.FC<PostEventResultCardProps> = ({ eventSlug, re
           </h4>
           <p>
             {isPublished
-              ? `Divulgado em ${formatEventScheduleDateTime(result.publishedAt!, publication.timezone)}. A nota e a posição de cada projeto estão na página pública.`
+              ? `Divulgado em ${formatEventScheduleDateTime(result.publishedAt!, publication.timezone)}. A premiação está na página pública do evento.`
               : publication.blockedReason ??
-                (hasPodium
-                  ? `A divulgação permite que todos os participantes vejam o desempenho dos projetos. Até lá, só a gestão vê as notas (${result.rankedCount} de ${result.totalProjects} projetos com nota).`
-                  : `${result.rankedCount} de ${result.totalProjects} projetos com nota. Só a gestão vê o resultado até a divulgação.`)}
+                (hasGrades
+                  ? `A divulgação mostra a premiação a todos os participantes. Até lá, só a gestão vê as notas (${result.gradedCount} de ${result.totalProjects} projetos com nota).`
+                  : `Nenhum de ${result.totalProjects} projetos recebeu nota — dá para divulgar uma premiação escolhida à mão.`)}
           </p>
 
           <div className={styles.actions}>
@@ -104,11 +115,7 @@ const PostEventResultCard: React.FC<PostEventResultCardProps> = ({ eventSlug, re
             )}
           </div>
         </div>
-        {hasPodium && (
-          <div className={styles.podiumSlot}>
-            <ProjectPodium items={result.podium} scoreLabel="Nota consolidada" />
-          </div>
-        )}
+        <ResultPreview />
       </div>
     );
   };

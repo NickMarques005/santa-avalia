@@ -26,7 +26,7 @@ export type EventReadinessCode =
   | "registration_without_deadline"
   | "registration_deadline_after_event"
   | "registration_capacity_below_members"
-  // Formulário vinculado que não gera nota: não entra no resultado/ranking — só informa.
+  // Formulário vinculado que não gera nota: não entra no resultado — só informa.
   | "forms_without_grade";
 
 export type EventReadinessFixTarget =

@@ -11,7 +11,6 @@ import type { Presentation } from "@/features/presentations/types/presentation.t
 export const MY_EVALUATIONS_PAGE_SIZE = 8;
 export const OPEN_FORMS_PAGE_SIZE = 8;
 export const PROJECT_PROGRESS_PAGE_SIZE = 8;
-export const RESULTS_TOP_SIZE = 6;
 
 interface Params {
   presentation: Presentation;
@@ -50,8 +49,8 @@ export const usePresentationGeneralInitialLoading = ({ presentation, canManage, 
     enabled: started && (canManage || status === "finished"),
     live: canManage && isLive,
     page: 1,
-    limit: RESULTS_TOP_SIZE,
-    scope: "all",
+    // Mesma query do card Resultado (só o resumo).
+    limit: 1,
   });
 
   return useInitialLoading({ isLoading: isLoadingProjects }, mine, open, progress, results);

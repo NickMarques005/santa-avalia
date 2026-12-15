@@ -1,21 +1,19 @@
 import React, { useState } from "react";
 import { Navigate } from "react-router-dom";
-import { LuChartColumn, LuCircleCheck, LuDownload, LuFileText, LuRefreshCw, LuFolders, LuList, LuListOrdered, LuLock, LuRadio, LuSend, LuTrophy } from "react-icons/lu";
+import { LuChartColumn, LuCircleCheck, LuCircleDashed, LuDownload, LuEyeOff, LuFileText, LuRefreshCw, LuFolders, LuLock, LuMegaphone, LuRadio, LuSend } from "react-icons/lu";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
 import CustomWrapper from "@/shared/components/composition/wrapper/CustomWrapper";
-import ContentSection from "@/shared/components/composition/section/ContentSection";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import PageSkeleton from "@/shared/components/feedback/skeleton/page/PageSkeleton";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
-import ListPager from "@/shared/components/navigation/pagination/ListPager";
-import ResultPodiumSlot from "./components/ResultPodiumSlot";
 import images from "@/shared/utils/ui/images/images";
 import { formatDateBR } from "@/shared/utils/date/formatDate";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { usePresentationOutlet } from "@/features/presentations/components/PresentationStructure/presentationOutlet";
 import PresentationStatCard from "@/features/presentations/components/PresentationStatCard";
 import { formatResultGrade } from "@/features/presentations/helpers/presentationResults";
-import ProjectRanking from "./components/ProjectRanking";
+import AwardsManageSection from "@/features/awards/components/AwardsManageSection";
+import { useGetAwards, usePresentationAwardsPublication } from "@/features/awards/services/awards.api";
 import ParticipatingProjectsSection from "./components/ParticipatingProjectsSection";
 import { presentationPath } from "@/features/presentations/constants/presentationPaths";
 import { downloadPresentationResultsXlsx, useGetPresentationResults } from "@/features/presentations/services/presentation.api";
@@ -23,27 +21,29 @@ import { useOpenGenerateReport } from "@/features/reports/hooks/useOpenGenerateR
 import { presentationReportOrigin } from "@/features/reports/helpers/reportOrigin.helpers";
 import styles from "./PresentationResultsPage.module.scss";
 
-const PAGE_SIZE = 10;
-
-// Resultado da apresentação: números, pódio, o ranking (só com nota, sem detalhe) e todos os projetos que participaram com o detalhe.
+// Resultado da apresentação: números, a premiação (gestão monta e divulga) e todos os projetos que participaram com o detalhe.
+// Não existe posição nem pódio.
 // A gestão vê parcial (ao vivo) e exporta a planilha; o participante só chega aqui depois de encerrada.
 const PresentationResultsPage: React.FC = () => {
   const { presentation, canManage, canViewResults } = usePresentationOutlet();
   const isLive = presentation.status === "in_progress";
   const openGenerateReport = useOpenGenerateReport();
   const reportOrigin = presentationReportOrigin(presentation);
-  const [page, setPage] = useState(1);
-  const { data, isLoading, isError, isRefetching, refetch, isPlaceholderData } = useGetPresentationResults(presentation.id, {
+  // Só o resumo: os projetos vêm paginados em "Projetos que participaram".
+  const { data, isLoading, isError, isRefetching, refetch } = useGetPresentationResults(presentation.id, {
     enabled: canViewResults,
     live: canManage && isLive,
-    page,
-    limit: PAGE_SIZE,
+    page: 1,
+    limit: 1,
   });
+  const awardsOwner = { type: "presentation" as const, id: presentation.id };
+  const { data: awards } = useGetAwards(awardsOwner, canViewResults);
+  const awardsPublication = usePresentationAwardsPublication(presentation.id);
   const [isExporting, setIsExporting] = useState(false);
-  const { error } = useRequestToast();
+  const { error, success } = useRequestToast();
 
   if (!canViewResults) return <Navigate to={presentationPath(presentation.id)} replace />;
-  // Skeleton no formato da página (números, destaque com pódio e ranking) até o resultado chegar.
+  // Skeleton no formato da página (números, destaque e premiação) até o resultado chegar.
   if (isLoading) {
     return (
       <div className={styles.page} aria-busy="true">
@@ -75,11 +75,34 @@ const PresentationResultsPage: React.FC = () => {
   }
 
   const { average, submitted, total, gradedCount, ungradedCount, passedCount } = results.summary;
-  const podium = results.podium ?? [];
-  const projects = results.projects ?? [];
-  const leader = podium.find((item) => item.rank === 1);
-  const leaderTied = podium.filter((item) => item.rank === 1).length > 1;
+  const { unevaluatedCount } = results.summary;
+  const awardsPublished = !!awards?.published;
+  const hasWinners = !!awards?.items.some((award) => award.winners.length > 0);
   const percent = (value: number, of: number) => (of ? Math.round((value / of) * 100) : 0);
+
+  const toggleAwardsPublication = async () => {
+    try {
+      await awardsPublication.mutateAsync({ publish: !awardsPublished });
+      success(awardsPublished ? "A premiação voltou a ser só da gestão." : "Os participantes já veem os premiados.", awardsPublished ? "Divulgação retirada" : "Premiação divulgada");
+    } catch (e) {
+      error(e instanceof Error && e.message ? e.message : "Não foi possível alterar a divulgação da premiação.");
+    }
+  };
+
+  // Divulgar só com a apresentação encerrada e algum prêmio com projeto (o back valida de novo).
+  const awardsAction =
+    canManage && presentation.status === "finished" && (awardsPublished || hasWinners) ? (
+      <Button
+        size="sm"
+        variant={awardsPublished ? "ghost" : "filled"}
+        scheme={awardsPublished ? "neutral" : "primary"}
+        leftIcon={awardsPublished ? LuEyeOff : LuMegaphone}
+        loading={awardsPublication.isPending}
+        onClick={toggleAwardsPublication}
+      >
+        {awardsPublished ? "Retirar divulgação" : "Divulgar premiação"}
+      </Button>
+    ) : null;
 
   const exportXlsx = async () => {
     setIsExporting(true);
@@ -122,10 +145,10 @@ const PresentationResultsPage: React.FC = () => {
           />
         ) : (
           <PresentationStatCard
-            icon={LuTrophy}
-            value={leader ? formatResultGrade(leader.score) : "—"}
-            label="Maior nota"
-            hint={leader ? (leaderTied ? "Empate no 1º lugar" : leader.projectName) : "Nenhum projeto com nota"}
+            icon={LuCircleDashed}
+            value={unevaluatedCount}
+            label="Sem avaliação"
+            hint={unevaluatedCount ? "Nenhuma avaliação enviada" : "Todos os projetos foram avaliados"}
           />
         )}
       </div>
@@ -149,7 +172,7 @@ const PresentationResultsPage: React.FC = () => {
                 ? "As notas mudam conforme as avaliações chegam. O resultado final é gravado ao encerrar a apresentação."
                 : `Apresentação encerrada${results.finishedAt ? ` em ${formatDateBR(results.finishedAt)}` : ""}. ${
                     gradedCount === 0
-                      ? "As avaliações foram só de coleta de respostas: sem ranking. Os projetos estão em “Projetos que participaram”."
+                      ? "As avaliações foram só de coleta de respostas: sem nota. A premiação pode ser escolhida à mão."
                       : `Nota de cada projeto pela média das avaliações enviadas${results.weighted ? ", com os pesos por formulário" : ""}.`
                   }`}
             </p>
@@ -172,61 +195,15 @@ const PresentationResultsPage: React.FC = () => {
               </div>
             )}
           </div>
-          {/* Sempre presente: sem nota nenhuma, o pódio vago explica o porquê (o card não fica só com texto). */}
-          <div className={styles.podiumSlot}>
-            <ResultPodiumSlot
-              podium={podium}
-              gradedCount={gradedCount}
-              ungradedCount={ungradedCount}
-              isPartial={results.isPartial}
-            />
-          </div>
         </div>
       </CustomWrapper>
 
-      <CustomWrapper variant="outlined">
-        <ContentSection
-          title="Ranking dos projetos"
-          description="Classificação pela nota atribuída pelos avaliadores. Só entram os projetos com avaliação com nota."
-          groupIcon={LuListOrdered}
-          groupIconSize={20}
-          headerSmallContent={
-            gradedCount > 0 ? (
-              <span className={styles.countPill}>
-                <LuList size={14} aria-hidden="true" />
-                {gradedCount} {gradedCount === 1 ? "projeto" : "projetos"}
-              </span>
-            ) : undefined
-          }
-        >
-          {gradedCount === 0 || projects.length === 0 ? (
-            <EmptyStateFallback
-              size="small"
-              title="Nenhum projeto no ranking"
-              description={
-                results.isPartial
-                  ? "O ranking aparece quando chegar a primeira avaliação com nota. Os projetos estão logo abaixo."
-                  : "Nenhuma avaliação desta apresentação teve nota (só coleta de respostas). Os projetos estão logo abaixo."
-              }
-              illustrationSrc={images.state_images.illustrations.small_dashboard_alert}
-              illustrationAlt="Ilustração de resultado sem notas"
-              showCircularBackground
-              centered
-            />
-          ) : (
-            <>
-              <ProjectRanking projects={projects} maxGrade={results.maxGrade} busy={isPlaceholderData} />
-              <ListPager meta={data?.meta} page={page} onPageChange={setPage} disabled={isPlaceholderData} />
-              {ungradedCount > 0 && (
-                <span className={styles.note}>
-                  {ungradedCount} {ungradedCount === 1 ? "projeto ficou" : "projetos ficaram"} fora do ranking (sem
-                  avaliação com nota) — veja em "Projetos que participaram".
-                </span>
-              )}
-            </>
-          )}
-        </ContentSection>
-      </CustomWrapper>
+      <AwardsManageSection
+        owner={awardsOwner}
+        canManage={canManage}
+        headerAction={awardsAction}
+        lockedHint="A premiação está divulgada aos participantes. Retire a divulgação para editar."
+      />
 
       <ParticipatingProjectsSection presentationId={presentation.id} canManage={canManage} live={canManage && isLive} />
     </div>

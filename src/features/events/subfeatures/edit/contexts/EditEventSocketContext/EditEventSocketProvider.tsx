@@ -33,7 +33,7 @@ import { EditEventSocketProviderProps } from "./types";
 
 const EMPTY_PRESENCE = { onlineCount: 0, onlineMembers: [] as EventCompactMember[] };
 
-// Mudanças de avaliação que alteram a nota consolidada (ranking, nota do projeto, consolidação de um vínculo).
+// Mudanças de avaliação que alteram a nota consolidada (notas do evento, nota do projeto, consolidação de um vínculo).
 const CONSOLIDATION_AFFECTING_SUBTYPES: ReadonlySet<string> = new Set([
   "evaluation_submitted",
   "evaluation_reopened",
@@ -79,7 +79,7 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
     setIsPresenceReady(false);
 
     // Avaliações mudam em rajada (autosave de vários avaliadores): junta tudo numa atualização só. Autosave NÃO mexe na
-    // nota consolidada — só envio/reabertura/descarte/restauração refazem ranking e consolidação.
+    // nota consolidada — só envio/reabertura/descarte/restauração refazem notas e consolidação.
     let evaluationsTimer: ReturnType<typeof setTimeout> | null = null;
     let evaluationsAffectResults = false;
     const scheduleEvaluationsRefresh = (affectsResults: boolean) => {
@@ -185,10 +185,10 @@ export const EditEventSocketProvider: React.FC<EditEventSocketProviderProps> = (
           // Prontidão de publicação/agenda mudam com publish/unpublish/start — refaz a checagem.
           queryClient.invalidateQueries({ queryKey: eventPublishReadinessKey(eventId) });
           // Encerrar finaliza as avaliações abertas (`not_evaluated`) e congela o resultado (o servidor só emite
-          // `completed` depois de congelar): listas, ranking e consolidação são refeitos, com o debounce de sempre.
+          // `completed` depois de congelar): listas, notas e consolidação são refeitos, com o debounce de sempre.
           // Retirar o cancelamento apaga avaliações/resultados: idem.
           if (payload.subType === "closed" || payload.subType === "reopened") scheduleEvaluationsRefresh(true);
-          // Publicar/retirar os resultados muda o selo do ranking e libera/bloqueia descartar avaliações.
+          // Publicar/retirar os resultados muda o selo "Publicado" das notas e libera/bloqueia descartar avaliações.
           if (payload.subType === "results_published" || payload.subType === "results_unpublished") {
             scheduleEvaluationsRefresh(true);
           }

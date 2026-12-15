@@ -39,6 +39,8 @@ export interface EventEvaluationSettings {
   anonymous?: boolean;
   // "Avaliações públicas": notas individuais, comentários e avaliador (se não anônimo) visíveis ao público após publicar
   feedbackVisibleToPublic?: boolean;
+  // Nota de cada projeto visível ao público depois de publicar (padrão desligado; autores e gestão sempre veem).
+  showGradesToPublic?: boolean;
   // "assigned": avaliação de um FormAssignment só é liberada dentro da janela
   // da EventSession designada a ele. "free" (default): designação de sessão
   // é opcional/decorativa, avaliação liberada durante todo o EventPeriod.
@@ -51,7 +53,7 @@ export interface EventEvaluationSettings {
   outlierThresholdPoints?: number | null;
   // Depois que o evento termina, o avaliador vê a nota e a posição dos projetos que avaliou.
   resultsVisibleToEvaluators?: boolean;
-  /** Escala da nota final no ranking/resultados. null = automática (a comum dos formulários; diferentes ⇒ 0 a 10). */
+  /** Escala da nota final nos resultados. null = automática (a comum dos formulários; diferentes ⇒ 0 a 10). */
   resultMaxScore?: 10 | 100 | null;
   /** "Tempo por avaliação" (minutos): cronômetro na tela de avaliar. null/ausente = desligado. */
   evaluationTimerMinutes?: number | null;

@@ -16,18 +16,18 @@ export const projectDisplayName = (project: Pick<PresentationProjectResult, "nam
   project.name?.trim() || "Projeto sem nome";
 
 /**
- * Situação do projeto no resultado: `ranked` = tem nota (entra no ranking); `answered` = recebeu avaliação, mas nenhuma
+ * Situação do projeto no resultado: `graded` = tem nota; `answered` = recebeu avaliação, mas nenhuma
  * com nota (formulário só de coleta); `pending` = nenhuma avaliação enviada ainda; `no_show` = todas as avaliações foram
  * "não compareceu" (não apresentou).
  */
-export type ProjectResultState = "ranked" | "answered" | "pending" | "no_show";
+export type ProjectResultState = "graded" | "answered" | "pending" | "no_show";
 
 export const projectResultState = (
   project: Pick<PresentationProjectResult, "grade" | "submittedCount" | "noShow">,
 ): ProjectResultState =>
-  project.grade !== null ? "ranked" : project.submittedCount > 0 ? "answered" : project.noShow ? "no_show" : "pending";
+  project.grade !== null ? "graded" : project.submittedCount > 0 ? "answered" : project.noShow ? "no_show" : "pending";
 
-export const PROJECT_RESULT_STATE_LABEL: Record<Exclude<ProjectResultState, "ranked">, string> = {
+export const PROJECT_RESULT_STATE_LABEL: Record<Exclude<ProjectResultState, "graded">, string> = {
   answered: "Só respostas",
   pending: "Sem avaliação enviada",
   no_show: "Não apresentou",

@@ -31,12 +31,20 @@ const getDateRangeLabel = (startDate: string, endDate?: string | null) => {
   return `${formatDateCustom(startDate)} – ${formatDateCustom(endDate)}`;
 };
 
-type PrimaryAction = "enter" | "request" | null;
+type PrimaryAction = "collaborate" | "join" | "request" | null;
 
+const PRIMARY_ACTION_LABEL: Record<Exclude<PrimaryAction, null>, string> = {
+  collaborate: "Colaborar",
+  join: "Entrar no evento",
+  request: "Solicitar entrada",
+};
+
+// Membro colabora (vai para o evento). Quem está de fora só entra com inscrição aberta, evento não
+// terminado e vaga sobrando (`availableVacancies` nulo = sem limite); o back reforça a mesma regra.
 const getPrimaryAction = (item: FeaturedEventItem): PrimaryAction => {
-  if (item.isUserMember) return "enter";
-  if (!item.isOpenForRegistration || !item.availableVacancies) return null;
-  return item.allowsDirectJoin ? "enter" : "request";
+  if (item.isUserMember) return "collaborate";
+  if (!item.isOpenForRegistration || isEventFinished(item.status) || item.availableVacancies === 0) return null;
+  return item.allowsDirectJoin ? "join" : "request";
 };
 
 const MainFeaturedSliderCard = ({
@@ -177,17 +185,12 @@ const MainFeaturedSliderCard = ({
               size="sm"
               radius="pill"
               onClick={() =>
-                // "enter" cobre 2 casos: já é membro (só navega, onEnter) ou
-                // allowsDirectJoin (precisa de fato entrar — mesma mutation
-                // de "request", o backend decide se entra na hora ou cria
-                // solicitação; só o texto do botão já deixou isso claro).
-                item.isUserMember ? onEnter?.(item) : onRequestJoin?.(item)
+                // "join" e "request" usam a mesma mutation: o back decide se entra na hora ou cria solicitação.
+                primaryAction === "collaborate" ? onEnter?.(item) : onRequestJoin?.(item)
               }
               className={styles.ctaButton}
             >
-              {primaryAction === "enter"
-                ? "Entrar no evento"
-                : "Solicitar entrada"}
+              {PRIMARY_ACTION_LABEL[primaryAction]}
             </Button>
           )}
           <ButtonLink

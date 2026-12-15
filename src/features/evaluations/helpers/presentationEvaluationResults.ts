@@ -85,9 +85,6 @@ export const toPresentationProjectResult = (
 ): (EvaluatorProjectResult & { passed: boolean | null }) | null => {
   const project = results.projects.find((p) => p.projectId === projectId);
   if (!project) return null;
-  const tied =
-    project.position !== null &&
-    results.projects.filter((p) => p.position === project.position).length > 1;
 
   return {
     projectId,
@@ -99,9 +96,6 @@ export const toPresentationProjectResult = (
     displayScore: project.grade,
     displayMaxScore: results.maxGrade,
     evaluationsCount: project.submittedCount,
-    rank: project.position,
-    tied,
-    rankedCount: results.projects.filter((p) => p.position !== null).length,
     computedAt: null,
     perFormScores: project.forms
       .filter((form) => form.grade !== null)

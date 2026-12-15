@@ -3,7 +3,8 @@ export interface TagBatchInputProps {
   staged: string[];
   onAddStaged: (name: string) => void;
   onRemoveStaged: (idx: number) => void;
-  onCommit: () => void;
+  // Sem onCommit, a lista é o próprio valor (sem botão de confirmar o lote).
+  onCommit?: () => void;
   commitLabel?: string;
   placeholder?: string;
   maxTagLength?: number;

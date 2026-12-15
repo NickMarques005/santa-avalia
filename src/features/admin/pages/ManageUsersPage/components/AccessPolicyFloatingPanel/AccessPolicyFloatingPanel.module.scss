@@ -1,0 +1,31 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.sectionTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.sectionText {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #666;
+}
+
+// Duas linhas do .sectionText (0.8125rem × 1.45 ≈ 19px cada) enquanto o domínio padrão carrega.
+.textSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 3px 0;
+}

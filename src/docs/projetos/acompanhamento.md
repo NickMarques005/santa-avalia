@@ -22,6 +22,6 @@ Entre os publicados, o andamento é:
 | **Incompleto** | Evento encerrado com apenas parte das avaliações concluídas |
 | **Não avaliado** | Evento encerrado sem nenhuma avaliação concluída |
 
-## Notas e rankings
+## Notas
 
-Para notas, rankings e análises, gere um [Relatório de Projeto](/documentacao/relatorios/projetos).
+Para notas e análises, gere um [Relatório de Projeto](/documentacao/relatorios/projetos).

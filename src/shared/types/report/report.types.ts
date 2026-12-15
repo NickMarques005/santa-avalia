@@ -48,8 +48,8 @@ export interface ReportTypeDefinition {
   titleLabel: string;
   subtitle: string;
   requiredFilter: "eventId" | "presentationId" | "projectId" | "evaluationId";
-  // Tipos com ranking de vários projetos: aceitam disciplina e agrupamento.
-  hasRanking: boolean;
+  // Tipos com a lista de vários projetos: aceitam filtro por disciplina e agrupamento.
+  hasProjectList: boolean;
   blocks: ReportBlockDefinition[];
 }
 
@@ -97,7 +97,7 @@ export interface ReportItem {
   status: ReportStatus;
   description?: string;
   blocks?: string[];
-  blockParams?: Record<string, number>; // ex: { top_n_highlight: 5 }
+  blockParams?: Record<string, number>; // parâmetro numérico por bloco (nenhum bloco usa hoje)
   groupBy?: GroupByType;
   filters?: ReportFilters;
   // resolvido no momento da geração (override > default do evento > nenhum), congelado no documento

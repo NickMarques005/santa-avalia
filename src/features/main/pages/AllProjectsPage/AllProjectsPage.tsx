@@ -42,7 +42,7 @@ const AllProjectsPage: React.FC = () => {
   const projects = data?.data ?? [];
   const total = data?.total;
 
-  // Ordenação realmente aplicada (link antigo com ?sort=gradeDesc cai em dateDesc na lista geral): o select a mostra.
+  // Ordenação realmente aplicada (`meta.sort`): o select a mostra.
   const appliedSort = (data?.meta?.sort as ProjectSortType | undefined) ?? sortBy;
 
   const { currentPage, totalPages, handlePageChange } = useAllProjectsPagination(total);

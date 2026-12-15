@@ -9,6 +9,7 @@ export const publicProjectKeys = {
   list: (params: object, viewer: PublicViewer) => [...root, "list", params, viewer] as const,
   ofEvent: (eventSlug: string, params: object, viewer: PublicViewer) =>
     [...root, "event", eventSlug, params, viewer] as const,
-  ranking: (params: object, viewer: PublicViewer) => [...root, "ranking", params, viewer] as const,
+  awards: (viewer: PublicViewer) => [...root, "awards", viewer] as const,
+  eventAwards: (eventSlug: string, viewer: PublicViewer) => [...root, "event", eventSlug, "awards", viewer] as const,
   detail: (slug: string, viewer: PublicViewer) => [...root, "detail", slug, viewer] as const,
 };

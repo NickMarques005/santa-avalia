@@ -107,7 +107,7 @@ export function useProjectPublicationActions({
       {
         title: "Retirar projeto do evento?",
         description:
-          "O projeto volta a rascunho mesmo com avaliações iniciadas. As avaliações enviadas continuam contando no ranking e nos relatórios (até o projeto ser arquivado), as em andamento ficam bloqueadas e as ainda não iniciadas são descartadas. Republicar devolve tudo ao avaliador. Fica registrado no histórico do evento.",
+          "O projeto volta a rascunho mesmo com avaliações iniciadas. As avaliações enviadas continuam contando na nota e nos relatórios (até o projeto ser arquivado), as em andamento ficam bloqueadas e as ainda não iniciadas são descartadas. Republicar devolve tudo ao avaliador. Fica registrado no histórico do evento.",
         confirmText: "Retirar do evento",
         cancelText: "Cancelar",
         danger: true,

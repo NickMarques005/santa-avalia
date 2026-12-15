@@ -9,5 +9,7 @@ export interface GoogleFormExportResult {
   editUri?: string;
   responderUri?: string;
   warnings?: string[];
+  /** Banner do app (URL pública) pra baixar e pôr como cabeçalho — a API não permite. */
+  bannerUrl?: string;
   error?: string;
 }

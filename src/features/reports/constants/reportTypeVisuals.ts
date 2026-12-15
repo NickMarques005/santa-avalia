@@ -3,7 +3,7 @@ import {
   FaClipboardList,
   FaFolderOpen,
   FaCalendarDays,
-  FaRankingStar,
+  FaScaleBalanced,
   FaPersonChalkboard,
 } from "react-icons/fa6";
 import images from "@/shared/utils/ui/images/images";
@@ -13,15 +13,15 @@ export const REPORT_TYPE_DESCRIPTIONS: Record<ReportType, string> = {
   evaluation: "Relatório individual das avaliações realizadas.",
   project: "Relatório consolidado por projeto.",
   event: "Visão geral do evento, participação e resultados.",
-  comparative: "Ranking e comparação entre os projetos.",
-  presentation: "Ranking, notas por formulário e participação da apresentação.",
+  comparative: "Notas e comparação entre os projetos, com a premiação.",
+  presentation: "Notas, premiação, notas por formulário e participação da apresentação.",
 };
 
 export const REPORT_TYPE_FILLED_ICON: Record<ReportType, IconType> = {
   evaluation: FaClipboardList,
   project: FaFolderOpen,
   event: FaCalendarDays,
-  comparative: FaRankingStar,
+  comparative: FaScaleBalanced,
   presentation: FaPersonChalkboard,
 };
 
@@ -41,7 +41,7 @@ export const REPORT_TYPE_MANDATORY_CONTENT: Record<ReportType, string> = {
   evaluation: "Projeto e avaliador, nota total e status da avaliação",
   project: "Projeto e membros, nota final consolidada e método de agregação",
   event: "Resumo executivo: projetos, avaliações concluídas e participação",
-  comparative: "Tabela ranqueada com nota final, desvio padrão e nº de avaliações",
+  comparative: "Tabela de notas dos projetos com nota final, desvio padrão e nº de avaliações",
   presentation: "Resumo: escala, nota de corte, projetos, avaliações enviadas e nota média",
 };
 
@@ -84,7 +84,7 @@ export const REPORT_TYPE_ORIGIN: Record<ReportType, ReportOriginConfig> = {
     kind: "discipline",
     label: "Disciplina",
     placeholder: "Todas as disciplinas",
-    description: "Opcional — restrinja o ranking a uma única disciplina.",
+    description: "Opcional — restrinja a comparação a uma única disciplina.",
     required: false,
   },
   presentation: {

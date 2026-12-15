@@ -30,6 +30,6 @@ A organização pode promover membros a organizador e remover essa marca. O últ
 Duas opções das configurações de avaliação controlam isso:
 
 - **Avaliações anônimas** — esconde a identidade dos avaliadores nos resultados.
-- **Resultado visível aos avaliadores** — com o evento encerrado, cada avaliador vê a nota e a posição dos projetos que ele avaliou, nunca as notas dos outros.
+- **Resultado visível aos avaliadores** — com o evento encerrado, cada avaliador vê a nota dos projetos que ele avaliou, nunca as notas dos outros.
 
 Veja [Configurações do Evento](/documentacao/eventos/configuracoes).

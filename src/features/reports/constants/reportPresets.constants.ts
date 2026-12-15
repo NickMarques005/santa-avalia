@@ -1,4 +1,4 @@
-import { LuCalendarDays, LuClipboardCheck, LuFolderOpen, LuPresentation, LuSheet, LuTable, LuTrophy } from "react-icons/lu";
+import { LuCalendarDays, LuClipboardCheck, LuFolderOpen, LuPresentation, LuSheet, LuTable, LuAward } from "react-icons/lu";
 import type { ReportContext } from "@/shared/types/report/report.types";
 import type { ReportPreset } from "@/features/reports/types/reportPreset.types";
 
@@ -8,20 +8,20 @@ export const BUILTIN_REPORT_PRESETS: ReportPreset[] = [
   {
     id: "event-executive-summary",
     title: "Resumo executivo",
-    description: "Visão geral do evento com ranking e distribuição das notas.",
+    description: "Visão geral do evento com notas, premiação e distribuição das notas.",
     type: "event",
     format: "pdf",
-    blocks: ["project_ranking", "score_distribution_chart", "unevaluated_projects", "attention_flag"],
+    blocks: ["project_grades", "awards", "score_distribution_chart", "unevaluated_projects", "attention_flag"],
     icon: LuCalendarDays,
   },
   {
-    id: "final-ranking",
-    title: "Ranking final",
-    description: "Classificação dos projetos com destaque para os melhores.",
+    id: "final-results",
+    title: "Resultado final",
+    description: "Premiação, comparação por critério e projetos que pedem atenção.",
     type: "comparative",
     format: "pdf",
-    blocks: ["top_n_highlight", "attention_flag", "scatter_chart"],
-    icon: LuTrophy,
+    blocks: ["awards", "criteria_comparison", "attention_flag", "scatter_chart"],
+    icon: LuAward,
   },
   {
     id: "evaluator-participation",
@@ -44,20 +44,20 @@ export const BUILTIN_REPORT_PRESETS: ReportPreset[] = [
   {
     id: "raw-data",
     title: "Dados para análise",
-    description: "Ranking e alertas de atenção em CSV, para tratar em outra ferramenta.",
-    type: "comparative",
+    description: "Notas dos projetos e alertas de atenção em CSV, para tratar em outra ferramenta.",
+    type: "event",
     format: "csv",
-    blocks: ["top_n_highlight", "attention_flag"],
+    blocks: ["project_grades", "attention_flag"],
     icon: LuTable,
   },
   {
     id: "presentation-results",
     title: "Resultado da apresentação",
-    description: "Ranking com situação, notas por formulário e quem ficou abaixo do corte.",
+    description: "Notas com situação, premiação, notas por formulário e quem ficou abaixo do corte.",
     context: "presentation",
     type: "presentation",
     format: "pdf",
-    blocks: ["project_ranking", "form_grades", "score_distribution_chart", "attention_flag"],
+    blocks: ["project_grades", "awards", "form_grades", "score_distribution_chart", "attention_flag"],
     icon: LuPresentation,
   },
   {
@@ -67,7 +67,7 @@ export const BUILTIN_REPORT_PRESETS: ReportPreset[] = [
     context: "presentation",
     type: "presentation",
     format: "xlsx",
-    blocks: ["project_ranking", "form_grades", "evaluations_list", "evaluator_participation"],
+    blocks: ["project_grades", "form_grades", "evaluations_list", "evaluator_participation"],
     icon: LuSheet,
   },
 ];

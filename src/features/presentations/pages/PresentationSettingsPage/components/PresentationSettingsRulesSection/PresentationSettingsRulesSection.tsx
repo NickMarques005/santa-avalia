@@ -93,7 +93,7 @@ const PresentationSettingsRulesSection: React.FC<PresentationSettingsRulesSectio
           label="Nota máxima"
           description={
             isDraft
-              ? "Escala da nota final, do ranking e da nota de corte (ex.: 10 ou 100)."
+              ? "Escala da nota final e da nota de corte (ex.: 10 ou 100)."
               : "Definida antes de iniciar — não muda com a apresentação em andamento."
           }
           control={

@@ -17,7 +17,7 @@ import { useGetPostEventProjects } from "@/features/events/subfeatures/live/serv
 import type { PostEventProjectCoverage, PostEventProjectSort } from "@/features/events/types/event.postEvent.types";
 import { COVERAGE_DISPLAY, FLAG_DISPLAY, formatScore } from "../../helpers/postEventDisplay.helper";
 import PostEventPill from "../PostEventPill";
-import ProjectCoverAvatar from "@/shared/components/display/ranking/ProjectCoverAvatar";
+import ProjectCoverAvatar from "@/shared/components/display/project/ProjectCoverAvatar";
 import styles from "./PostEventProjectsSection.module.scss";
 
 interface PostEventProjectsSectionProps {
@@ -29,32 +29,20 @@ interface PostEventProjectsSectionProps {
 const PAGE_SIZE = 10;
 
 const SCORE_SORT_OPTIONS: { label: string; value: PostEventProjectSort }[] = [
-  { label: "Maiores notas (1º → último)", value: "rank" },
-  { label: "Menores notas (último → 1º)", value: "rankDesc" },
+  { label: "Maior nota", value: "gradeDesc" },
+  { label: "Menor nota", value: "gradeAsc" },
 ];
 const NAME_SORT_OPTIONS: { label: string; value: PostEventProjectSort }[] = [
   { label: "Nome: A → Z", value: "nameAsc" },
   { label: "Nome: Z → A", value: "nameDesc" },
 ];
 
-// Pódio (1º ouro, 2º prata, 3º bronze) vira medalha circular; do 4º em diante, só o número.
-const RankBadge: React.FC<{ rank: number | null; tied: boolean }> = ({ rank, tied }) => {
-  if (rank == null) return <span className={styles.rankEmpty}>—</span>;
-  const label = tied ? `${rank}º lugar (empate)` : `${rank}º lugar`;
-  return (
-    <span className={clsx(styles.rankBadge, rank <= 3 && styles.rankMedal, rank <= 3 && styles[`rank${rank}`])} title={label} aria-label={label}>
-      {rank}
-      {tied && <span className={styles.rankTie} aria-hidden="true">=</span>}
-    </span>
-  );
-};
-
 const PostEventProjectsSection: React.FC<PostEventProjectsSectionProps> = ({ eventId, onOpenProject }) => {
   const { isMobileLargeDown } = useResponsive();
   const filterSheet = useSimpleToggle(false);
   const { search, debouncedSearch, onSearchChange } = useSearchInput({ debounceMs: 300 });
   const [coverage, setCoverage] = useState<PostEventProjectCoverage | undefined>();
-  const [sort, setSort] = useState<PostEventProjectSort>("rank");
+  const [sort, setSort] = useState<PostEventProjectSort>("nameAsc");
   const [page, setPage] = useState(1);
 
   const query = { search: debouncedSearch.trim() || undefined, coverage, sort, page, pageSize: PAGE_SIZE };
@@ -84,7 +72,6 @@ const PostEventProjectsSection: React.FC<PostEventProjectsSectionProps> = ({ eve
         <table className={styles.table}>
           <thead>
             <tr>
-              <th className={styles.rankCol} aria-label="Colocação" />
               <th>Projeto</th>
               <th>Avaliações feitas</th>
               <th>Status</th>
@@ -102,9 +89,6 @@ const PostEventProjectsSection: React.FC<PostEventProjectsSectionProps> = ({ eve
                   className={clsx(onOpenProject && styles.clickable)}
                   onClick={onOpenProject ? () => onOpenProject(row.projectId) : undefined}
                 >
-                  <td className={styles.rankCol}>
-                    <RankBadge rank={row.rank} tied={row.tied} />
-                  </td>
                   <td>
                     <span className={styles.project}>
                       <ProjectCoverAvatar image={row.projectImage} size="sm" />
@@ -131,7 +115,7 @@ const PostEventProjectsSection: React.FC<PostEventProjectsSectionProps> = ({ eve
                         </span>
                       </span>
                     ) : data.canViewResults ? (
-                      <span className={styles.noScore} title="Nenhuma avaliação com nota foi concluída: o projeto fica fora do ranking.">
+                      <span className={styles.noScore} title="Nenhuma avaliação com nota foi concluída: o projeto fica sem nota.">
                         Sem nota
                       </span>
                     ) : (
@@ -233,10 +217,10 @@ const PostEventProjectsSection: React.FC<PostEventProjectsSectionProps> = ({ eve
               onClose={filterSheet.close}
               onReset={() => {
                 setCoverage(undefined);
-                setSort("rank");
+                setSort("nameAsc");
                 setPage(1);
               }}
-              resetDisabled={!coverage && sort === "rank"}
+              resetDisabled={!coverage && sort === "nameAsc"}
             >
               <FilterSheetSection title="Status">
                 <FilterSheetSelect<PostEventProjectCoverage>

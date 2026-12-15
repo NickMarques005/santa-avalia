@@ -1,4 +1,5 @@
 .wrapper {
+    isolation: isolate;
     position: relative;
     display: flex;
     height: 100%;

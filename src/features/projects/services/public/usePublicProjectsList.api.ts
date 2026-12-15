@@ -21,7 +21,7 @@ export interface UsePublicProjectsListParams {
   eventSlugs?: readonly string[];
   /** Id da disciplina: só projetos que a têm (em eventos que exibem as disciplinas). */
   disciplineId?: string;
-  /** `gradeDesc/gradeAsc` hoje caem em `dateDesc` no backend (`meta.sort` diz o que foi aplicado). */
+  /** `meta.sort` diz o que foi aplicado. */
   sort?: ProjectSortType;
   enabled?: boolean;
 }

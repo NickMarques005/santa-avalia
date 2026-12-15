@@ -18,6 +18,7 @@ import type { EventLiveData } from "@/features/events/types/event.live.types";
 import { useConfirmAction } from "@/shared/hooks/confirmation/useConfirmAction";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { resultsToastService } from "@/resources/toast/resultsToastService";
+import { useGetAwards } from "@/features/awards/services/awards.api";
 
 const getErrorMessage = (err: unknown, fallback: string) => (err instanceof Error && err.message ? err.message : fallback);
 
@@ -39,10 +40,18 @@ export function usePostEventPublication(event: EventLiveData, result: PostEventR
   const publishedAt = event.resultsPublishedAt ?? lifecycle?.resultsPublishedAt ?? null;
   const isPublished = !!publishedAt;
 
-  const digest = useMemo(
-    () => (result ? { rankedCount: result.rankedCount, unrankedCount: result.totalProjects - result.rankedCount } : null),
-    [result],
-  );
+  const { data: awards } = useGetAwards({ type: "event", id }, canManage);
+
+  const digest = useMemo(() => {
+    if (!result) return null;
+    const awardedCount = awards?.items.filter((award) => award.winners.length > 0).length ?? 0;
+    return {
+      gradedCount: result.gradedCount,
+      ungradedCount: result.totalProjects - result.gradedCount,
+      awardedCount,
+      emptyAwardCount: (awards?.items.length ?? 0) - awardedCount,
+    };
+  }, [result, awards]);
 
   const blockedReason = useMemo(
     () => (canManage ? getPublishResultsBlock({ lifecycle, digest }) : null),
@@ -91,6 +100,7 @@ export function usePostEventPublication(event: EventLiveData, result: PostEventR
     resultsToastService.preloadPublished();
     const notes = buildPublishNotes({
       digest,
+      showGradesToPublic: event.settings?.evaluation?.showGradesToPublic === true,
       feedbackVisibleToPublic: event.settings?.evaluation?.feedbackVisibleToPublic === true,
       anonymousEvaluators: event.settings?.evaluation?.anonymous === true,
     });
@@ -115,7 +125,7 @@ export function usePostEventPublication(event: EventLiveData, result: PostEventR
     void confirmAndRun(runUnpublish, {
       title: "Retirar a publicação dos resultados?",
       description:
-        "A nota média, o ranking e as avaliações deixam de aparecer na página pública do evento. Quem já recebeu o aviso o mantém. Você pode publicar de novo quando quiser, e descartar ou restaurar avaliações volta a ser permitido.",
+        "A premiação, as notas e as avaliações deixam de aparecer na página pública do evento. Quem já recebeu o aviso o mantém. Você pode publicar de novo quando quiser, e descartar ou restaurar avaliações volta a ser permitido.",
       confirmText: "Retirar publicação",
       cancelText: "Cancelar",
       icon: TbEyeOff,

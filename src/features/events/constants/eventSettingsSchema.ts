@@ -67,6 +67,7 @@ export const eventNotificationSettingsSchema = z.object({
 export const eventEvaluationSettingsSchema = z.object({
   anonymous: z.boolean().optional(),
   feedbackVisibleToPublic: z.boolean().optional(),
+  showGradesToPublic: z.boolean().optional(),
   sessionMode: z.enum(["assigned", "free"]).optional(),
   consolidationMethod: z.enum(["simpleMean", "weightedMean"]).optional(),
   outlierThresholdPoints: z.number().positive().nullable().optional(),

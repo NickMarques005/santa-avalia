@@ -4,7 +4,7 @@ import PageSectionCard from "@/shared/components/composition/section/PageSection
 import type { PostEventParticipation } from "@/features/events/types/event.postEvent.types";
 import { PARTICIPATION_STATUS, formatScore } from "../../helpers/postEventDisplay.helper";
 import PostEventPill from "../PostEventPill";
-import ProjectCoverAvatar from "@/shared/components/display/ranking/ProjectCoverAvatar";
+import ProjectCoverAvatar from "@/shared/components/display/project/ProjectCoverAvatar";
 import styles from "./PostEventParticipationSection.module.scss";
 
 interface PostEventParticipationSectionProps {

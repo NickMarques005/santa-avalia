@@ -1,4 +1,5 @@
 import type { PublicDisciplineItem } from "@/features/events/types/event.public.types";
+import type { AwardIcon } from "@/features/awards/types/award.types";
 
 // Contrato da API pública de projetos (`GET /api/public/projects/**` e `.../events/:slug/projects`).
 // Fonte única dos tipos públicos de projeto (os tipos de mock antigos foram removidos).
@@ -85,41 +86,45 @@ export interface PublicProjectDetails extends PublicProjectItem {
   /** `[]` quando não há o que o visitante possa ver — o motivo vem em `evaluationsAccess.state`. */
   evaluations: PublicProjectEvaluation[];
   evaluationsAccess: PublicEvaluationsAccess;
+  /** Premiações do projeto no evento (resultados publicados); vazio sem nenhuma. */
+  awards: { id: string; name: string; icon: AwardIcon }[];
 }
 
-/** Posição do ranking (empate divide a posição: 1, 1, 3) — a lista vem `[]` até algum evento publicar os resultados. */
-export interface PublicProjectRankingItem {
-  rank: number;
+/** Projeto premiado como o público vê (sem nota). */
+export interface PublicAwardProject {
   id: string;
   slug: string;
   name: string;
   avatarUrl: string | null;
-  avgGrade: number | null;
-  evaluationsCount: number | null;
-  /** Escala do `avgGrade`. */
-  maxScore: number | null;
   /** Disciplinas do projeto; vazio com disciplinas ocultas no evento. */
   disciplines: { id: string; name: string }[];
 }
 
-export interface PublicProjectRankingEvent {
+export interface PublicAward {
+  id: string;
+  name: string;
+  description: string | null;
+  icon: AwardIcon;
+  projects: PublicAwardProject[];
+}
+
+export interface PublicAwardsEvent {
   slug: string;
   name: string;
   avatarUrl: string | null;
-  projectsCount: number;
-  /** 0 quando o evento oculta as disciplinas. */
-  disciplinesCount: number;
-  /** ISO — o evento sai do Top 10 três meses depois desta data. */
+  /** Projetos públicos premiados (distintos). */
+  awardedCount: number;
+  /** ISO — o evento sai da vitrine de premiados três meses depois desta data. */
   publishedAt: string;
 }
 
-/** Um item de `data` em `GET /public/projects/ranking`: o top N de um evento. */
-export interface PublicProjectEventRanking {
-  event: PublicProjectRankingEvent;
-  items: PublicProjectRankingItem[];
+/** Um item de `data` em `GET /public/projects/awards`: os premiados de um evento. */
+export interface PublicEventAwards {
+  event: PublicAwardsEvent;
+  awards: PublicAward[];
 }
 
-/** Extras do `meta` das listas de projeto: a ordenação realmente aplicada (`gradeDesc/gradeAsc` hoje caem em `dateDesc`). */
+/** Extras do `meta` das listas de projeto: a ordenação realmente aplicada (ordenação desconhecida cai em `dateDesc`). */
 export interface PublicProjectListMeta {
   sort: string;
   /** Disciplina do filtro `discipline`; `null` se o id não existir, ausente sem filtro. */

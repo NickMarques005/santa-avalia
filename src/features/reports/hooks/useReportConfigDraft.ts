@@ -10,7 +10,6 @@ import type {
   ReportType,
 } from "@/shared/types/report/report.types";
 
-const TOP_N_BLOCK_ID = "top_n_highlight";
 const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{6}$/;
 
 // Pedaço da configuração que independe de evento/origem — o que um template guarda e o que o
@@ -27,7 +26,6 @@ export interface ReportConfigInitial {
   format?: ReportFormatType;
   // Ausente = todas as peças; `[]` = só o conteúdo mandatório.
   blocks?: string[];
-  topN?: number;
   groupBy?: GroupByType;
   appearance?: ReportAppearance | null;
 }
@@ -49,17 +47,14 @@ export function useReportConfigDraft({ context, initial = {}, lockedType }: UseR
   const [format, setFormat] = useState<ReportFormatType>(initial.format ?? "pdf");
   // Peças vêm todas ligadas por padrão: `null` = todas as do catálogo, que chega pela API.
   const [selectedBlocks, setSelectedBlocks] = useState<string[] | null>(initial.blocks ?? null);
-  const [topNChoice, setTopNState] = useState<number | null>(initial.topN ?? null);
   const [groupBy, setGroupByState] = useState<GroupByType>(initial.groupBy ?? null);
   // Só o que o usuário sobrescreveu — o resto herda do evento.
   const [appearanceOverride, setAppearanceOverride] = useState<ReportAppearance>(initial.appearance ?? {});
 
   const definition = useReportTypeDefinition(context, type);
   const blocks = useMemo(() => definition?.blocks ?? [], [definition]);
-  const topNParam = blocks.find((block) => block.id === TOP_N_BLOCK_ID)?.param;
-  const topN = topNChoice ?? topNParam?.default ?? 5;
-  // Só tipos com ranking de vários projetos agrupam (o backend recusa nos outros).
-  const canGroupBy = definition?.hasRanking ?? false;
+  // Só tipos com a lista de vários projetos agrupam (o backend recusa nos outros).
+  const canGroupBy = definition?.hasProjectList ?? false;
   const effectiveGroupBy: GroupByType = canGroupBy ? groupBy : null;
 
   // Blocos de gráfico não existem em CSV — ficam desabilitados.
@@ -107,14 +102,6 @@ export function useReportConfigDraft({ context, initial = {}, lockedType }: UseR
     });
   }, [areAllBlocksSelected, availableBlocks, blocks]);
 
-  const setTopN = useCallback(
-    (value: number) => {
-      if (Number.isNaN(value)) return;
-      setTopNState(Math.min(topNParam?.max ?? 20, Math.max(topNParam?.min ?? 1, Math.round(value))));
-    },
-    [topNParam],
-  );
-
   const setGroupBy = useCallback((next: GroupByType) => setGroupByState(next), []);
 
   const updateAppearance = useCallback((patch: ReportAppearance) => {
@@ -129,8 +116,6 @@ export function useReportConfigDraft({ context, initial = {}, lockedType }: UseR
       appearanceOverride.showLogo === false ||
       appearanceOverride.tableTheme,
   );
-
-  const isTopNActive = selectedBlockIds.includes(TOP_N_BLOCK_ID);
 
   const config = useMemo<ReportConfig>(() => {
     const appearance: ReportAppearance = {};
@@ -148,12 +133,11 @@ export function useReportConfigDraft({ context, initial = {}, lockedType }: UseR
       type,
       format,
       blocks: selectedBlockIds,
-      ...(isTopNActive && { blockParams: { [TOP_N_BLOCK_ID]: topN } }),
       ...(effectiveGroupBy && { groupBy: effectiveGroupBy }),
       // CSV é dado bruto: aparência não se aplica.
       ...(format !== "csv" && Object.keys(appearance).length > 0 && { appearance }),
     };
-  }, [context, type, format, selectedBlockIds, isTopNActive, topN, effectiveGroupBy, appearanceOverride]);
+  }, [context, type, format, selectedBlockIds, effectiveGroupBy, appearanceOverride]);
 
   return {
     context,
@@ -170,8 +154,6 @@ export function useReportConfigDraft({ context, initial = {}, lockedType }: UseR
     toggleBlock,
     toggleAllBlocks,
     areAllBlocksSelected,
-    topN,
-    setTopN,
     groupBy: effectiveGroupBy,
     setGroupBy,
     canGroupBy,

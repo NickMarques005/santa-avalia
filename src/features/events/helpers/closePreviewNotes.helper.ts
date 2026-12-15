@@ -10,13 +10,13 @@ export const buildClosePreviewNotes = (preview: EventClosePreview): string[] => 
 
   if (projects.total === 0) {
     notes.push("O evento não tem projetos publicados — não haverá resultados.");
-  } else if (!preview.rankingExpected) {
-    notes.push("Nenhuma avaliação com nota até agora: o evento será encerrado sem ranking.");
+  } else if (!preview.gradesExpected) {
+    notes.push("Nenhuma avaliação com nota até agora: o evento será encerrado sem notas (a premiação ainda pode ser escolhida à mão).");
   } else if (projects.withoutGrade > 0) {
     notes.push(
       projects.withoutGrade === 1
-        ? "1 projeto não tem nenhuma avaliação com nota — fica sem nota e fora do ranking."
-        : `${projects.withoutGrade} projetos não têm nenhuma avaliação com nota — ficam sem nota e fora do ranking.`,
+        ? "1 projeto não tem nenhuma avaliação com nota — fica sem nota."
+        : `${projects.withoutGrade} projetos não têm nenhuma avaliação com nota — ficam sem nota.`,
     );
   }
 

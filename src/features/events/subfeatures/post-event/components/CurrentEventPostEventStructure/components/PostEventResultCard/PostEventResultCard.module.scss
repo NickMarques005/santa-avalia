@@ -1,4 +1,3 @@
-// Container: o layout responde à largura do card (2 colunas no desktop, 1 no tablet, celular…), não à da tela.
 .card {
   container: post-event-result / inline-size;
   display: flex;
@@ -44,8 +43,6 @@
   flex: 1;
 }
 
-// Coluna do texto: a ilustração é o espaço flexível do topo e empurra título, descrição e ações
-// para o rodapé do card (alinhados com a base do pódio).
 .text {
   display: flex;
   flex-direction: column;
@@ -84,6 +81,40 @@
   opacity: 0.85;
 }
 
+// Prévia da tela de resultados, à direita do texto.
+.previewArea {
+  // Recorte circular do canto inferior esquerdo (card estreito) e o tamanho da ilustração que mora nele.
+  --notch-radius: 120px;
+  --notch-illustration: 104px;
+
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 340px;
+  min-height: 180px;
+}
+
+.preview {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  border: 1px solid #f0edee;
+  background: #faf8f8;
+  overflow: hidden;
+}
+
+.previewIllustration {
+  display: none;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--notch-illustration);
+  height: var(--notch-illustration);
+  object-fit: contain;
+  object-position: left bottom;
+  opacity: 0.85;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -91,15 +122,8 @@
   margin-top: 0.5rem;
 }
 
-// Pódio à direita, separado do texto por uma linha.
-.podiumSlot {
-  display: flex;
-  padding-left: 1.5rem;
-  border-left: 1px solid #f0edee;
-}
-
-// Card estreito: texto em cima, pódio embaixo ocupando a largura. Sem altura de referência, os degraus
-// voltam às alturas mínimas e a ilustração fica com a altura mínima dela.
+// Card estreito (laptop, tablet, celular): a prévia sobe e ocupa a altura livre do card; a ilustração
+// desce para o recorte circular no canto inferior esquerdo dela; o texto fica no rodapé.
 @container post-event-result (max-width: 640px) {
   .split {
     flex-direction: column;
@@ -107,29 +131,29 @@
   }
 
   .text {
+    flex: none;
     max-width: none;
   }
 
   .illustration {
-    flex: none;
-    height: 96px;
+    display: none;
   }
 
-  .podiumSlot {
-    --podium-step-width: clamp(68px, 26cqi, 112px);
-    justify-content: center;
-    padding: 0.75rem 0 0;
-    border-left: none;
-    border-top: 1px solid #f0edee;
+  .previewArea {
+    order: -1;
+    flex: 1 1 auto;
+    max-width: none;
+    min-height: 200px;
   }
-}
 
-// Bem estreito (celular): avatar e nota um pouco menores
-@container post-event-result (max-width: 360px) {
-  .podiumSlot {
-    --podium-lead-avatar: 34px;
-    --podium-score-size: 0.85rem;
-    --podium-lead-score-size: 0.95rem;
+  .preview {
+    $notch: radial-gradient(circle at 6% 96%, transparent var(--notch-radius), #000 calc(var(--notch-radius) + 0.5px));
+    -webkit-mask: $notch;
+    mask: $notch;
+  }
+
+  .previewIllustration {
+    display: block;
   }
 }
 

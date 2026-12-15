@@ -112,5 +112,5 @@ export const COVERAGE_DISPLAY: Record<PostEventProjectCoverage, { label: string;
 export const FLAG_DISPLAY: Record<PostEventProjectFlag, { label: string; title: string; tone: PostEventTone }> = {
   revised: { label: "Revisada", title: "A nota mudou depois do encerramento.", tone: "info" },
   outlier: { label: "Divergência", title: "Há avaliação fora da curva que não foi descartada.", tone: "warning" },
-  unrated: { label: "Sem nota", title: "O projeto não entra no ranking.", tone: "neutral" },
+  unrated: { label: "Sem nota", title: "Nenhuma avaliação com nota: só entra na premiação se for escolhido à mão.", tone: "neutral" },
 };

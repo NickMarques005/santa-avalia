@@ -140,7 +140,7 @@ const buildKpis = (
           ? "Será exibida após a divulgação."
           : result.average == null
             ? "Nenhum projeto recebeu nota."
-            : `Distribuição das notas de ${result.rankedCount} de ${result.totalProjects} projetos.`,
+            : `Distribuição das notas de ${result.gradedCount} de ${result.totalProjects} projetos.`,
     },
   ];
 };

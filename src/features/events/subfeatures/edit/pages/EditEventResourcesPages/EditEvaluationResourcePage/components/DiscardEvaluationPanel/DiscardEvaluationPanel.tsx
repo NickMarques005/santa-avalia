@@ -12,7 +12,7 @@ interface DiscardEvaluationPanelProps {
   onConfirm: () => void | Promise<void>;
 }
 
-// Descartar tira a avaliação da média, do ranking e dos destaques (reversível) — o motivo é opcional e só a organização vê.
+// Descartar tira a avaliação da média e da premiação por nota (reversível) — o motivo é opcional e só a organização vê.
 const DiscardEvaluationPanel: React.FC<DiscardEvaluationPanelProps> = ({
   isOpen,
   evaluatorName,
@@ -26,7 +26,7 @@ const DiscardEvaluationPanel: React.FC<DiscardEvaluationPanelProps> = ({
     onClose={onClose}
     onConfirm={onConfirm}
     title="Descartar avaliação?"
-    description={`A avaliação de ${evaluatorName ?? "este avaliador"} sai da média, do ranking e dos destaques. Você pode restaurá-la depois.`}
+    description={`A avaliação de ${evaluatorName ?? "este avaliador"} sai da média e da premiação por nota. Você pode restaurá-la depois.`}
     confirmText="Descartar"
     cancelText="Cancelar"
     icon={LuX}

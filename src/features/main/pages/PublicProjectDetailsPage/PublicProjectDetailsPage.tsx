@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import AwardBadge from "@/features/awards/components/AwardBadge";
 import styles from "./PublicProjectDetailsPage.module.scss";
 import { usePublicProjectDetails } from "../../contexts/PublicProjectDetailsContext";
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
@@ -81,6 +82,7 @@ const PublicProjectDetailsPage: React.FC = () => {
     disciplines,
     evaluations,
     evaluationsAccess,
+    awards,
   } = projectDetails;
 
   return (
@@ -136,9 +138,17 @@ const PublicProjectDetailsPage: React.FC = () => {
                 </div>
                 <span className={styles.eventName}>{event.name}</span>
               </Link>
+
+              {awards.length > 0 && (
+                <div className={styles.awards}>
+                  {awards.map((award) => (
+                    <AwardBadge key={award.id} name={award.name} icon={award.icon} />
+                  ))}
+                </div>
+              )}
             </div>
 
-            {/* Nota: pública depois de publicar os resultados; antes disso só a gestão vê (prévia). */}
+            {/* Nota: pública só com "Mostrar a nota dos projetos ao divulgar"; autores e gestão sempre a veem. */}
             {avgGrade != null && (
               <div className={styles.gradeContainer}>
                 <div className={styles.gradeCircle}>

@@ -37,7 +37,7 @@ Você concorda em usar a plataforma de forma lícita e de boa-fé. Não é permi
 
 ## 6. Eventos, avaliações e resultados
 
-A plataforma calcula notas e rankings a partir das regras configuradas pelos organizadores de cada evento. Nós fornecemos a ferramenta; **a definição de critérios, a validade acadêmica dos resultados e eventuais recursos são de responsabilidade da organização do evento**.
+A plataforma calcula as notas dos projetos a partir das regras configuradas pelos organizadores de cada evento e não classifica projetos por posição. Os organizadores podem conceder **premiações** a projetos e decidem se as notas ficam visíveis ao público quando os resultados são divulgados. Nós fornecemos a ferramenta; **a definição de critérios, a escolha dos premiados, a validade acadêmica dos resultados e eventuais recursos são de responsabilidade da organização do evento**.
 
 ## 7. Disponibilidade e mudanças no serviço
 

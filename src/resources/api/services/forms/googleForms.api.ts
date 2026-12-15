@@ -52,12 +52,13 @@ export async function importGoogleFormsAsDraftsApi(
 // falhar (ex: token de escrita inválido).
 export async function exportFormsToGoogleFormsApi(
   formIds: string[],
-  googleAccessToken: string
+  googleAccessToken: string,
+  includeBanner = true
 ): Promise<GoogleFormExportResult[]> {
   const res = await makeRequest<Response<GoogleFormExportResult[]>>({
     endpoint: GOOGLE_FORMS_ENDPOINTS.EXPORT,
     method: "POST",
-    data: { formIds },
+    data: { formIds, includeBanner },
     headers: { [GOOGLE_ACCESS_TOKEN_HEADER]: googleAccessToken },
   });
   if (!res.data) {
@@ -69,12 +70,13 @@ export async function exportFormsToGoogleFormsApi(
 // Mesmo contrato de exportFormsToGoogleFormsApi, pra Form_Template.
 export async function exportFormTemplatesToGoogleFormsApi(
   templateIds: string[],
-  googleAccessToken: string
+  googleAccessToken: string,
+  includeBanner = true
 ): Promise<GoogleFormExportResult[]> {
   const res = await makeRequest<Response<GoogleFormExportResult[]>>({
     endpoint: GOOGLE_FORMS_ENDPOINTS.EXPORT_TEMPLATES,
     method: "POST",
-    data: { templateIds },
+    data: { templateIds, includeBanner },
     headers: { [GOOGLE_ACCESS_TOKEN_HEADER]: googleAccessToken },
   });
   if (!res.data) {

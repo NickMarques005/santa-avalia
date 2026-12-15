@@ -6,7 +6,7 @@ Nas configurações você cuida do seu perfil, do acesso à conta e das preferê
 
 - **Perfil:** nome, foto e a seção Sobre (bio, cargo, instituição e links de Currículo Lattes, LinkedIn e site, sempre com `https`). Com **perfil privado**, quem abre seu perfil vê só nome, @usuário e foto; você continua vendo tudo. Veja [Perfil Público](/documentacao/conta/perfil-publico).
 - **Nome de usuário:** identificador único, usado também para entrar e para ser mencionado.
-- **Troca de cargo:** pedido ao administrador, com justificativa, para quem tem e-mail institucional.
+- **Troca de cargo:** pedido ao administrador, com justificativa. Só aparecem os cargos em que sua conta consegue entrar pelas regras de acesso.
 - **Excluir conta:** a conta fica reservada por 30 dias, período em que pode ser revertida; depois, os dados pessoais são anonimizados.
 
 ## Login e segurança

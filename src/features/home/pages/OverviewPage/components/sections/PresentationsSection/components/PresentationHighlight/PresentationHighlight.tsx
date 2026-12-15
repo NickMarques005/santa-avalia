@@ -5,9 +5,8 @@ import { ptBR } from "date-fns/locale";
 import { LuArrowRight, LuCircleAlert, LuCircleCheck, LuClipboardPen, LuFolder, LuUsers } from "react-icons/lu";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
-import ProjectCoverAvatar from "@/shared/components/display/ranking/ProjectCoverAvatar";
-import RankingPositionMark from "@/shared/components/display/ranking/RankingPositionMark";
-import { formatPodiumScore } from "@/shared/components/display/ranking/ProjectPodium";
+import ProjectCoverAvatar from "@/shared/components/display/project/ProjectCoverAvatar";
+import { AWARD_ICONS } from "@/features/awards/constants/awardIcons";
 import { getPresentationStatusDisplay } from "@/features/presentations/helpers/presentationStatusDisplay";
 import { presentationPath } from "@/features/presentations/constants/presentationPaths";
 import { formatRelativeTimeFromNow } from "@/shared/utils/date/formatDate";
@@ -21,6 +20,8 @@ import styles from "./PresentationHighlight.module.scss";
 const LIVE_STATUS = getPresentationStatusDisplay({ status: "in_progress", period: null });
 const SCHEDULED_STATUS = getPresentationStatusDisplay({ status: "draft", period: { startDate: "x" } });
 const FINISHED_STATUS = getPresentationStatusDisplay({ status: "finished", period: null });
+
+const formatScore = (value: number) => value.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
 
 // ── Ao vivo ────────────────────────────────────────────────────────────────
 
@@ -157,26 +158,37 @@ export const ResultHighlight: React.FC<{ result: HomePresentationResult }> = ({ 
       <h3 className={styles.title}>{result.name}</h3>
       {result.average != null && (
         <span className={styles.average}>
-          <strong>{formatPodiumScore(result.average)}</strong>
+          <strong>{formatScore(result.average)}</strong>
           <span>/{result.maxGrade} média</span>
         </span>
       )}
     </div>
 
-    {/* Sem projeto avaliado não há ranking: nada de medalha, só o aviso. */}
-    {result.podium.length === 0 ? (
-      <p className={styles.noRanking}>Nenhum projeto avaliado — sem ranking nesta apresentação.</p>
+    {/* Premiação (não pódio): um prêmio por linha com os projetos premiados. */}
+    {result.awards.length === 0 ? (
+      <p className={styles.noAwards}>Nenhuma premiação divulgada nesta apresentação.</p>
     ) : (
-    <ol className={styles.ranking}>
-      {result.podium.slice(0, 3).map((item) => (
-        <li key={item.projectId} className={styles.rankRow}>
-          <RankingPositionMark position={item.rank >= 1 ? item.rank : null} />
-          <ProjectCoverAvatar image={item.projectImage} size="sm" className={styles.rankCover} />
-          <span className={styles.rankName}>{item.projectName}</span>
-          <span className={styles.rankScore}>{formatPodiumScore(item.score)}</span>
-        </li>
-      ))}
-    </ol>
+      <ul className={styles.awards}>
+        {result.awards.slice(0, 3).map((award) => {
+          const Icon = AWARD_ICONS[award.icon]?.icon ?? AWARD_ICONS.trophy.icon;
+          const [first, ...others] = award.winners;
+          return (
+            <li key={award.id} className={styles.awardRow}>
+              <span className={styles.awardIcon} aria-hidden="true">
+                <Icon size={15} />
+              </span>
+              <ProjectCoverAvatar image={first?.image ?? null} size="sm" className={styles.awardCover} />
+              <span className={styles.awardText}>
+                <span className={styles.awardName}>{award.name}</span>
+                <span className={styles.awardWinners}>
+                  {first?.name}
+                  {others.length > 0 && ` +${others.length}`}
+                </span>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
     )}
 
     <div className={styles.footer}>

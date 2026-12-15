@@ -107,7 +107,7 @@ const SLIDE_FEATURE_MANAGE_EVENTS: WelcomeFeatureSlide = {
       iconBg: "#f0f5fd",
       iconShadowColor: "rgba(21, 62, 128, 0.22)",
       title: "Relatórios",
-      description: "Gere relatórios em PDF, Word ou Excel com ranking, notas e análises.",
+      description: "Gere relatórios em PDF, Word ou Excel com notas, premiação e análises.",
     },
   ],
 };

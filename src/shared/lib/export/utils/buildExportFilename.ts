@@ -15,7 +15,7 @@ interface BuildFilenameOptions {
   entity: string;
   // Contexto adicional opcional: "lixeira", "ativos", nome do evento
   context?: string;
-  // Sufixo descritivo: "relatorio", "respostas", "ranking"
+  // Sufixo descritivo: "relatorio", "respostas", "notas"
   suffix?: string;
   // Data de referência (default: agora)
   date?: Date;

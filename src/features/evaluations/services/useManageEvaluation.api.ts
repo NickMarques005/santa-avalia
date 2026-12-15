@@ -35,7 +35,7 @@ export type ManageEvaluationAction =
 export interface ManageEvaluationVars {
   action: ManageEvaluationAction;
   evaluationId: string;
-  // Contexto para invalidar o que depende da avaliação (listas do evento, consolidação, ranking).
+  // Contexto para invalidar o que depende da avaliação (listas do evento, consolidação, notas).
   eventId?: string | null;
   projectId?: string | null;
   reason?: string;

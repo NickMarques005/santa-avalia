@@ -4,7 +4,7 @@ Reúne tudo o que **um projeto** recebeu no evento: a nota final, quem deu quant
 
 ## Resumo (sempre incluído)
 
-Traz os dados do projeto (integrantes, disciplinas), a **nota final** e o percentual, a **posição no evento** (com aviso de empate), o método de consolidação, se o resultado é final ou parcial e quantas avaliações foram consideradas ou descartadas. Se a nota mudou depois do encerramento, aparece o aviso de **revisão**. Mostra também a consolidação por formulário (avaliações válidas, nota média, escala e peso no resultado) e a nota final do projeto.
+Traz os dados do projeto (integrantes, disciplinas), a **nota final** e o percentual, o método de consolidação, se o resultado é final ou parcial e quantas avaliações foram consideradas ou descartadas. Se a nota mudou depois do encerramento, aparece o aviso de **revisão**. Mostra também a consolidação por formulário (avaliações válidas, nota média, escala e peso no resultado) e a nota final do projeto.
 
 ## Peças de conteúdo
 

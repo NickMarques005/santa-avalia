@@ -147,7 +147,8 @@ export interface FeaturedEventItem {
   shortDescription?: string | null;
   isOpenForRegistration?: boolean;
   isPublished?: boolean;
-  availableVacancies?: number;
+  // null = sem limite de vagas.
+  availableVacancies?: number | null;
   allowsDirectJoin?: boolean;
   isUserMember?: boolean;
 }

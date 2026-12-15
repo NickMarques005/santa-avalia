@@ -25,6 +25,7 @@ export const CompleteDocumentationPaths = {
   EVENTS_EVALUATIONS: `/${ROOT}/eventos/avaliacoes-evento`,
   EVENTS_LIVE: `/${ROOT}/eventos/ao-vivo`,
   EVENTS_CLOSING: `/${ROOT}/eventos/encerramento`,
+  EVENTS_AWARDS: `/${ROOT}/eventos/premiacao`,
 
   // Projetos
   PROJECTS: `/${ROOT}/projetos/introducao`,

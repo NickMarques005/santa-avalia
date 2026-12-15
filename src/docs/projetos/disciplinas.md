@@ -10,4 +10,4 @@ Quem escolhe as disciplinas é a equipe do evento, não o participante, ao criar
 
 - Como filtro nas listas de projetos do evento e do painel ao vivo.
 - Nas páginas públicas do projeto e do evento, se o evento exibir disciplinas.
-- Nos relatórios, no detalhamento e no agrupamento do ranking por disciplina. Um projeto em várias disciplinas aparece em todas. Veja [Personalização](/documentacao/relatorios/personalizacao).
+- Nos relatórios, no detalhamento e no agrupamento das notas por disciplina, e no filtro de disciplina da premiação por nota mínima. Um projeto em várias disciplinas aparece em todas. Veja [Personalização](/documentacao/relatorios/personalizacao).

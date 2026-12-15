@@ -307,7 +307,7 @@ const main_images = {
       "/images/generic/logo/santaavalia-icon-default.webp",
     public_project_background_illustration:
       "https://ik.imagekit.io/ogsugi6fx/santa-avalia/public-project-background-illustration.webp?updatedAt=1794407749535",
-    public_projects_ranking_header_illustration:
+    public_projects_awards_header_illustration:
       "https://ik.imagekit.io/ogsugi6fx/santa-avalia/public-project-top-10-illustration.avif?updatedAt=1794489447603",
     project_gold_medal_illustration:
       "https://ik.imagekit.io/ogsugi6fx/santa-avalia/project-main-gold-medal-illustration.avif?updatedAt=1794425309997",
@@ -327,32 +327,18 @@ const main_images = {
 // Imagens de demonstração da MainPage (telas do app nos slots das seções). Vazio = placeholder com o nome e a
 // medida @2x; preenchido com a URL, a imagem entra no lugar. Consumidas por MainPage/constants/previewSlots.ts.
 const main_demo_images = {
-  // Plataforma (showcase) — 1500×600
-  showcase_evaluations_demo: "",
-  showcase_events_demo: "",
-  showcase_projects_demo: "",
-  showcase_reports_demo: "",
-  // Fluxo — 1200×900
-  workflow_event_demo: "",
-  workflow_projects_demo: "",
-  workflow_form_demo: "",
-  workflow_evaluate_demo: "",
   // Formulários — 1600×1000
   forms_editing_demo: "",
   forms_scoring_demo: "",
   forms_collaboration_demo: "",
   forms_templates_demo: "",
-  // Dia do evento — cards pequenos 600×240, grandes 600×525
-  event_day_checklist_demo: "",
-  event_day_approve_demo: "",
+  // Dia do evento — todos os cards 600×525
   event_day_session_first_demo: "",
   event_day_feed_demo: "",
-  event_day_deadline_demo: "",
-  event_day_auto_lifecycle_demo: "",
-  event_day_visibility_demo: "",
-  event_day_guest_link_demo: "",
   event_day_timer_demo: "",
-  event_day_auto_close_demo: "",
+  event_day_auto_lifecycle_demo: "",
+  event_day_guest_link_demo: "",
+  event_day_incidents_demo: "",
 };
 
 const authentication_images = {

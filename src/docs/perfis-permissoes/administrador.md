@@ -13,7 +13,16 @@ O Administrador cuida da plataforma: usuários, eventos, relatórios, arquivos e
 
 ## Contas e solicitações
 
-Contas com e-mail externo ficam **Pendentes** até aprovação. Chegam ao Administrador pedidos de validação de conta, reativação de conta e troca de papel; aprovar aplica o efeito (ativa a conta ou muda o papel). Solicitações não respondidas a tempo expiram. Veja [Cadastro e Acesso](/documentacao/conta/acesso).
+Contas com e-mail externo nos papéis que exigem aprovação ficam **Pendentes** até ela. Chegam ao Administrador pedidos de validação de conta, reativação de conta e troca de papel; aprovar aplica o efeito (ativa a conta ou muda o papel). Solicitações não respondidas a tempo expiram. Veja [Cadastro e Acesso](/documentacao/conta/acesso).
+
+## Regras de acesso
+
+Em **Gerenciar Usuários → ⋮ → Regras de acesso**, o Administrador define quem precisa de e-mail institucional:
+
+- **Domínios institucionais:** `@unisanta.br` sempre vale; outros podem ser adicionados. O domínio precisa ser exato (subdomínios como `aluno.unisanta.br` não contam).
+- **Por papel**, para e-mails externos: exigir e-mail institucional para **criar conta**, para **entrar** (exigir para entrar também exige para criar conta) e exigir **aprovação** da conta nova. A aprovação do papel Administrador é sempre obrigatória.
+
+Por padrão tudo fica liberado. Liberar a aprovação de um papel pede confirmação. As mudanças valem no próximo login: sessões abertas continuam. Ao editar o papel de um usuário, o Administrador pode escolher um papel que a regra bloquearia; o painel avisa que o usuário não conseguirá entrar.
 
 ## Dentro de um evento
 

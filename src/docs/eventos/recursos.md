@@ -54,7 +54,7 @@ Detalhes em [Vínculos de Avaliação](/documentacao/avaliacoes/vinculos).
 
 ## Avaliações
 
-A aba **Avaliações** mostra as avaliações geradas pelos vínculos e o andamento de cada uma, além do ranking de resultados do evento. Veja [Avaliações durante o Evento](/documentacao/eventos/avaliacoes-evento) e [Acompanhamento](/documentacao/avaliacoes/acompanhamento).
+A aba **Avaliações** mostra as avaliações geradas pelos vínculos e o andamento de cada uma, além das notas dos projetos do evento (sem posição). Veja [Avaliações durante o Evento](/documentacao/eventos/avaliacoes-evento) e [Acompanhamento](/documentacao/avaliacoes/acompanhamento).
 
 ## Relatórios
 

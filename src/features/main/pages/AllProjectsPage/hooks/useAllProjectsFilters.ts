@@ -2,16 +2,12 @@ import { useSearchParam, useSetSearchParams } from "@/shared/hooks/params/useSea
 import { enumParam, stringParam } from "@/shared/lib/params/search-params.serializers";
 import { ProjectSortType } from "@/features/projects/types/project-controls.types";
 
-// `gradeDesc/gradeAsc` continuam válidos no TIPO e na URL (link antigo/compartilhado), mas a UI não os oferece:
-// a ordenação por nota só existe dentro de UM evento com resultados publicados (aba Projetos do evento). Na lista
-// geral a API aplica `dateDesc` e informa a ordenação aplicada em `meta.sort` — a tela alinha o select a ela.
+// Não existe ordenação por nota na área pública (sem ranking): link antigo com `?sort=gradeDesc` cai em `dateDesc`.
 const SORT_VALUES = [
   "dateDesc",
   "dateAsc",
   "nameAsc",
   "nameDesc",
-  "gradeDesc",
-  "gradeAsc",
 ] as const;
 
 const sortParam = enumParam<ProjectSortType>(SORT_VALUES, "dateDesc");

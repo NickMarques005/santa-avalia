@@ -1,6 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import DefaultCheckbox from "@/shared/components/controls/input/DefaultCheckbox";
+import SkeletonBox from "@/shared/components/feedback/skeleton/box/SkeletonBox";
 import type { SettingsCheckboxMatrixProps } from "./types";
 import styles from "./SettingsCheckboxMatrix.module.scss";
 
@@ -11,6 +12,7 @@ const SettingsCheckboxMatrix = <C extends string>({
   rows,
   showHeader = columns.length > 1,
   ariaLabel,
+  loading,
   className,
 }: SettingsCheckboxMatrixProps<C>) => (
   <div
@@ -44,7 +46,9 @@ const SettingsCheckboxMatrix = <C extends string>({
                 .join(" — ");
               return (
                 <div key={column.key} className={styles.cell} data-label={column.label}>
-                  {cell ? (
+                  {loading ? (
+                    <SkeletonBox width={24} height={24} radius={6} />
+                  ) : cell ? (
                     <DefaultCheckbox
                       checked={cell.checked}
                       onChange={cell.onChange}

@@ -3,26 +3,17 @@ import type { EvaluationStatus } from "@/shared/types/evaluation/evaluation.type
 // Espelha `eventPostEvent.dto.ts` do backend (`GET events/:id/post-event[/projects]`).
 
 // full = gestão (canManageEvaluations), antes e depois da divulgação; published = demais membros após a divulgação;
-// hidden = demais membros antes da divulgação.
+// hidden = demais membros antes da divulgação. Não existe posição: a premiação vem de `GET events/:id/awards`.
 export type PostEventResultVisibility = "full" | "published" | "hidden";
-
-export interface PostEventPodiumItem {
-  projectId: string;
-  projectName: string;
-  projectImage: string | null;
-  rank: number;
-  tied: boolean;
-  score: number;
-}
 
 export interface PostEventResultSummary {
   visibility: PostEventResultVisibility;
   publishedAt: string | null;
   average: number | null;
   maxScore: number;
-  rankedCount: number;
+  /** Projetos com nota. */
+  gradedCount: number;
   totalProjects: number;
-  podium: PostEventPodiumItem[];
   /** Projetos com nota por faixa de maxScore/10 (a última inclui a máxima); vazio com hidden ou sem notas. */
   distribution: number[];
 }
@@ -74,8 +65,8 @@ export interface PostEventOverview {
 }
 
 export type PostEventProjectCoverage = "complete" | "partial" | "none";
-/** rank = 1º → último; rankDesc = último → 1º (sem nota sempre no fim). */
-export type PostEventProjectSort = "rank" | "rankDesc" | "nameAsc" | "nameDesc";
+/** Por nota (só gestão) ou nome; sem nota sempre no fim. Não existe posição. */
+export type PostEventProjectSort = "nameAsc" | "nameDesc" | "gradeDesc" | "gradeAsc";
 
 export type PostEventProjectFlag = "revised" | "outlier" | "unrated";
 
@@ -88,8 +79,6 @@ export interface PostEventProjectRow {
   coverage: PostEventProjectCoverage;
   score: number | null;
   maxScore: number;
-  rank: number | null;
-  tied: boolean;
   flags: PostEventProjectFlag[];
 }
 

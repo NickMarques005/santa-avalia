@@ -8,7 +8,7 @@ const PublicProjectRoutes: RouteObject[] = [
     path: CompletePublicProjectPaths.ROOT,
     errorElement: <NotFoundErrorPage />,
     children: [
-      // /projetos — landing com ranking por evento + preview dos últimos projetos
+      // /projetos — landing com premiados por evento + preview dos últimos projetos
       { index: true, lazy: lazyPage(() => import("@/features/main/pages/PublicProjectsLandingPage")) },
 
       // /projetos/todos — listagem completa com busca e filtro por evento

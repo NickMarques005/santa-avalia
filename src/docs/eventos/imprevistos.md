@@ -30,13 +30,13 @@ No detalhe do projeto, use **Mais ações → Retirar do evento (emergência)**.
 
 Ao retirar:
 
-- **avaliações enviadas** continuam contando na nota, no ranking e nos relatórios;
+- **avaliações enviadas** continuam contando na nota e nos relatórios;
 - **avaliações em andamento** ficam bloqueadas, com as respostas guardadas, e o avaliador vê o aviso "projeto retirado do evento";
 - **avaliações não iniciadas** são descartadas.
 
 Se a retirada foi um engano, **publique o projeto de novo**. As avaliações bloqueadas voltam ao avaliador e as não iniciadas são recriadas. Se o evento encerrar com o projeto retirado, as bloqueadas viram **não avaliadas**.
 
-Para tirar o projeto também do ranking e dos relatórios, **arquive-o** depois de retirar. Isso precisa ser feito antes do encerramento, porque depois os resultados ficam fechados.
+Para tirar o projeto também das notas e dos relatórios, **arquive-o** depois de retirar. Isso precisa ser feito antes do encerramento, porque depois os resultados ficam fechados.
 
 ## Um projeto faltou a uma apresentação
 

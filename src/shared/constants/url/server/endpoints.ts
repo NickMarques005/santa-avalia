@@ -13,6 +13,7 @@ export const AUTH_ENDPOINTS = {
   GET_CUSTOM_TOKEN: "auth/token/custom",
   REQUEST_REACTIVATION_TOKEN: "auth/reactivation/request-token",
   CONFIRM_REACTIVATION_TOKEN: "auth/reactivation/confirm",
+  ACCESS_POLICY: "auth/access-policy",
 };
 
 export const ADMIN_ENDPOINTS = {
@@ -24,6 +25,9 @@ export const ADMIN_ENDPOINTS = {
   UPDATE_USER: (id: string) => `admin/users/${id}`,
   REMOVE_USER_TO_TRASH: (id: string) => `admin/users/${id}`,
   REMOVE_MANY_USERS_TO_TRASH: "admin/users/batch", // DELETE
+
+  // Regras de acesso (e-mail institucional) — GET/PATCH
+  ACCESS_POLICY: "admin/access-policy",
 
   // Users Bin — /admin/users/bin
   LIST_BIN_USERS: "admin/users/bin",
@@ -529,7 +533,7 @@ export const EVALUATION_ENDPOINTS = {
   DISCARD: (id: string) => `evaluations/${id}/discard`, // PATCH { reason? } (gestão)
   RESTORE_DISCARDED: (id: string) => `evaluations/${id}/restore-discarded`, // PATCH (gestão)
   PUBLIC_FEEDBACK: (id: string) => `evaluations/${id}/public-feedback`, // PATCH { hidden } (gestão) — comentário na página pública
-  // Consolidação (gestão): nota consolidada de 1 vínculo, resultado de 1 projeto e ranking do evento.
+  // Consolidação (gestão): nota consolidada de 1 vínculo, resultado de 1 projeto e notas do evento.
   CONSOLIDATED: (eventId: string, projectId: string, formAssignmentId: string) =>
     `events/${eventId}/projects/${projectId}/form-assignments/${formAssignmentId}/consolidated`,
   PROJECT_RESULT: (eventId: string, projectId: string) => `events/${eventId}/projects/${projectId}/result`,
@@ -660,11 +664,12 @@ export const PUBLIC_EVENT_ENDPOINTS = {
   DISCIPLINES: (slug: string) => `public/events/${encodeURIComponent(slug)}/disciplines`, // GET ?page&limit
   COLLABORATORS: (slug: string) => `public/events/${encodeURIComponent(slug)}/collaborators`, // GET ?page&limit — [] se o evento escondeu os membros
   PROJECTS: (slug: string) => `public/events/${encodeURIComponent(slug)}/projects`, // GET ?page&limit&search&sort
+  AWARDS: (slug: string) => `public/events/${encodeURIComponent(slug)}/awards`, // GET — [] até os resultados serem publicados
 };
 
 export const PUBLIC_PROJECT_ENDPOINTS = {
   LIST: "public/projects", // GET ?page&limit&search&events(CSV de slugs)&sort
-  RANKING: "public/projects/ranking", // GET ?limit — vazio até os resultados serem publicados
+  AWARDS: "public/projects/awards", // GET — premiados por evento publicado nos últimos 90 dias
   GET_BY_SLUG: (slug: string) => `public/projects/${encodeURIComponent(slug)}`, // GET — detalhe + canonicalSlug
 };
 
@@ -704,6 +709,20 @@ export const PRESENTATION_ENDPOINTS = {
   DISCIPLINE_PROJECTS: (id: string, disciplineId: string) => `presentations/${id}/disciplines/${disciplineId}/projects`, // PUT { projectIds }
 };
 
+// Premiação: dono = evento (`events/:id/awards`) ou apresentação (`presentations/:id/awards`).
+// GET lista (gestão: tudo + candidatos; demais: só depois de divulgar) · POST cria · PATCH order · PATCH/DELETE item.
+export const AWARD_ENDPOINTS = {
+  LIST: (ownerType: "event" | "presentation", ownerId: string) =>
+    `${ownerType === "event" ? "events" : "presentations"}/${ownerId}/awards`,
+  ORDER: (ownerType: "event" | "presentation", ownerId: string) =>
+    `${ownerType === "event" ? "events" : "presentations"}/${ownerId}/awards/order`,
+  ITEM: (ownerType: "event" | "presentation", ownerId: string, awardId: string) =>
+    `${ownerType === "event" ? "events" : "presentations"}/${ownerId}/awards/${awardId}`,
+  // Só apresentação: o evento divulga a premiação junto com os resultados.
+  PUBLISH: (presentationId: string) => `presentations/${presentationId}/awards/publish`, // POST
+  UNPUBLISH: (presentationId: string) => `presentations/${presentationId}/awards/unpublish`, // POST
+};
+
 export const PUBLIC_SEARCH_ENDPOINTS = {
   SEARCH: "public/search", // GET ?q&limit — eventos e projetos públicos (q >= 2 caracteres)
 };
@@ -720,7 +739,7 @@ export const HOME_ENDPOINTS = {
   RECENTLY_EDITED: "home/insights/recently-edited", // GET
   ACTIVE_EVALUATIONS: "home/insights/active-evaluations", // GET — { mode: active|recent, items }
   EVENT_AVERAGES: "home/insights/averages", // GET ?eventIds=a,b (até 8)
-  OVERVIEW: "home/insights/overview", // GET — distribuição, status, ranking
+  OVERVIEW: "home/insights/overview", // GET — distribuição, status, ranking de avaliadores
   SUBMISSIONS: "home/insights/submissions", // GET ?period=
 };
 

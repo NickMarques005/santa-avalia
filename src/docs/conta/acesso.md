@@ -4,14 +4,14 @@ Como criar a conta, entrar no Santa Avalia e o que acontece quando a conta preci
 
 ## Cadastro
 
-Você informa nome, nome de usuário, e-mail e senha e **escolhe o papel** (Avaliador, Gerente ou Administrador; veja [Tipos de Usuário](/documentacao/perfis-permissoes/introducao)). Gerente e Administrador exigem **e-mail institucional** (por padrão `@unisanta.br`). Também é possível se cadastrar e entrar com **Google** ou **Microsoft**.
+Você informa nome, nome de usuário, e-mail e senha e **escolhe o papel** (Avaliador, Gerente ou Administrador; veja [Tipos de Usuário](/documentacao/perfis-permissoes/introducao)). Por padrão qualquer e-mail é aceito; o Administrador pode exigir **e-mail institucional** (sempre `@unisanta.br`, mais os domínios que ele adicionar) para criar conta e/ou para entrar em cada papel, nas **Regras de acesso**. Quando exigido, a tela de cadastro e login avisa. Também é possível se cadastrar e entrar com **Google** ou **Microsoft**, com as mesmas regras.
 
 Você recebe um e-mail para **verificar a conta** e pode pedir um novo se ele não chegar.
 
 ## Aprovação da conta
 
 - **E-mail institucional:** a conta fica ativa depois da verificação.
-- **E-mail externo:** depois da verificação a conta fica **aguardando aprovação** e o sistema abre uma solicitação de validação para o Administrador. Enquanto isso, você pode enviar uma mensagem opcional a ele. Aprovada a solicitação, a conta passa a **Ativo**.
+- **E-mail externo:** fica ativa direto, exceto nos papéis em que o Administrador exige aprovação (o papel Administrador sempre exige). Nesses, depois da verificação a conta fica **aguardando aprovação** e o sistema abre uma solicitação de validação para o Administrador. Enquanto isso, você pode enviar uma mensagem opcional a ele. Aprovada a solicitação, a conta passa a **Ativo**.
 
 ## Entrar
 
@@ -27,7 +27,7 @@ Uma conta desativada por um administrador não entra no sistema. Você pede a re
 
 | Tipo | Quando existe |
 |---|---|
-| **Validação de conta** | E-mail externo no cadastro |
+| **Validação de conta** | E-mail externo no cadastro, em papel que exige aprovação |
 | **Reativação de conta** | Pedido de conta inativa |
 | **Troca de papel** | Pedida nas configurações da conta |
 

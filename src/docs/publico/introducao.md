@@ -5,7 +5,7 @@ A área pública mostra eventos e projetos para quem não tem conta, sem login. 
 ## O que se vê
 
 - **Eventos:** os próximos e os recentes, com busca e filtro por situação (em andamento, próximos, concluídos). A página do evento traz detalhes e, se o organizador permitir nas configurações, disciplinas, projetos e colaboradores. Veja [Configurações do Evento](/documentacao/eventos/configuracoes).
-- **Projetos:** os recentes e, quando há resultados publicados, o ranking dos melhores. A página do projeto mostra descrição, disciplinas, equipe e, quando liberado, nota e avaliações.
+- **Projetos:** os recentes e, quando há resultados publicados, os projetos premiados de cada evento. A página do projeto mostra descrição, disciplinas, equipe, os selos de premiação e, quando liberado, nota e avaliações.
 
 O endereço do projeto usa um **slug** (nome + código); se o projeto for renomeado, links antigos continuam funcionando.
 
@@ -22,9 +22,9 @@ Só aparecem eventos **publicados** e não arquivados, e projetos **publicados**
 
 Um evento fora dessas regras responde como "não encontrado", sem revelar que existe. Dos integrantes de um projeto aparecem apenas nome, foto e selo de líder.
 
-## Resultados e ranking
+## Resultados e premiação
 
-Notas e ranking só aparecem depois que o evento está **encerrado**, com o resultado congelado, e o organizador **publica os resultados**. Então a nota média e a posição dos projetos passam a aparecer nas páginas públicas e no ranking. Avaliações individuais e comentários só ficam públicos se o evento permitir *feedback visível ao público*; o nome de quem avaliou segue a configuração de avaliação anônima. Veja [Encerramento](/documentacao/eventos/encerramento).
+Não existe ranking nem posição. Depois que o evento está **encerrado**, com o resultado congelado, e o organizador **publica os resultados**, a [premiação](/documentacao/eventos/premiacao) passa a aparecer nas páginas públicas. A nota dos projetos só fica pública se o evento ligar **Mostrar a nota dos projetos ao divulgar** (padrão: desligado). Avaliações individuais e comentários só ficam públicos se o evento permitir *feedback visível ao público*; o nome de quem avaliou segue a configuração de avaliação anônima. Veja [Encerramento](/documentacao/eventos/encerramento).
 
 ## Relatório compartilhado por link
 

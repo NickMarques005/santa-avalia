@@ -134,8 +134,6 @@ const PanelBody: React.FC<PanelBodyProps> = ({ onClose, template, prefill, onSav
               selectedIds={draft.selectedBlockIds}
               isBlockDisabled={draft.isBlockDisabled}
               onToggle={draft.toggleBlock}
-              topN={draft.topN}
-              onTopNChange={draft.setTopN}
               mandatoryContent={REPORT_TYPE_MANDATORY_CONTENT[draft.type]}
             />
             {draft.canGroupBy && (

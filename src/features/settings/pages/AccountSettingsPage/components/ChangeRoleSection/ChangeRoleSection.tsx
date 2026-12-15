@@ -28,7 +28,7 @@ const ChangeRoleSection: FC = () => {
     canRequestChange,
     canChangeDirectly,
     availableRoles,
-    emailIsInstitutional,
+    institutionalDomainsLabel,
     user,
   } = useChangeRoleHandling();
 
@@ -57,11 +57,7 @@ const ChangeRoleSection: FC = () => {
       return (
         <InfoMessage dismissible={false}
           title="Troca de cargo não disponível"
-          description={
-            emailIsInstitutional
-              ? "Sua conta atual não tem permissão para solicitar mudança de cargo."
-              : "Apenas usuários com email institucional podem solicitar mudança de cargo."
-          }
+          description={`Os outros cargos exigem e-mail institucional (${institutionalDomainsLabel}).`}
           variant="warning"
         />
       );

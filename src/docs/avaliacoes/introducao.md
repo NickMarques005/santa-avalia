@@ -16,7 +16,7 @@ Avalia quem é membro do evento com permissão de avaliar (perfil **Avaliador** 
 
 ## Resultados
 
-Nota e posição dos projetos são calculadas pelo servidor. Por padrão, os avaliadores **não** veem os resultados; o organizador pode liberá-los nas configurações do evento. A divulgação ao público é uma etapa separada: veja [Encerramento](/documentacao/eventos/encerramento).
+A nota dos projetos é calculada pelo servidor (não existe posição nem ranking). Por padrão, os avaliadores **não** veem os resultados; o organizador pode liberá-los nas configurações do evento. A divulgação ao público é uma etapa separada: veja [Encerramento](/documentacao/eventos/encerramento).
 
 ## Próximos passos
 

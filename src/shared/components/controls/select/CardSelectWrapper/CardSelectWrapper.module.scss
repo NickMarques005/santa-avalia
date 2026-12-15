@@ -1,5 +1,7 @@
 
 .wrapper {
+  // z-index dos checkboxes fica dentro do card, sem vazar por cima de overlays.
+  isolation: isolate;
   position: relative;
   cursor: pointer;
   border-radius: 0.5rem;

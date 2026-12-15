@@ -12,6 +12,8 @@ import { useEventProjectsBehavior } from "./hooks/useEventProjectsBehavior";
 import PublicProjectCard from "@/features/main/components/_cards/PublicProjectCard";
 import SkeletonPublicProjectCard from "@/features/main/components/_cards/SkeletonPublicProjectCard";
 import { projectViewPath } from "@/features/main/constants/publicProjectPaths";
+import AwardCard from "@/features/awards/components/AwardCard";
+import { usePublicEventAwards } from "@/features/projects/services/public";
 import { eventTabPath } from "@/features/main/constants/publicEventPaths";
 import clsx from "clsx";
 import { MdError } from "react-icons/md";
@@ -31,10 +33,9 @@ const PublicEventProjectsPage: React.FC = () => {
     currentPage,
     totalPages,
     handlePageChange,
-  } = useEventProjectsBehavior(slug ?? undefined, {
-    resultsPublished: eventDetails?.results.published === true,
-    enabled: showProjects,
-  });
+  } = useEventProjectsBehavior(slug ?? undefined, { enabled: showProjects });
+  const { data: awardsResponse } = usePublicEventAwards(showProjects ? (slug ?? undefined) : undefined);
+  const awards = awardsResponse?.data ?? [];
 
   if (!eventDetails) return null;
   // O organizador escondeu os projetos: a aba nem aparece, e a URL direta volta para "Detalhes".
@@ -42,12 +43,41 @@ const PublicEventProjectsPage: React.FC = () => {
 
   return (
     <div className={pageStyles.pageSectionWrapper}>
+      {awards.length > 0 && (
+        <MidSection
+          title="Premiados"
+          description="Projetos reconhecidos pela organização do evento."
+          className={sectionStyles.customSection}
+          headerClassName={sectionStyles.customHeader}
+          contentClassName={sectionStyles.customContent}
+        >
+          <div className={styles.awardsGrid}>
+            {awards.map((award) => (
+              <AwardCard
+                key={award.id}
+                award={{
+                  name: award.name,
+                  description: award.description,
+                  icon: award.icon,
+                  winners: award.projects.map((project) => ({
+                    projectId: project.id,
+                    name: project.name,
+                    slug: project.slug,
+                    image: project.avatarUrl,
+                    source: "manual",
+                    score: null,
+                  })),
+                }}
+                winnerHref={(winner) => (winner.slug ? projectViewPath(winner.slug) : null)}
+              />
+            ))}
+          </div>
+        </MidSection>
+      )}
       <MidSection
         title="Projetos submetidos"
         description={
-          eventDetails.results.published
-            ? "Confira os projetos deste evento, do melhor avaliado ao menos avaliado. Abra um projeto para conhecer a equipe e ver os detalhes."
-            : "Confira os projetos desenvolvidos pelos participantes deste evento. Navegue pelos trabalhos e conheça as equipes."
+          "Confira os projetos desenvolvidos pelos participantes deste evento. Navegue pelos trabalhos e conheça as equipes."
         }
         className={clsx(
           sectionStyles.customSection,

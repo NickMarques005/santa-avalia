@@ -13,7 +13,7 @@ interface QueryResult<T> {
   refetch: () => void;
 }
 
-// GET /events/:id/results — ranking do evento (nota consolidada por projeto; empate = mesma posição; sem nota por
+// GET /events/:id/results — notas do evento (nota consolidada por projeto, maior primeiro; sem nota por
 // último). Só gestão. O servidor recalcula na hora o que estiver defasado, então vem sempre coerente.
 export function useGetEventResults(eventId: string | null | undefined, opts: { enabled?: boolean } = {}): QueryResult<EventResults> {
   const query = useRequestQuery<Response<EventResults>>(

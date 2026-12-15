@@ -120,7 +120,7 @@ export const HELP_CENTER_FAQ_SECTIONS: HelpFaqItem[] = [
     question:
       "Os participantes dos projetos conseguem ver as avaliações?",
     answer:
-      "Não há perfil de aluno. O público visita apenas eventos e projetos públicos, sem login. Notas e ranking só aparecem se o organizador publicar os resultados depois do encerramento, conforme as configurações do evento.",
+      "Não há perfil de aluno. O público visita apenas eventos e projetos públicos, sem login. A premiação só aparece se o organizador divulgar os resultados depois do encerramento; as notas só ficam públicas se a configuração do evento permitir.",
     docLink: CompleteDocumentationPaths.PUBLIC_AREA,
   },
   {
@@ -189,7 +189,7 @@ export const HELP_CENTER_FAQ_SECTIONS: HelpFaqItem[] = [
     category: "Relatórios",
     question: "Como personalizar o relatório antes de exportar?",
     answer:
-      "Ao criar o relatório, você escolhe quais seções incluir (como resumo, notas por critério, comentários e ranking) e se o logo aparece. Configurações salvas podem ser reaproveitadas como template.",
+      "Ao criar o relatório, você escolhe quais seções incluir (como resumo, notas por critério, comentários e notas dos projetos) e se o logo aparece. Configurações salvas podem ser reaproveitadas como template.",
     docLink: CompleteDocumentationPaths.REPORTS_CUSTOMIZATION,
   },
   {

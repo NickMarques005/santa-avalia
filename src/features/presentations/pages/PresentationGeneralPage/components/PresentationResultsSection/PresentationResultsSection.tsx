@@ -12,20 +12,21 @@ import { useNavigationHelper } from "@/shared/hooks/navigation/helper/useNavigat
 import { useGetPresentationResults } from "@/features/presentations/services/presentation.api";
 import { presentationPath } from "@/features/presentations/constants/presentationPaths";
 import type { Presentation } from "@/features/presentations/types/presentation.types";
-import PresentationProjectResultsList from "@/features/presentations/components/PresentationProjectResultsList";
+import AwardCard from "@/features/awards/components/AwardCard";
+import { useGetAwards } from "@/features/awards/services/awards.api";
 import { formatResultGrade } from "@/features/presentations/helpers/presentationResults";
 import styles from "./PresentationResultsSection.module.scss";
-import { RESULTS_TOP_SIZE as TOP_SIZE } from "../../hooks/usePresentationGeneralInitialLoading";
+
+const AWARDS_PREVIEW = 3;
 
 interface PresentationResultsSectionProps {
   presentation: Presentation;
   canManage: boolean;
 }
 
-// Ranking dos projetos (nota 0–maxGrade = média das avaliações → formulário → projeto, simples ou pelos pesos). Quem
-// gerencia vê parcial durante a apresentação e cada avaliação; o participante vê depois de encerrada.
-// Aqui só os 6 primeiros de TODOS os projetos (o ranking e logo depois os sem nota, que também precisam aparecer
-// quando ninguém tem nota); o ranking completo, o pódio e a exportação ficam na aba Resultados.
+// Resumo do resultado (média e envios) + a premiação. Quem gerencia vê parcial durante a apresentação; o participante
+// vê depois de encerrada (e a premiação só depois de divulgada). Lista de projetos, exportação e edição dos prêmios
+// ficam na aba Resultados. Não existe posição nem pódio.
 const PresentationResultsSection: React.FC<PresentationResultsSectionProps> = ({
   presentation,
   canManage,
@@ -37,9 +38,10 @@ const PresentationResultsSection: React.FC<PresentationResultsSectionProps> = ({
     enabled: canManage || isFinished,
     live: canManage && isLive,
     page: 1,
-    limit: TOP_SIZE,
-    scope: "all",
+    limit: 1,
   });
+  const { data: awards } = useGetAwards({ type: "presentation", id: presentation.id }, canManage || isFinished);
+  const visibleAwards = (awards?.items ?? []).filter((award) => award.winners.length > 0).slice(0, AWARDS_PREVIEW);
   const results = data?.data;
   if (!canManage && !isFinished) return null;
   if (isLoading) return <BaseLoader />;
@@ -60,8 +62,6 @@ const PresentationResultsSection: React.FC<PresentationResultsSectionProps> = ({
       </CustomWrapper>
     );
   }
-  const projects = results.projects ?? [];
-
   const { average, submitted, total, gradedCount } =
     results.summary;
 
@@ -107,32 +107,20 @@ const PresentationResultsSection: React.FC<PresentationResultsSectionProps> = ({
           </div>
         </div>
 
-        {projects.length === 0 ? (
-          <EmptyStateFallback
-            size="small"
-            title="Nenhum projeto"
-            description="Esta apresentação não tem projetos para mostrar no resultado."
-            illustrationSrc={images.state_images.illustrations.small_dashboard_alert}
-            illustrationAlt="Ilustração de resultado sem projetos"
-            showCircularBackground
-            centered
-          />
+        {visibleAwards.length > 0 ? (
+          <div className={styles.awards}>
+            {visibleAwards.map((award) => (
+              <AwardCard key={award.id} award={award} maxScore={canManage ? awards?.maxScore : undefined} />
+            ))}
+          </div>
         ) : (
-          <>
-            <PresentationProjectResultsList
-              projects={projects}
-              evaluations={results.evaluations ?? []}
-              maxGrade={results.maxGrade}
-              showEvaluations={canManage}
-            />
-            {gradedCount === 0 && (
-              <span className={styles.note}>
-                {results.isPartial
-                  ? "Nenhum projeto com nota ainda: o ranking aparece quando chegar a primeira avaliação com nota."
-                  : "Nenhum projeto recebeu nota: as avaliações foram só de coleta de respostas."}
-              </span>
-            )}
-          </>
+          <span className={styles.note}>
+            {gradedCount === 0 && !results.isPartial
+              ? "Nenhum projeto recebeu nota: as avaliações foram só de coleta de respostas."
+              : canManage
+                ? "Nenhuma premiação com projeto ainda — crie os prêmios na aba Resultados."
+                : "Nenhuma premiação divulgada."}
+          </span>
         )}
 
         {results.isPartial && (
@@ -142,16 +130,14 @@ const PresentationResultsSection: React.FC<PresentationResultsSectionProps> = ({
           </span>
         )}
 
-        {projects.length > 0 && (
-          <Button
-            variant="outline"
-            rightIcon={LuArrowRight}
-            onClick={() => navigateTo(presentationPath(presentation.id, "resultados"))}
-            className={styles.more}
-          >
-            Ver mais
-          </Button>
-        )}
+        <Button
+          variant="outline"
+          rightIcon={LuArrowRight}
+          onClick={() => navigateTo(presentationPath(presentation.id, "resultados"))}
+          className={styles.more}
+        >
+          Ver mais
+        </Button>
       </ContentSection>
     </CustomWrapper>
   );

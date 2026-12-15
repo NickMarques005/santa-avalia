@@ -6,6 +6,7 @@ import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useLoading } from "@/shared/hooks/loading/useLoading";
 import { isDefaultRequestError } from "@/shared/types/type-guards/isRequestError";
 import { useRequestCreationService } from "@/features/request/hooks/useRequestCreationService";
+import { useGetPublicAccessPolicy } from "@/resources/api/services/auth/getPublicAccessPolicy.api";
 
 export const useChangeRoleHandling = () => {
   const { user } = useUser();
@@ -18,28 +19,28 @@ export const useChangeRoleHandling = () => {
   const [justification, setJustification] = useState("");
   const [requestSent, setRequestSent] = useState(false);
 
-  const emailIsInstitutional = useMemo(
-    () => (user?.email ? isInstitutionalEmail(user.email) : false),
-    [user?.email],
-  );
+  const { data: policyData } = useGetPublicAccessPolicy();
+  const policy = policyData?.data;
 
-  const canRequestChange = useMemo(() => {
-    if (!user) return false;
-    return (
-      (user.role === "avaliador" && emailIsInstitutional) ||
-      user.role === "gerente"
-    );
-  }, [user, emailIsInstitutional]);
+  const emailIsInstitutional = useMemo(
+    () => (user?.email && policy ? isInstitutionalEmail(user.email, policy.domains) : false),
+    [user?.email, policy],
+  );
 
   const canChangeDirectly = user?.role === "administrador";
 
+  // Sem oferecer cargo em que a conta não conseguiria entrar (regras de acesso do admin).
   const availableRoles = useMemo((): NonNullable<UserRole>[] => {
-    if (!user) return [];
-    if (user.role === "administrador") return ["avaliador", "gerente"];
-    if (user.role === "gerente") return ["administrador"];
-    if (emailIsInstitutional) return ["gerente", "administrador"];
-    return [];
-  }, [user, emailIsInstitutional]);
+    if (!user || !policy) return [];
+    const base: NonNullable<UserRole>[] =
+      user.role === "administrador" ? ["avaliador", "gerente"]
+        : user.role === "gerente" ? ["administrador"]
+          : ["gerente", "administrador"];
+    return base.filter((role) => emailIsInstitutional || !policy.signInRequired.includes(role));
+  }, [user, policy, emailIsInstitutional]);
+
+  const canRequestChange = !canChangeDirectly && availableRoles.length > 0;
+  const institutionalDomainsLabel = policy?.domains.map((d) => `@${d}`).join(", ") ?? "";
 
   const resetForm = useCallback(() => {
     setSelectedRole(null);
@@ -96,7 +97,7 @@ export const useChangeRoleHandling = () => {
     canRequestChange,
     canChangeDirectly,
     availableRoles,
-    emailIsInstitutional,
+    institutionalDomainsLabel,
     user,
   };
 };

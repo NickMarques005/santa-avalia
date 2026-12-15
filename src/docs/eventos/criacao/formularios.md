@@ -49,7 +49,7 @@ Ninguém precisa apagar avaliações para publicar uma revisão. Cada mudança t
 | Adicionar perguntas ou seções | Você escolhe ao publicar: deixá-las **fora da nota** de quem já enviou (padrão) ou **reabrir** essas avaliações para que respondam as novas (as respostas atuais ficam) |
 | Remover pergunta que já tem respostas | Pede confirmação: as respostas ficam guardadas, saem da nota e a nota é recalculada |
 
-Depois da publicação, nota do projeto e ranking são recalculados. Avaliações descartadas não são reabertas.
+Depois da publicação, a nota do projeto é recalculada. Avaliações descartadas não são reabertas.
 
 ### O que impede a publicação
 

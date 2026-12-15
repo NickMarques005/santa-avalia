@@ -20,7 +20,6 @@ export interface ReportPreset {
   format: ReportFormatType;
   // Ausente = todas as peças; `[]` = só o conteúdo mandatório.
   blocks?: string[];
-  topN?: number;
   groupBy?: GroupByType;
   appearance?: ReportAppearance | null;
   templateId?: string;

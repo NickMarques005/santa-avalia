@@ -16,6 +16,9 @@ import styles from "./TemplateExportDestinationStep.module.scss";
 import { TemplateExportDestinationStepProps } from "./types";
 import clsx from "clsx";
 import BaseLoader from "@/shared/components/feedback/loader/BaseLoader";
+import CheckboxRow from "@/shared/components/controls/toggle/checkbox/CheckboxRow";
+import GoogleFormsBannerNotice from "@/features/export/components/GoogleFormsBannerNotice";
+import { hasPublicBanner } from "@/features/export/helpers/googleFormsHeaderImage.helper";
 
 type Step = "choose" | "warnings" | "results";
 
@@ -35,6 +38,8 @@ const TemplateExportDestinationStep: React.FC<TemplateExportDestinationStepProps
   const [results, setResults] = useState<GoogleFormExportResult[]>([]);
   const [googleError, setGoogleError] = useState<string | null>(null);
   const [isSendingToGoogle, setIsSendingToGoogle] = useState(false);
+  const [includeBanner, setIncludeBanner] = useState(true);
+  const hasBanner = preloadedTemplates.some(hasPublicBanner);
 
   const { exportForms, isExporting: isExportingFile } = useFormsExport();
   const google = useGoogleFormsAuthentication(GOOGLE_FORMS_BODY_SCOPE);
@@ -55,7 +60,7 @@ const TemplateExportDestinationStep: React.FC<TemplateExportDestinationStepProps
   const sendToGoogle = async (token: string) => {
     setIsSendingToGoogle(true);
     try {
-      const res = await exportFormTemplatesToGoogleFormsApi(templateIds, token);
+      const res = await exportFormTemplatesToGoogleFormsApi(templateIds, token, includeBanner);
       setResults(res);
       setStep("results");
     } catch (err) {
@@ -100,6 +105,15 @@ const TemplateExportDestinationStep: React.FC<TemplateExportDestinationStepProps
             </div>
           ))}
         </div>
+        {hasBanner && (
+          <CheckboxRow
+            id="template-export-include-banner"
+            label="Incluir banner como imagem no topo"
+            description="A API do Google Forms não define o cabeçalho. Desmarque se preferir enviá-lo à mão em Personalizar tema."
+            checked={includeBanner}
+            onChange={setIncludeBanner}
+          />
+        )}
         <div className={styles.actions}>
           <Button scheme="neutral" variant="outline" onClick={() => setStep("choose")}>
             Voltar
@@ -138,6 +152,7 @@ const TemplateExportDestinationStep: React.FC<TemplateExportDestinationStepProps
             </div>
           ))}
         </div>
+        <GoogleFormsBannerNotice results={results} bannerIncluded={includeBanner} />
         <div className={styles.actions}>
           <Button scheme="neutral" variant="outline" onClick={onDone}>
             Concluir

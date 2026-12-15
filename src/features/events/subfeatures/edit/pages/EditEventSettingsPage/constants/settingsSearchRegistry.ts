@@ -16,6 +16,7 @@ import {
 import {
   SettingEvaluationAnonymous,
   SettingEvaluationFeedbackPublic,
+  SettingEvaluationGradesPublic,
   SettingEvaluationResultsVisible,
   SettingEvaluationResultScale,
   SettingEvaluationConsolidationMethod,
@@ -195,11 +196,19 @@ export const SETTINGS_SEARCH_REGISTRY: SettingSearchEntry[] = [
     component: SettingEvaluationFeedbackPublic,
   },
   {
+    id: "evaluation.showGradesToPublic",
+    label: "Mostrar a nota dos projetos ao divulgar",
+    section: "Avaliação",
+    view: SETTINGS_VIEWS.EVALUATION,
+    keywords: ["nota", "público", "visível", "resultado", "premiação", "divulgar"],
+    component: SettingEvaluationGradesPublic,
+  },
+  {
     id: "evaluation.resultsVisibleToEvaluators",
     label: "Resultado visível aos avaliadores",
     section: "Avaliação",
     view: SETTINGS_VIEWS.EVALUATION,
-    keywords: ["resultado", "nota", "posição", "ranking", "avaliador", "ver resultado"],
+    keywords: ["resultado", "nota", "avaliador", "ver resultado"],
     component: SettingEvaluationResultsVisible,
   },
   {
@@ -207,7 +216,7 @@ export const SETTINGS_SEARCH_REGISTRY: SettingSearchEntry[] = [
     label: "Escala da nota final",
     section: "Avaliação",
     view: SETTINGS_VIEWS.EVALUATION,
-    keywords: ["escala", "nota máxima", "ranking", "resultado", "0 a 10", "0 a 100", "porcentagem"],
+    keywords: ["escala", "nota máxima", "resultado", "0 a 10", "0 a 100", "porcentagem"],
     component: SettingEvaluationResultScale,
   },
   {

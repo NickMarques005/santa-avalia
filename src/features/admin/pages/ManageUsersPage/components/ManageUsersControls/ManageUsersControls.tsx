@@ -7,7 +7,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import DefaultControlRow from "@/shared/components/composition/row/DefaultControlRow";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 import { TbMail, TbMailExclamation, TbTrash, TbUserPlus } from "react-icons/tb";
-import { LuDownload, LuEllipsisVertical } from "react-icons/lu";
+import { LuDownload, LuEllipsisVertical, LuShieldCheck } from "react-icons/lu";
 import ButtonLink from "@/shared/components/controls/toggle/link/ButtonLink";
 import { CompleteAdminManageUserPaths } from "@/shared/constants/paths/app/admin/adminPaths";
 import ButtonLinkWithBadge from "@/shared/components/controls/toggle/link/ButtonLinkWithBadge";
@@ -15,7 +15,7 @@ import ActionDropdown from "@/shared/components/overlay/dropdown/ActionDropdown"
 import { ActionDropdownOption } from "@/shared/types/components/dropdown.types";
 import { PiSelectionBold, PiSelectionSlashBold } from "react-icons/pi";
 
-type ManageUsersActionType = "export" | "select_users" | "exit_selection";
+type ManageUsersActionType = "export" | "access_policy" | "select_users" | "exit_selection";
 
 const ManageUsersControls: React.FC<ManageUsersControlsProps> = ({
   categories,
@@ -26,6 +26,7 @@ const ManageUsersControls: React.FC<ManageUsersControlsProps> = ({
   className = "",
   onCreateUser,
   onExport,
+  onOpenAccessPolicy,
   isExporting = false,
   pendingRequestCount = 0,
   selectionMode = false,
@@ -48,6 +49,12 @@ const ManageUsersControls: React.FC<ManageUsersControlsProps> = ({
         value: "export",
         icon: LuDownload,
         variant: "default",
+      },
+      {
+        label: "Regras de acesso",
+        value: "access_policy",
+        icon: LuShieldCheck,
+        variant: "default",
         hasBottomDivider: true,
       },
       selectionMode
@@ -69,6 +76,7 @@ const ManageUsersControls: React.FC<ManageUsersControlsProps> = ({
 
   const handleActionSelect = (value: ManageUsersActionType) => {
     if (value === "export") onExport?.();
+    if (value === "access_policy") onOpenAccessPolicy?.();
     if (value === "select_users") onEnterSelectionMode?.();
     if (value === "exit_selection") onExitSelectionMode?.();
   };

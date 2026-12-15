@@ -45,7 +45,7 @@ export interface EventLivePermissions {
   // Vê o andamento de TODOS os avaliadores (alertas do painel): organizador, canManageEvaluations ou
   // canManageResources — sem isso o backend responde 403 em /live/alerts.
   canViewAlerts: boolean;
-  // Vê o resultado consolidado (nota, ranking) do evento — o mesmo `canManageEvaluations` de `GET /events/:id/results`.
+  // Vê o resultado consolidado (notas) do evento — o mesmo `canManageEvaluations` de `GET /events/:id/results`.
   canViewResults: boolean;
   // Bloquear/desbloquear, marcar não compareceu e abrir a avaliação de terceiros — o `canManageEvaluations` que o
   // backend exige nessas rotas (`canManageResources` sozinho não basta).

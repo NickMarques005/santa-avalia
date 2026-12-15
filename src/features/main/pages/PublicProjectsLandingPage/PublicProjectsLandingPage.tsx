@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./PublicProjectsLandingPage.module.scss";
 import AppRouteBreadcrumb from "@/shared/components/navigation/breadcrumb/AppRouteBreadcrumb";
-import RankingProjectSection from "./components/RankingProjectSection";
+import AwardedProjectsSection from "./components/AwardedProjectsSection";
 import RecentProjectsSection from "./components/RecentProjectsSection";
 import { usePageTitle } from "@/shared/hooks/ui/usePageTitle";
 
@@ -20,8 +20,8 @@ const PublicProjectsLandingPage: React.FC = () => {
             />
           </div>
 
-          {/* Seção 1: Ranking top 10 do último evento */}
-          <RankingProjectSection />
+          {/* Seção 1: projetos premiados dos eventos que divulgaram resultados */}
+          <AwardedProjectsSection />
 
           {/* Seção 2: Projetos recentes com link para explorar todos */}
           <RecentProjectsSection />

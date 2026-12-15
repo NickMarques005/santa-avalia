@@ -2,6 +2,7 @@ import React from "react";
 import {
   SettingEvaluationAnonymous,
   SettingEvaluationFeedbackPublic,
+  SettingEvaluationGradesPublic,
   SettingEvaluationResultsVisible,
   SettingEvaluationResultScale,
   SettingEvaluationConsolidationMethod,
@@ -15,6 +16,7 @@ const SettingsEvaluationView: React.FC = () => (
     <SettingEvaluationTimerMinutes />
     <SettingEvaluationAnonymous />
     <SettingEvaluationFeedbackPublic />
+    <SettingEvaluationGradesPublic />
     <SettingEvaluationResultsVisible />
     <SettingEvaluationResultScale />
     <SettingEvaluationConsolidationMethod />

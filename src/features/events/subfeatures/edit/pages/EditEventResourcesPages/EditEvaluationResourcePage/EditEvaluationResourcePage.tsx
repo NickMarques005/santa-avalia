@@ -10,7 +10,7 @@ import Button from "@/shared/components/controls/toggle/button/Button";
 import { useGetEventEvaluations } from "@/features/evaluations/services/useGetEventEvaluations.api";
 import { downloadEvaluationsCSV } from "@/features/evaluations/helpers/evaluationExport.helpers";
 import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
-import EventResultsRanking from "./components/EventResultsRanking";
+import EventProjectGrades from "./components/EventProjectGrades";
 import EventEvaluationsSection from "./components/EventEvaluationsSection";
 import DiscardEvaluationPanel from "./components/DiscardEvaluationPanel";
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
@@ -96,7 +96,7 @@ const EditEvaluationResourcePage: React.FC = () => {
       <ResourceStatsBar items={stats} />
 
       <div className={styles.content}>
-        {eventId && !isForbidden && <EventResultsRanking eventId={eventId} />}
+        {eventId && !isForbidden && <EventProjectGrades eventId={eventId} />}
 
         {error && !isForbidden ? (
           <EmptyStateFallback

@@ -15,6 +15,7 @@ import PostEventResultCard from "./components/PostEventResultCard";
 import PostEventParticipationSection from "./components/PostEventParticipationSection";
 import PostEventProjectsSection from "./components/PostEventProjectsSection";
 import PostEventManagementSection from "./components/PostEventManagementSection";
+import AwardsManageSection from "@/features/awards/components/AwardsManageSection";
 import styles from "./CurrentEventPostEventPage.module.scss";
 
 interface CurrentEventPostEventPageProps {
@@ -26,6 +27,7 @@ const CurrentEventPostEventPage: React.FC<CurrentEventPostEventPageProps> = ({ e
   const publication = usePostEventPublication(event, overview?.result ?? null);
   const actions = usePostEventActions(event);
   const canViewAll = event.permissions.canViewAlerts;
+  const canManageAwards = event.permissions.canManageEvaluations;
 
   return (
     <div className={styles.page}>
@@ -45,7 +47,7 @@ const CurrentEventPostEventPage: React.FC<CurrentEventPostEventPageProps> = ({ e
 
       <PageSectionCard
         title="Execução e resultado"
-        description="Andamento das avaliações e situação da classificação."
+        description="Andamento das avaliações e situação da divulgação."
         icon={LuActivity}
         hasDivider={false}
         variant="plain"
@@ -59,6 +61,10 @@ const CurrentEventPostEventPage: React.FC<CurrentEventPostEventPageProps> = ({ e
           <PostEventResultCard eventSlug={event.slug} result={overview?.result ?? null} publication={publication} />
         </div>
       </PageSectionCard>
+
+      {(canManageAwards || overview?.result.visibility === "published") && (
+        <AwardsManageSection owner={{ type: "event", id: event.id }} canManage={canManageAwards} className={styles.card} />
+      )}
 
       {overview?.participation && (
         <PostEventParticipationSection participation={overview.participation} onOpenEvaluation={actions.openEvaluation} />

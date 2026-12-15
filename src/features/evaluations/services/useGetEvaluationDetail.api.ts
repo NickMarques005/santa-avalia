@@ -1,4 +1,5 @@
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
+import { asInProgress, isScreenshotMock } from "@/features/evaluations/helpers/screenshotMock"; // TEMP screenshot
 import { useRequestQuery } from "@/resources/api/useRequestQuery";
 import { EVALUATION_ENDPOINTS } from "@/shared/constants/url/server/endpoints";
 import { DefaultRequestError } from "@/shared/types/api/defaultRequestError";
@@ -49,8 +50,11 @@ export function useGetEvaluationDetail(evaluationId: string | undefined): UseGet
     void queryRefetch();
   }, [queryRefetch]);
 
+  const raw = query.data?.data ?? null;
+  const data = useMemo(() => (raw && isScreenshotMock() ? asInProgress(raw) : raw), [raw]); // TEMP screenshot
+
   return {
-    data: query.data?.data ?? null,
+    data,
     // `isLoading` (e não `isPending`): com `enabled: false` não fica "carregando" para sempre.
     isLoading: query.isLoading,
     error: query.error ?? null,

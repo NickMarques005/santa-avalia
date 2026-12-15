@@ -11,7 +11,7 @@ Elas ficam em **Minhas Apresentações**, na área de trabalho. A lista mostra a
 | Tamanho | Uma banca ou sessão | Feira, mostra, hackathon |
 | Quem avalia | Todos os membros avaliam todos os projetos | Avaliadores designados por vínculo |
 | Início e fim | Manuais | Automáticos pelo período, ou manuais |
-| Nota | 0 a 10, média simples | Pesos, consolidação e ranking do evento |
+| Nota | 0 a 10, média simples | Pesos e consolidação do evento |
 | Página pública, sessões, relatórios | Não tem | Tem |
 
 Se você precisa de inscrições, várias sessões, pesos entre formulários ou relatórios completos, use um [evento](/documentacao/eventos/introducao).
@@ -42,10 +42,10 @@ Se você precisa de inscrições, várias sessões, pesos entre formulários ou 
 
 ## Nota e resultado
 
-A nota de cada projeto vai de **0 a 10**: primeiro a média das avaliações enviadas em cada formulário, depois a média entre os formulários. O resultado traz a nota e a posição de cada projeto. Empates dividem a mesma posição.
+A nota de cada projeto vai de **0 a 10**: primeiro a média das avaliações enviadas em cada formulário, depois a média entre os formulários. O resultado traz a nota de cada projeto (sem posição) e a [premiação](/documentacao/eventos/premiacao), que a gestão monta e divulga na aba Resultados.
 
 - Durante a apresentação, quem gerencia acompanha o **resultado parcial**, que muda conforme as avaliações chegam, e o **andamento por projeto** (quantas avaliações já foram enviadas).
 - Os demais membros veem o resultado depois do encerramento.
-- Avaliação marcada como **não compareceu** não conta na nota nem no total esperado. Se todas as avaliações de um projeto forem "não compareceu", ele aparece como **Não apresentou** e fica fora do ranking.
+- Avaliação marcada como **não compareceu** não conta na nota nem no total esperado. Se todas as avaliações de um projeto forem "não compareceu", ele aparece como **Não apresentou** e fica sem nota.
 - Cada membro só abre o detalhe das próprias avaliações. A nota individual de outra pessoa aparece só para quem gerencia.
 - Quem gerencia pode **exportar o resultado** em planilha (Excel).

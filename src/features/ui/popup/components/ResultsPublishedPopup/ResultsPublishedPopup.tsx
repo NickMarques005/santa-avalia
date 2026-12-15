@@ -81,7 +81,7 @@ const ResultsPublishedPopup: React.FC<ResultsPublishedPopupProps> = ({
         <span className={styles.eyebrow}>Resultados publicados</span>
         <h2 className={styles.title}>{eventName}</h2>
         <p className={styles.message}>
-          O ranking final e as notas de cada projeto já estão disponíveis. Confira como cada trabalho se saiu.
+          A premiação e o resultado de cada projeto já estão disponíveis. Confira os projetos premiados.
         </p>
       </div>
 

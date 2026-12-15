@@ -19,7 +19,7 @@
   }
 }
 
-// Container: texto e pódio lado a lado no card largo; empilhados quando estreito (o pódio usa cqi).
+// Container: o card de destaque se ajusta à própria largura.
 .highlight {
   container: presentation-result / inline-size;
 }
@@ -94,14 +94,6 @@
   margin-top: 0.35rem;
 }
 
-.podiumSlot {
-  --podium-step-width: clamp(80px, 14cqi, 120px);
-  display: flex;
-  justify-content: center;
-  padding-left: 1.5rem;
-  border-left: 1px solid #f0edee;
-}
-
 .note {
   font-size: 0.74rem;
   color: #7d828b;
@@ -114,13 +106,6 @@
 
   .text {
     max-width: none;
-  }
-
-  .podiumSlot {
-    --podium-step-width: clamp(68px, 26cqi, 112px);
-    padding: 1rem 0 0;
-    border-left: none;
-    border-top: 1px solid #f0edee;
   }
 }
 
@@ -136,4 +121,11 @@
   white-space: nowrap;
   background: #fdecef;
   border-radius: 999px;
+}
+
+.headerTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
 }

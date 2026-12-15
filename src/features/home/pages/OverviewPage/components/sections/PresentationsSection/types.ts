@@ -1,4 +1,4 @@
-import type { ProjectPodiumItem } from "@/shared/components/display/ranking/ProjectPodium";
+import type { AwardIcon } from "@/features/awards/types/award.types";
 import type { PresentationPeriod, PresentationStatus } from "@/features/presentations/types/presentation.types";
 
 // Formato do futuro GET /presentations/me/home (hoje vem do mock).
@@ -66,7 +66,8 @@ export interface HomePresentationResult {
   finishedAt: string;
   average: number | null;
   maxGrade: number;
-  podium: ProjectPodiumItem[];
+  /** Prêmios com projeto (gestão: sempre; participante: depois de divulgados). Sem pódio. */
+  awards: { id: string; name: string; icon: AwardIcon; winners: { projectId: string; name: string; image: string | null }[] }[];
 }
 
 export interface HomePresentations {

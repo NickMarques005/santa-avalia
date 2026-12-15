@@ -5,8 +5,6 @@ import { useReportConfigDraft, type ReportConfigInitial } from "@/features/repor
 import { useTemplateReportService } from "@/features/templates/hooks/useTemplateReportService";
 import type { TemplateVisibility } from "@/features/templates/types/template-base.types";
 import type { ReportTemplate } from "@/features/templates/types/template-report.types";
-
-const TOP_N_BLOCK_ID = "top_n_highlight";
 export const REPORT_TEMPLATE_TITLE_MAX_LENGTH = 120;
 
 // Valores iniciais de um template NOVO (ex.: "Salvar como modelo" a partir de um relatório/painel de geração).
@@ -47,8 +45,7 @@ export function useReportTemplateForm({ template, prefill, onSaved }: UseReportT
           type: template.reportType,
           format: template.format,
           blocks: template.blocks,
-          topN: template.blockParams?.[TOP_N_BLOCK_ID],
-          groupBy: template.groupBy,
+                  groupBy: template.groupBy,
           appearance: template.appearance,
         }
       : prefill?.config,

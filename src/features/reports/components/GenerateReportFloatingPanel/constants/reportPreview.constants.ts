@@ -27,12 +27,12 @@ export const PREVIEW_BLOCK_KIND: Record<string, PreviewWidgetKind> = {
   evaluation_time: "chip",
   attention_flag: "chip",
   score_chart: "columns",
-  project_ranking: "table",
+  project_grades: "table",
+  awards: "list",
   score_distribution_chart: "columns",
   evaluator_participation: "bars",
   unevaluated_projects: "list",
   discipline_breakdown: "table",
-  top_n_highlight: "table",
   scatter_chart: "scatter",
 };
 
@@ -80,10 +80,10 @@ export const PREVIEW_TABLES: Record<string, PreviewRow[]> = {
     { label: "Avaliador B", value: "8,4" },
     { label: "Avaliador C", value: "8,7" },
   ],
-  project_ranking: [
-    { label: "1º Projeto Exemplo A", value: "9,1" },
-    { label: "2º Projeto Exemplo B", value: "8,7" },
-    { label: "3º Projeto Exemplo C", value: "8,2" },
+  project_grades: [
+    { label: "Projeto Exemplo A", value: "9,1" },
+    { label: "Projeto Exemplo B", value: "8,7" },
+    { label: "Projeto Exemplo C", value: "8,2" },
   ],
   discipline_breakdown: [
     { label: "Biologia", value: "8,9" },
@@ -100,15 +100,13 @@ export const PREVIEW_TABLES: Record<string, PreviewRow[]> = {
     { label: "Pôster · peso 40%", value: "3,2" },
     { label: "Nota final", value: "8,6" },
   ],
-  top_n_highlight: [
-    { label: "1º Projeto Exemplo A", value: "9,1" },
-    { label: "2º Projeto Exemplo B", value: "8,7" },
-    { label: "3º Projeto Exemplo C", value: "8,2" },
-    { label: "4º Projeto Exemplo D", value: "8,0" },
-  ],
 };
 
 export const PREVIEW_LISTS: Record<string, PreviewRow[]> = {
+  awards: [
+    { label: "Destaque · Projeto Exemplo A", value: "" },
+    { label: "Menção honrosa · Projeto Exemplo C", value: "" },
+  ],
   answers_breakdown: [
     { label: "Q1 · Relevância do tema", value: "9,0" },
     { label: "Q2 · Metodologia", value: "8,5" },
@@ -146,7 +144,7 @@ export const PREVIEW_QUOTE = {
   role: "Avaliadora",
 };
 
-export const PREVIEW_RANKED_TABLE = [
+export const PREVIEW_GRADES_TABLE = [
   { name: "Projeto Exemplo A", grade: "9,1", deviation: "0,3", count: "5" },
   { name: "Projeto Exemplo B", grade: "8,7", deviation: "0,5", count: "5" },
   { name: "Projeto Exemplo C", grade: "8,2", deviation: "0,4", count: "4" },

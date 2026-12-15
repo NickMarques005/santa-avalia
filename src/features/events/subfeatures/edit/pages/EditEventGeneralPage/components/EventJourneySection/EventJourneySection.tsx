@@ -33,7 +33,7 @@ const EventJourneySection: React.FC<EventJourneySectionProps> = ({
           <SectionViewAllLink
             label="Ver pós-evento"
             to={getEventPostEventPath(event.id)}
-            ariaLabel="Ver o pós-evento: resultados, ranking e participação"
+            ariaLabel="Ver o pós-evento: resultados, premiação e participação"
           />
         )
       }

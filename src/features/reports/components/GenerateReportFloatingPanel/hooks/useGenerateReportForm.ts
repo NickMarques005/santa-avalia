@@ -34,7 +34,6 @@ export function useGenerateReportForm({ origin: source, preset: requestedPreset,
       type: preset.type,
       format: preset.format,
       blocks: preset.blocks,
-      topN: preset.topN,
       groupBy: preset.groupBy,
       appearance: preset.appearance,
     },
@@ -98,7 +97,7 @@ export function useGenerateReportForm({ origin: source, preset: requestedPreset,
     [reportConfig, persist, title, preset?.templateId],
   );
 
-  // `blocks: []` = só o conteúdo mandatório (resumo, e no comparativo o ranking) — o backend
+  // `blocks: []` = só o conteúdo mandatório (resumo, e no comparativo a tabela de notas) — o backend
   // distingue `[]` de "todas", então desmarcar todas as peças é um pedido válido.
   const validationMessage = useMemo<string | null>(() => {
     if (draft.isCatalogLoading) return "Carregando as opções do relatório…";

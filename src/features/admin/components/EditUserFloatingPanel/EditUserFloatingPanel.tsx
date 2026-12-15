@@ -16,6 +16,9 @@ import FormInputField from "@/shared/components/controls/input/FormInputField";
 import BaseDivider from "@/shared/components/primitives/divider/BaseDivider";
 import ProviderBadge from "@/shared/components/primitives/badge/ProviderBadge";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
+import InfoMessage from "@/shared/components/feedback/message/InfoMessage";
+import { useGetPublicAccessPolicy } from "@/resources/api/services/auth/getPublicAccessPolicy.api";
+import { isInstitutionalEmail } from "@/shared/utils/email/isInstitucionalEmail";
 
 const editUserSchema = z.object({
   name: z
@@ -73,6 +76,13 @@ const EditUserFloatingPanel: React.FC<EditUserFloatingPanelProps> = ({
 
   const selectedRole = watch("role");
   const selectedStatus = watch("status");
+
+  // O admin pode trocar o cargo mesmo contra as regras de acesso — só avisa.
+  const { data: policyData } = useGetPublicAccessPolicy({ enabled: isOpen });
+  const policy = policyData?.data;
+  const roleBlockedOnSignIn =
+    !!policy && !!user?.email && selectedRole !== user.role &&
+    policy.signInRequired.includes(selectedRole) && !isInstitutionalEmail(user.email, policy.domains);
 
   const handleFormSubmit = async (values: EditUserFormValues) => {
     if (!user) return;
@@ -195,6 +205,14 @@ const EditUserFloatingPanel: React.FC<EditUserFloatingPanelProps> = ({
             </div>
             {errors.role && (
               <span className={styles.fieldError}>{errors.role.message}</span>
+            )}
+            {roleBlockedOnSignIn && (
+              <InfoMessage
+                compact
+                dismissible={false}
+                variant="warning"
+                description={`Pelas regras de acesso, ${ROLE_LABELS[selectedRole]} só entra com e-mail institucional: este usuário não conseguirá entrar com esse cargo.`}
+              />
             )}
           </div>
 

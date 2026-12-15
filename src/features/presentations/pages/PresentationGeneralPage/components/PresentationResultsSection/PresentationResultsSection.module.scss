@@ -73,3 +73,9 @@
 .more {
   width: 100%;
 }
+
+.awards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}

@@ -98,10 +98,6 @@ export interface ProjectResult extends ResultRevision {
   displayScore: number | null;
   displayMaxScore: number;
   evaluationsCount: number;
-  // `null` = sem nota (fora do ranking). Empate = mesma posição (`tied`).
-  rank: number | null;
-  tied: boolean;
-  rankedCount: number;
   perFormScores: ProjectResultFormScore[];
   computedAt: string | null;
 }
@@ -116,8 +112,6 @@ export interface EventResultItem extends ResultRevision {
   projectId: string;
   projectName: string;
   projectImage: string | null;
-  rank: number | null;
-  tied: boolean;
   finalPercentage: number | null;
   displayScore: number | null;
   displayMaxScore: number;
@@ -127,7 +121,7 @@ export interface EventResultItem extends ResultRevision {
   computedAt: string | null;
 }
 
-// GET /events/:eventId/results — ranking do evento (`final` só com o evento encerrado).
+// GET /events/:eventId/results — notas do evento, maior primeiro (`final` só com o evento encerrado).
 export interface EventResults {
   eventId: string;
   status: ProjectResultStatus;
@@ -136,6 +130,6 @@ export interface EventResults {
   // Quando o organizador liberou os resultados ao público/participantes; `null` = não publicados.
   resultsPublishedAt: string | null;
   method: ConsolidationMethod;
-  summary: { totalProjects: number; rankedCount: number; unrankedCount: number; revisedCount: number };
+  summary: { totalProjects: number; gradedCount: number; ungradedCount: number; revisedCount: number };
   items: EventResultItem[];
 }

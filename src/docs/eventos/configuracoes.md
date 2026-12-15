@@ -23,8 +23,9 @@ Cada pessoa escolhe o canal nas próprias preferências. O evento decide apenas 
 ## Avaliação
 
 - **Anônimas**: escondem a identidade dos avaliadores nos resultados.
-- **Avaliações públicas**: depois de publicar os resultados, qualquer visitante vê, na página do projeto, as notas individuais, os comentários gerais e quem avaliou (se as avaliações não forem anônimas). Desligado, só os autores do projeto e a organização veem. A organização pode esconder do público o comentário de uma avaliação específica.
-- **Resultado visível aos avaliadores**: com o evento encerrado, cada um vê nota e posição dos projetos que avaliou, nunca as notas de outros avaliadores.
+- **Avaliações públicas**: depois de publicar os resultados, qualquer visitante vê, na página do projeto, os comentários gerais, quem avaliou e (com **Mostrar a nota dos projetos ao divulgar** ligado) as notas individuais (se as avaliações não forem anônimas). Desligado, só os autores do projeto e a organização veem. A organização pode esconder do público o comentário de uma avaliação específica.
+- **Resultado visível aos avaliadores**: com o evento encerrado, cada um vê a nota dos projetos que avaliou, nunca as notas de outros avaliadores.
+- **Mostrar a nota dos projetos ao divulgar** (padrão: desligado): com os resultados publicados, a nota de cada projeto aparece na área pública. Desligado, o público vê só a [premiação](/documentacao/eventos/premiacao); autores e organização sempre veem a nota.
 - **Nota consolidada**: média simples ou ponderada pelo peso de cada avaliador no vínculo.
 - **Avaliação discrepante**: sinaliza a que se afasta da nota consolidada em pelo menos o limite definido, a partir de 3 avaliações.
 - **Tempo por avaliação**: liga um cronômetro na tela de avaliar (em minutos; em branco, desligado). Pode ser mudado a qualquer momento, inclusive com o evento em andamento.

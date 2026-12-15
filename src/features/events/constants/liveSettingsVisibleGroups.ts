@@ -21,6 +21,7 @@ export const LIVE_SETTINGS_ALLOWED_SEARCH_ENTRY_IDS: string[] = [
   "evaluation.evaluationTimerMinutes",
   "evaluation.anonymous",
   "evaluation.feedbackVisibleToPublic",
+  "evaluation.showGradesToPublic",
   "evaluation.resultsVisibleToEvaluators",
   "evaluation.resultMaxScore",
   "evaluation.consolidationMethod",

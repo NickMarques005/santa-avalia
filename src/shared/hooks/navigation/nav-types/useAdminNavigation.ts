@@ -1,9 +1,6 @@
 import {
-  AdminPaths,
   CompleteAdminPaths,
-  AdminManageUserPaths,
   CompleteAdminManageUserPaths,
-  AdminManageReportPaths,
   CompleteAdminManageReportPaths,
 } from "@/shared/constants/paths/app/admin/adminPaths";
 import { useNavigationHelper } from "../helper/useNavigationHelper";
@@ -16,32 +13,32 @@ export const useAdminNavigation = () => {
 
   return {
     // ROOT
-    navigateToAdminRoot: () => navigateTo(AdminPaths.ROOT),
+    navigateToAdminRoot: () => navigateTo(CompleteAdminPaths.ROOT),
     hardNavigateToAdminRoot: () => hardNavigateTo(CompleteAdminPaths.ROOT),
 
     // DASHBOARD
-    navigateToAdminDashboard: () => navigateTo(AdminPaths.DASHBOARD),
+    navigateToAdminDashboard: () => navigateTo(CompleteAdminPaths.DASHBOARD),
     hardNavigateToAdminDashboard: () => hardNavigateTo(CompleteAdminPaths.DASHBOARD),
 
     // USUÁRIOS
-    navigateToManageUsers: () => navigateTo(AdminPaths.MANAGE_USERS),
+    navigateToManageUsers: () => navigateTo(CompleteAdminPaths.MANAGE_USERS),
     hardNavigateToManageUsers: () => hardNavigateTo(CompleteAdminPaths.MANAGE_USERS),
 
-    navigateToManageUsersBin: () => navigateTo(AdminManageUserPaths.BIN),
+    navigateToManageUsersBin: () => navigateTo(CompleteAdminManageUserPaths.BIN),
     hardNavigateToManageUsersBin: () => hardNavigateTo(CompleteAdminManageUserPaths.BIN),
 
-    navigateToManageUsersInvitations: () => navigateTo(AdminManageUserPaths.REQUESTS),
+    navigateToManageUsersInvitations: () => navigateTo(CompleteAdminManageUserPaths.REQUESTS),
     hardNavigateToManageUsersInvitations: () => hardNavigateTo(CompleteAdminManageUserPaths.REQUESTS),
 
     // EVENTOS
-    navigateToManageEvents: () => navigateTo(AdminPaths.MANAGE_EVENTS),
+    navigateToManageEvents: () => navigateTo(CompleteAdminPaths.MANAGE_EVENTS),
     hardNavigateToManageEvents: () => hardNavigateTo(CompleteAdminPaths.MANAGE_EVENTS),
 
     // RELATÓRIOS
-    navigateToManageReports: () => navigateTo(AdminPaths.MANAGE_REPORTS),
+    navigateToManageReports: () => navigateTo(CompleteAdminPaths.MANAGE_REPORTS),
     hardNavigateToManageReports: () => hardNavigateTo(CompleteAdminPaths.MANAGE_REPORTS),
 
-    navigateToManageReportsBin: () => navigateTo(AdminManageReportPaths.BIN),
+    navigateToManageReportsBin: () => navigateTo(CompleteAdminManageReportPaths.BIN),
     hardNavigateToManageReportsBin: () => hardNavigateTo(CompleteAdminManageReportPaths.BIN),
   };
 };

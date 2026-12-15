@@ -17,11 +17,12 @@ import type { FeaturedEventItem } from "@/shared/types/event/event.item.types";
 const AvailableEventsPage: React.FC = () => {
   const { controls, categories, data, status } =
     useAvailableEventsPageBehavior();
-  const { navigateToEventView } = useEventNavigation();
+  const { navigateToEventEditRoot } = useEventNavigation();
   const { requestJoin, confirmationProps } = useEventJoinAction();
 
+  // "Colaborar" do destaque: membro vai direto para o evento (raiz do edit event), como no menu dos cards.
   const handleSelectFeaturedEvent = (item: FeaturedEventItem) => {
-    if (item.id) navigateToEventView(item.id);
+    if (item.id) navigateToEventEditRoot(item.id);
   };
 
   const handleRequestJoinFeaturedEvent = (item: FeaturedEventItem) => {

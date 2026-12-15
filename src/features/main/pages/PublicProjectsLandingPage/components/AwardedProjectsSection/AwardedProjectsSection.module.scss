@@ -1,0 +1,355 @@
+// Painel dos premiados: fundo rosado com "ondas" suaves no topo, como na referência de design.
+$ink: #0b0f1f;
+$brand: #a31534;
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  padding: 28px 36px 24px;
+  border-radius: 24px;
+  border: 1px solid #f1e7ec;
+  background: linear-gradient(180deg, #fee9ef 0%, #fdf3f6 26%, #fdfafb 46%, #ffffff 100%);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 24px 48px -32px rgba(163, 21, 52, 0.22);
+
+  // Ondas do fundo (presas no canto, sem interferir no conteúdo).
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+  }
+
+  &::before {
+    top: -260px;
+    right: -380px;
+    width: 900px;
+    height: 460px;
+    background: radial-gradient(closest-side, rgba(246, 192, 192, 0.75), rgba(253, 223, 231, 0));
+  }
+
+  &::after {
+    top: 40px;
+    right: -120px;
+    width: 520px;
+    height: 360px;
+    background: radial-gradient(closest-side, rgba(252, 214, 225, 0.6), rgba(252, 214, 225, 0));
+  }
+}
+
+// Abas dos eventos (só com 2+): o HorizontalScrollSlider cuida do scroll, das setas e do fade das bordas.
+.tabsBar {
+  display: flex;
+  min-width: 0;
+  margin: 0 0 20px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  // Folga para o contorno de foco não ser cortado pelo overflow do slider.
+  padding: 3px;
+}
+
+.tab {
+  flex-shrink: 0;
+  max-width: 260px;
+  padding: 7px 14px;
+  border: 1px solid #ecd9e0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #373e51;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    border-color: $brand;
+    color: $brand;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand;
+    outline-offset: 2px;
+  }
+}
+
+.tabActive,
+.tabActive:hover {
+  border-color: $brand;
+  background: $brand;
+  color: #fff;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  min-width: 0;
+  width: 100%;
+}
+
+.avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: radial-gradient(circle at 30% 20%, #cc2d40 0%, #a01834 55%, #911532 100%);
+  color: #fff;
+  font-family: $font-heading;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 22px -10px rgba(145, 21, 50, 0.6);
+}
+
+.avatarFallback {
+  object-fit: contain;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+.avatarSkeleton {
+  flex-shrink: 0;
+}
+
+.headings {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-top: 4px;
+  flex: 1;
+}
+
+.title {
+  margin: 0;
+  font-family: $font-heading;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  color: $ink;
+  max-width: 85%;
+}
+
+.eventLink {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: $brand;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #373e51;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px 4px 4px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 14px -8px var(--chip-shadow);
+
+  strong {
+    font-weight: 700;
+    color: #fff;
+  }
+}
+
+.chipBrand {
+  --chip-bg: #{$brand};
+  --chip-shadow: rgba(163, 21, 52, 0.45);
+}
+
+.chipInk {
+  --chip-bg: #d54856;
+  --chip-shadow: rgba(144, 43, 77, 0.4);
+}
+
+.chipIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.illustration {
+  position: absolute;
+  flex-shrink: 0;
+  width: 182px;
+  height: auto;
+  // Presa ao header (não ao painel) para descer junto quando as abas de evento aparecem.
+  right: 4px;
+  top: -13px;
+  margin: -16px -12px -12px 0;
+}
+
+.illustrationImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+  opacity: 0.45;
+}
+
+
+// O layout vem do trilho do ProjectsSlider; aqui só trava a rolagem enquanto carrega.
+.skeletonTrack.skeletonTrack {
+  overflow: hidden;
+}
+
+// Card do skeleton sem a sombra vinho e sem o "levantar" do hover do card real.
+.skeletonCard.skeletonCard {
+  box-shadow: none;
+  pointer-events: none;
+}
+
+// Duas linhas de 1.25em (a mesma altura do título real, que reserva 2 linhas).
+.skeletonTitle {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+@include is-tablet-small-down {
+  .panel {
+    padding: 24px 24px 20px;
+  }
+
+  .illustration {
+    display: none;
+  }
+
+  .title {
+    font-size: 1.3125rem;
+    max-width: 100%;
+  }
+
+}
+
+@include is-mobile-large-down {
+  .panel {
+    padding: 20px 16px 18px;
+    border-radius: 20px;
+  }
+
+  .illustration {
+    display: none;
+  }
+
+  .identity {
+    gap: 12px;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+  }
+
+  .avatar {
+    width: 52px;
+    height: 52px;
+    font-size: 1rem;
+  }
+
+  .avatarSkeleton {
+    width: 52px !important;
+    height: 52px !important;
+  }
+
+  .headings {
+    padding-top: 0;
+    text-align: center;
+    align-items: center;
+  }
+
+  .title {
+    font-size: 1.2rem;
+  }
+
+  .subtitle {
+    font-size: 0.875rem;
+  }
+
+  .chips {
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .chip {
+    gap: 6px;
+    padding: 3px 12px 3px 3px;
+    font-size: 0.8125rem;
+  }
+
+  .chipIcon {
+    width: 22px;
+    height: 22px;
+
+    svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+}

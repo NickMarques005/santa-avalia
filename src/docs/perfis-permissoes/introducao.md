@@ -12,9 +12,9 @@ O Santa Avalia tem três papéis globais. O papel define o que você acessa no s
 
 ## Como o papel é definido
 
-- **No cadastro, você escolhe o papel.** Gerente e Administrador exigem e-mail institucional (por padrão `@unisanta.br`; a exigência é configurada no servidor).
-- Com e-mail externo, a conta fica **aguardando aprovação** e uma solicitação vai ao Administrador. Veja [Cadastro e Acesso](/documentacao/conta/acesso).
-- Quem tem e-mail institucional pode **pedir troca de papel**; o Administrador analisa.
+- **No cadastro, você escolhe o papel.** O Administrador define, por papel, se é preciso e-mail institucional para criar conta ou entrar (por padrão, nada é exigido).
+- Com e-mail externo, a conta de Administrador (e de outros papéis, se ele configurar) fica **aguardando aprovação** e uma solicitação vai ao Administrador. Veja [Cadastro e Acesso](/documentacao/conta/acesso).
+- Você pode **pedir troca de papel** para os papéis em que sua conta consegue entrar; o Administrador analisa.
 - O Administrador também altera o papel de qualquer usuário. Gerentes não alteram o papel global de ninguém.
 
 ## Papel global e papel no evento

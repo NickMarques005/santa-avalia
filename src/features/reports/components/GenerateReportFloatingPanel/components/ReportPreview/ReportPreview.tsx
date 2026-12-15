@@ -16,7 +16,7 @@ import {
   PREVIEW_PROJECT_COLUMNS,
   PREVIEW_PROJECT_COLUMN_LABELS,
   PREVIEW_QUOTE,
-  PREVIEW_RANKED_TABLE,
+  PREVIEW_GRADES_TABLE,
   PREVIEW_SCATTER_POINTS,
   PREVIEW_TABLES,
   type PreviewBar,
@@ -39,7 +39,6 @@ interface ReportPreviewProps {
   tableTheme?: XlsxThemeId;
   blocks: ReportBlockDefinition[];
   selectedBlockIds: string[];
-  topN: number;
 }
 
 const Bars: React.FC<{ items: PreviewBar[] }> = ({ items }) => (
@@ -90,7 +89,7 @@ const Scatter: React.FC = () => (
   </div>
 );
 
-const renderWidget = (block: ReportBlockDefinition, topN: number): React.ReactNode => {
+const renderWidget = (block: ReportBlockDefinition): React.ReactNode => {
   switch (PREVIEW_BLOCK_KIND[block.id]) {
     case "bars":
       return (
@@ -108,10 +107,8 @@ const renderWidget = (block: ReportBlockDefinition, topN: number): React.ReactNo
       ) : (
         <Columns values={PREVIEW_PROJECT_COLUMNS} labels={PREVIEW_PROJECT_COLUMN_LABELS} />
       );
-    case "table": {
-      const rows = PREVIEW_TABLES[block.id] ?? [];
-      return <Rows rows={block.id === "top_n_highlight" ? rows.slice(0, Math.min(topN, rows.length)) : rows} />;
-    }
+    case "table":
+      return <Rows rows={PREVIEW_TABLES[block.id] ?? []} />;
     case "list":
       return <Rows rows={PREVIEW_LISTS[block.id] ?? []} />;
     case "chip": {
@@ -162,7 +159,7 @@ const MandatorySample: React.FC<{ type: ReportType }> = ({ type }) => {
 
   if (type === "comparative") {
     return (
-      <table className={styles.rankTable}>
+      <table className={styles.gradesTable}>
         <thead>
           <tr>
             <th>Projeto</th>
@@ -172,7 +169,7 @@ const MandatorySample: React.FC<{ type: ReportType }> = ({ type }) => {
           </tr>
         </thead>
         <tbody>
-          {PREVIEW_RANKED_TABLE.map((row) => (
+          {PREVIEW_GRADES_TABLE.map((row) => (
             <tr key={row.name}>
               <td>{row.name}</td>
               <td>{row.grade}</td>
@@ -213,7 +210,6 @@ const ReportPreview: React.FC<ReportPreviewProps> = ({
   tableTheme,
   blocks,
   selectedBlockIds,
-  topN,
 }) => {
   const [failedLogoUrl, setFailedLogoUrl] = useState<string | null>(null);
   const resolvedLogo = logoUrl?.trim() || DEFAULT_REPORT_LOGO;
@@ -265,9 +261,9 @@ const ReportPreview: React.FC<ReportPreviewProps> = ({
               {selectedBlocks.map((block) => (
                 <section key={block.id} className={styles.widget}>
                   <h4 className={styles.widgetTitle}>
-                    {block.id === "top_n_highlight" ? `Top ${topN} — ${block.label}` : block.label}
+                    {block.label}
                   </h4>
-                  {renderWidget(block, topN)}
+                  {renderWidget(block)}
                 </section>
               ))}
             </div>

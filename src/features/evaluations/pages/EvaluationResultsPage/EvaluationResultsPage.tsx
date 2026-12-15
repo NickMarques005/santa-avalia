@@ -233,7 +233,7 @@ const EvaluationResultsPage: React.FC = () => {
         onClose={() => setDiscardTarget(null)}
         onConfirm={handleConfirmDiscard}
         title="Descartar avaliação?"
-        description={`A avaliação de ${discardTarget?.evaluatorName ?? "este avaliador"} sai da média, do ranking e dos destaques. Você pode restaurá-la depois.`}
+        description={`A avaliação de ${discardTarget?.evaluatorName ?? "este avaliador"} sai da média e da premiação por nota. Você pode restaurá-la depois.`}
         confirmText="Descartar"
         cancelText="Cancelar"
         icon={LuX}

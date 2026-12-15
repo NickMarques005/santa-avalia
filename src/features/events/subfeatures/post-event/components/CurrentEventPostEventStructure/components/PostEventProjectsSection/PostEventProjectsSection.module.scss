@@ -146,12 +146,6 @@
   white-space: nowrap;
 }
 
-.rankCol {
-  width: 44px;
-  padding-right: 0 !important;
-  text-align: center !important;
-}
-
 .scoreCell {
   display: inline-flex;
   align-items: center;
@@ -180,65 +174,8 @@
   background: #e11d48;
 }
 
-.empty,
-.rankEmpty {
+.empty {
   color: #c3c6cc;
-}
-
-// Colocação: número simples do 4º em diante; o pódio vira medalha circular.
-.rankBadge {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: #5f6670;
-}
-
-.rankMedal {
-  border-radius: 50%;
-  border: 1px solid var(--rb-border);
-  background: var(--rb-bg);
-  color: var(--rb-text);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-
-.rank1 {
-  --rb-bg: linear-gradient(180deg, #ffe9a3 0%, #f5c84c 100%);
-  --rb-border: #e0ad2e;
-  --rb-text: #7a4d00;
-}
-
-.rank2 {
-  --rb-bg: linear-gradient(180deg, #f1f4f8 0%, #cfd7e2 100%);
-  --rb-border: #b4bfcd;
-  --rb-text: #3f4b5c;
-}
-
-.rank3 {
-  --rb-bg: linear-gradient(180deg, #f8d9bd 0%, #e0a273 100%);
-  --rb-border: #c9844f;
-  --rb-text: #6e3812;
-}
-
-// Empate: marcador pequeno no canto da medalha/número
-.rankTie {
-  position: absolute;
-  top: -5px;
-  right: -7px;
-  display: grid;
-  place-items: center;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 1px solid #e2e4e8;
-  background: #ffffff;
-  font-size: 0.6rem;
-  line-height: 1;
-  color: #5f6670;
 }
 
 .flags {

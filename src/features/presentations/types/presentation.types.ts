@@ -1,6 +1,5 @@
 import type { EvaluationTimer } from "@/shared/types/evaluation/evaluationTimer.types";
 import type { ListPagerMeta } from "@/shared/components/navigation/pagination/ListPager";
-import type { ProjectPodiumItem } from "@/shared/components/display/ranking/ProjectPodium";
 // presentation.types.ts
 import { WithAudit } from "../../../shared/types/audit/audit.types";
 import { WithLifecycle } from "../../../shared/types/lifecycle/lifecycle.types";
@@ -205,7 +204,7 @@ export interface PresentationSettings {
     allowEditAfterSubmit?: boolean;
   };
   grading?: {
-    /** Escala da nota final (resultado, ranking e corte); padrão 10. Só muda no rascunho. */
+    /** Escala da nota final (resultado e corte); padrão 10. Só muda no rascunho. */
     maxGrade?: number;
     /** Nota de corte: maior que 0 e menor que `maxGrade`; null = sem Aprovado/Reprovado. */
     passingGrade?: number | null;
@@ -359,11 +358,9 @@ export interface PresentationProjectResult {
   grade: number | null;
   /** Pela nota de corte; null = sem corte ou sem nota. */
   passed?: boolean | null;
-  /** 1 = melhor; empate divide a posição; null = sem nota. */
-  position: number | null;
   submittedCount: number;
   totalCount: number;
-  /** Todas as avaliações do projeto foram "não compareceu": não apresentou (fica fora do ranking). */
+  /** Todas as avaliações do projeto foram "não compareceu": não apresentou (fica sem nota). */
   noShow?: boolean;
   /** Avaliadores distintos que enviaram avaliação do projeto (e quantos deles são externos). */
   evaluatorCount?: number;
@@ -371,8 +368,8 @@ export interface PresentationProjectResult {
   forms: Array<{ formId: string; title: string; grade: number | null; submittedCount: number; totalCount: number }>;
 }
 
-/** Página do resultado: `ranking` = só com nota; `all` = todos (ranking primeiro, depois os sem nota); `projects` = todos em ordem alfabética. */
-export type PresentationResultsScope = "ranking" | "all" | "projects";
+/** Ordem da página do resultado: `name` (padrão) ou `gradeDesc` (só gestão; quem não gerencia recebe sempre `name`). */
+export type PresentationResultsSort = "name" | "gradeDesc";
 
 export interface PresentationResultEvaluation {
   id: string;
@@ -449,8 +446,8 @@ export interface PresentationResults {
   /** A nota do projeto usa os pesos por formulário. */
   weighted?: boolean;
   summary: PresentationResultsSummary;
-  /** 1º–3º (empates incluídos), fora da paginação. */
-  podium: ProjectPodiumItem[];
+  /** Quando a premiação foi divulgada; null = não divulgada. */
+  awardsPublishedAt: string | null;
   projects: PresentationProjectResult[];
   /** Gestão: todas; participante: só as próprias. */
   evaluations: PresentationResultEvaluation[];

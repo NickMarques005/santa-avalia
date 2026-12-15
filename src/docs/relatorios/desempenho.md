@@ -1,6 +1,6 @@
 # Relatório do Evento e Comparativo
 
-Duas visões do evento inteiro, ambas sobre o **resultado consolidado**: a mesma nota e a mesma posição da tela de resultados.
+Duas visões do evento inteiro, ambas sobre o **resultado consolidado**: a mesma nota da tela de resultados. Nenhum relatório mostra posição ou ranking.
 
 ## Relatório do Evento
 
@@ -8,7 +8,8 @@ O resumo mostra a situação do resultado (final ou parcial), o método de conso
 
 Peças opcionais:
 
-- **Ranking de projetos:** posição, nota e percentual, com uma nota por formulário quando o evento tem mais de um. Empates dividem a posição (1, 1, 3) e projetos sem nota ficam no fim.
+- **Notas dos projetos:** nota e percentual de cada projeto, em ordem alfabética, com uma nota por formulário quando o evento tem mais de um.
+- **Premiação:** as premiações do evento e os projetos premiados de cada uma.
 - **Avaliações realizadas:** uma linha por avaliação concluída, válida ou descartada.
 - **Distribuição de notas:** quantos projetos caíram em cada faixa de 0 a 10, com nota normalizada para comparar formulários de escalas diferentes.
 - **Participação dos avaliadores:** avaliações atribuídas, concluídas, pendentes e não realizadas, com taxa de conclusão.
@@ -19,14 +20,14 @@ Peças opcionais:
 
 ## Relatório Comparativo
 
-Foco no ranking, que sempre inclui posição, nota, **desvio padrão** entre avaliadores e número de avaliações. Peças opcionais:
+Foco na comparação entre projetos: a tabela de notas (ordem alfabética) sempre inclui nota, **desvio padrão** entre avaliadores e número de avaliações. Peças opcionais:
 
-- **Destaque top N:** os N melhores (de 1 a 20); quem empata na posição de corte entra junto.
+- **Premiação:** as premiações do evento e os projetos premiados.
 - **Comparação por critério:** aproveitamento médio de cada projeto em cada critério.
 - **Sinalização de atenção:** projetos abaixo da referência, com avaliação destoante ou sem nota, com o motivo.
 - **Gráfico de dispersão:** nota por número de avaliações; poucas avaliações indicam nota menos confiável.
 
-O Comparativo pode ser **filtrado por disciplina**, e nos dois relatórios o ranking pode ser **agrupado por disciplina** (veja [Personalização](/documentacao/relatorios/personalizacao)).
+O Comparativo pode ser **filtrado por disciplina**, e nos dois relatórios a tabela de notas pode ser **agrupada por disciplina** (veja [Personalização](/documentacao/relatorios/personalizacao)).
 
 ## Resultado parcial e final
 

@@ -1,13 +1,13 @@
 import React from "react";
-import { LuCircleCheck, LuCircleX, LuTrophy, LuUsers } from "react-icons/lu";
+import { LuCircleCheck, LuCircleX, LuUsers } from "react-icons/lu";
 import styles from "./EvaluatorProjectResultCard.module.scss";
 import type { EvaluatorProjectResultCardProps } from "./types";
 import EventResourceStatusBadge from "@/features/events/components/EventResourceStatusBadge";
 import { NO_GRADE_LABEL, formatFinalGrade, hasFinalGrade } from "@/shared/utils/points/formatFinalGrade";
 
 /**
- * Resultado do PROJETO para quem o avaliou (evento terminado e `evaluation.resultsVisibleToEvaluators` ligado): nota,
- * posição e nota por formulário. Sem pesos, descartes nem notas dos outros avaliadores — isso é da organização.
+ * Resultado do PROJETO para quem o avaliou (evento terminado e `evaluation.resultsVisibleToEvaluators` ligado): nota
+ * e nota por formulário. Sem pesos, descartes nem notas dos outros avaliadores — isso é da organização.
  */
 const EvaluatorProjectResultCard: React.FC<EvaluatorProjectResultCardProps> = ({
   result,
@@ -15,10 +15,6 @@ const EvaluatorProjectResultCard: React.FC<EvaluatorProjectResultCardProps> = ({
   partialNote = "Resultado parcial: ainda pode mudar até o evento ser encerrado.",
 }) => {
   const graded = hasFinalGrade(result.displayScore);
-  const positionLabel =
-    result.rank === null
-      ? "Sem posição"
-      : `${result.rank}º de ${result.rankedCount}${result.tied ? " (empate)" : ""}`;
 
   return (
     <section className={styles.card}>
@@ -40,14 +36,6 @@ const EvaluatorProjectResultCard: React.FC<EvaluatorProjectResultCardProps> = ({
           <span className={styles.grade}>
             {graded ? formatFinalGrade(result.displayScore) : NO_GRADE_LABEL}
             {graded && <span className={styles.gradeMax}>/ {result.displayMaxScore}</span>}
-          </span>
-        </div>
-
-        <div className={styles.block}>
-          <span className={styles.label}>Posição</span>
-          <span className={styles.stat}>
-            <LuTrophy size={16} />
-            {positionLabel}
           </span>
         </div>
 

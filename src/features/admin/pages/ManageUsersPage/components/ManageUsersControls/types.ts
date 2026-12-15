@@ -13,6 +13,7 @@ export interface ManageUsersControlsProps {
   className?: string;
   onCreateUser?: (payload?: unknown) => void;
   onExport?: () => void;
+  onOpenAccessPolicy?: () => void;
   isExporting?: boolean;
   pendingRequestCount?: number;
   // Seleção

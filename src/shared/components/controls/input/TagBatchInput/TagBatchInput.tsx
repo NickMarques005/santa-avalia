@@ -67,13 +67,15 @@ const TagBatchInput: React.FC<TagBatchInputProps> = ({
           />
         </div>
 
-        <Button
-          leftIcon={LuPlus}
-          onClick={onCommit}
-          disabled={staged.length === 0}
-        >
-          {commitLabel}
-        </Button>
+        {onCommit && (
+          <Button
+            leftIcon={LuPlus}
+            onClick={onCommit}
+            disabled={staged.length === 0}
+          >
+            {commitLabel}
+          </Button>
+        )}
       </div>
 
       {hint && (

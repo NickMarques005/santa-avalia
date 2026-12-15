@@ -28,5 +28,7 @@ export interface SettingsCheckboxMatrixProps<C extends string = string> {
   showHeader?: boolean;
   // Prefixo do aria-label de cada checkbox.
   ariaLabel?: string;
+  // Carregando: cada célula vira um bloco do tamanho do checkbox, então a altura não muda quando o dado chega.
+  loading?: boolean;
   className?: string;
 }

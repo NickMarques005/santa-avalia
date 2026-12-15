@@ -321,3 +321,10 @@
     text-align: left;
   }
 }
+
+// Selos de premiação do projeto (resultados divulgados).
+.awards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

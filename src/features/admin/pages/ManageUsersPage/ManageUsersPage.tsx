@@ -26,9 +26,12 @@ import { useAdminUserTrash } from "@/features/admin/hooks/useAdminUserTrash";
 import AdminUserActionPanels from "@/features/admin/components/AdminUserActionPanels";
 import { useUser } from "@/app/contexts/global/user/UserContext";
 import { isSelfUser } from "@/features/admin/helpers/isSelfUser";
+import { useOverlayPanelToggle } from "@/shared/hooks/toggle/useOverlayPanelToggle";
+import AccessPolicyFloatingPanel from "./components/AccessPolicyFloatingPanel";
 
 const ManageUsersPage: React.FC = () => {
   const { isTabletDown, isMobileLargeDown } = useResponsive();
+  const accessPolicyPanel = useOverlayPanelToggle();
 
   const {
     filteredUsers,
@@ -157,6 +160,7 @@ const ManageUsersPage: React.FC = () => {
               setSearchQuery={setSearchQuery}
               onCreateUser={createPanel.open}
               onExport={() => handleExport("xlsx")}
+              onOpenAccessPolicy={() => accessPolicyPanel.open()}
               isExporting={isExporting}
               pendingRequestCount={pendingRequestCount}
               selectionMode={userSelection.selectionMode}
@@ -226,6 +230,8 @@ const ManageUsersPage: React.FC = () => {
         icon={LuTrash2}
         iconSize={32}
       />
+
+      <AccessPolicyFloatingPanel isOpen={accessPolicyPanel.isOpen} onClose={accessPolicyPanel.close} />
 
       <ChooseExportThemeFloatingPanel
         isOpen={isExportPanelOpen}

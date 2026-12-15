@@ -21,7 +21,7 @@ import type {
   PresentationStatus,
   PresentationEvaluationItem,
   PresentationResults,
-  PresentationResultsScope,
+  PresentationResultsSort,
   PresentationProjectProgress,
   PresentationOpenForm,
   PresentationMyEvaluationsFilter,
@@ -144,8 +144,8 @@ export function usePresentationFormUsage(formId: string | undefined, enabled = t
 }
 
 /**
- * Sem `page`: o resultado completo. Com `page`: a página do ranking (`scope: "ranking"`, só com nota) ou de todos os
- * projetos (`scope: "all"`, o ranking primeiro e depois os sem nota) + o resumo geral.
+ * Sem `page`: o resultado completo. Com `page`: uma página dos projetos (`sort`: nome ou maior nota, só a gestão;
+ * `graded`: só os com nota) + o resumo geral. Não existe posição.
  */
 export function useGetPresentationResults(
   presentationId: string | undefined,
@@ -154,14 +154,15 @@ export function useGetPresentationResults(
     live = false,
     page,
     limit = 8,
-    scope = "ranking",
-  }: { enabled?: boolean; live?: boolean; page?: number; limit?: number; scope?: PresentationResultsScope } = {},
+    sort = "name",
+    graded = false,
+  }: { enabled?: boolean; live?: boolean; page?: number; limit?: number; sort?: PresentationResultsSort; graded?: boolean } = {},
 ) {
   return useRequestQuery<Response<PresentationResults, PageMeta>>(
-    [...presentationResultsKey(presentationId ?? ""), page ?? "all", page ? limit : "all", page ? scope : "all"],
+    [...presentationResultsKey(presentationId ?? ""), page ?? "all", page ? limit : "all", page ? `${sort}:${graded}` : "all"],
     {
       endpoint: PRESENTATION_ENDPOINTS.RESULTS(presentationId ?? ""),
-      queryParams: page ? { page, limit, scope } : undefined,
+      queryParams: page ? { page, limit, sort, ...(graded ? { graded: true } : {}) } : undefined,
     },
     {
       enabled: !!presentationId && enabled,

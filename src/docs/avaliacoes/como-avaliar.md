@@ -14,7 +14,7 @@ Depende de como o formulário foi configurado:
 
 - **Pontuação automática:** a nota é calculada a partir das respostas e das rubricas selecionadas. Se uma questão de pontuação manual foi respondida, informe o nível ou a nota da rubrica antes de enviar; senão o envio é bloqueado, para a nota não sair menor do que deveria.
 - **Nota final informada por você:** quando o organizador exige, é preciso informar uma nota entre 0 e a nota máxima do formulário (até 2 casas decimais). Sem ela, não há envio.
-- **Sem nota** (padrão): o formulário só coleta respostas. A avaliação conclui normalmente como **Sem nota** e não entra em médias nem rankings.
+- **Sem nota** (padrão): o formulário só coleta respostas. A avaliação conclui normalmente como **Sem nota** e não entra em médias.
 
 ## Quando a avaliação fica somente leitura
 
@@ -51,4 +51,4 @@ Se a sessão do projeto termina e você ainda não iniciou a avaliação, ela pa
 
 ## Resultados
 
-Depois do evento, a nota e a posição dos projetos que você avaliou só aparecem para você se o organizador ativar **Resultado visível aos avaliadores** (padrão: desligado). As notas dos outros avaliadores ficam sempre restritas à organização.
+Depois do evento, a nota dos projetos que você avaliou só aparecem para você se o organizador ativar **Resultado visível aos avaliadores** (padrão: desligado). As notas dos outros avaliadores ficam sempre restritas à organização.

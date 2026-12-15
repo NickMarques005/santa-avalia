@@ -235,7 +235,6 @@ const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
         tableTheme={form.resolvedAppearance.tableTheme}
         blocks={form.blocks}
         selectedBlockIds={form.selectedBlockIds}
-        topN={form.topN}
       />
     ) : (
       <EmptyStateFallback
@@ -378,8 +377,6 @@ const CreateReportWorkspace: React.FC<CreateReportWorkspaceProps> = ({
                 selectedIds={form.selectedBlockIds}
                 isBlockDisabled={form.isBlockDisabled}
                 onToggle={form.toggleBlock}
-                topN={form.topN}
-                onTopNChange={form.setTopN}
                 mandatoryContent={REPORT_TYPE_MANDATORY_CONTENT[form.type]}
               />
               {form.canGroupBy && (

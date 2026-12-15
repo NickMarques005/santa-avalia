@@ -29,11 +29,11 @@ export interface EventClosePreview {
   projects: {
     // Projetos publicados do evento.
     total: number;
-    // Sem nenhuma avaliação válida (concluída, com nota, não descartada): ficam sem nota e fora do ranking.
+    // Sem nenhuma avaliação válida (concluída, com nota, não descartada): ficam sem nota.
     withoutGrade: number;
   };
-  // Algum projeto terá nota. `false` ⇒ o evento fecha SEM ranking.
-  rankingExpected: boolean;
+  // Algum projeto terá nota. `false` ⇒ o evento fecha sem nenhuma nota.
+  gradesExpected: boolean;
   // Formulários publicados do evento que serão encerrados junto com ele.
   formsToClose: number;
   // Relatórios `on_event_complete` cadastrados — disparam logo após o resultado ser congelado.

@@ -14,11 +14,11 @@ O Santa Avalia é mantido por uma equipe fechada e **não aceita contribuições
 
 | Repositório | Branch de produção | Deploy |
 | --- | --- | --- |
-| santa-avalia | `new-develop` | Railway, a cada push |
+| santa-avalia | `main` | Railway, a cada push |
 | santa-avalia-api | `main` | Railway (Dockerfile), a cada push |
 | santa-avalia-auth | `main` | Railway, a cada push |
 
-Como um push no branch de produção **publica direto**, trabalhe num branch próprio (`feat/premiacao`, `fix/login-sso`) e só junte ao branch de produção depois de validar.
+Como um push no branch de produção **publica direto**, o trabalho do dia a dia acontece no `new-develop` (no auth, num branch próprio). Depois de validado, o `new-develop` entra no `main` por fast-forward: `git checkout main && git merge --ff-only new-develop && git push`.
 
 Quando uma mudança atravessa repositórios (por exemplo, uma rota nova na API usada pelo app), suba **primeiro a API** e depois o front, para o app nunca chamar uma rota que ainda não existe.
 

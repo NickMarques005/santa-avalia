@@ -1,5 +1,12 @@
 import React, { useState } from "react";
-import { LuArrowDown, LuArrowUp, LuAward, LuPencil, LuPlus, LuTrash2 } from "react-icons/lu";
+import {
+  LuArrowDown,
+  LuArrowUp,
+  LuAward,
+  LuPencil,
+  LuPlus,
+  LuTrash2,
+} from "react-icons/lu";
 import ContentSection from "@/shared/components/composition/section/ContentSection";
 import Button from "@/shared/components/controls/toggle/button/Button";
 import IconToggleButton from "@/shared/components/controls/toggle/button/IconToggleButton";
@@ -7,9 +14,17 @@ import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptySt
 import ConfirmationFloatingPanel from "@/shared/components/overlay/floating-panel/ConfirmationFloatingPanel";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import AwardCard from "@/features/awards/components/AwardCard";
+import { describeAwardCriteria } from "@/features/awards/helpers/awardCriteria";
 import AwardFormFloatingPanel from "@/features/awards/components/AwardFormFloatingPanel";
-import { useDeleteAward, useGetAwards, useReorderAwards } from "@/features/awards/services/awards.api";
-import type { Award, AwardOwner, AwardsList } from "@/features/awards/types/award.types";
+import {
+  useDeleteAward,
+  useGetAwards,
+  useReorderAwards,
+} from "@/features/awards/services/awards.api";
+import type {
+  Award,
+  AwardOwner,
+} from "@/features/awards/types/award.types";
 import styles from "./AwardsManageSection.module.scss";
 
 /** Mesmo teto do backend (`MAX_AWARDS_PER_OWNER`). */
@@ -26,25 +41,14 @@ interface AwardsManageSectionProps {
   className?: string;
 }
 
-const formatScore = (value: number) => value.toLocaleString("pt-BR", { maximumFractionDigits: 2 });
-
-const ruleSummary = (award: Award, list: AwardsList) => {
-  const manual = award.winners.filter((winner) => winner.source === "manual").length;
-  if (award.rule.type === "manual") return `Escolhidos à mão · ${award.winners.length} premiado(s)`;
-  const minScore = ((award.rule.minPercentage ?? 0) * list.maxScore) / 100;
-  const disciplines = list.disciplines.filter((discipline) => award.rule.disciplineIds.includes(discipline.id)).map((d) => d.name);
-  return [
-    `Nota mínima ${formatScore(minScore)}/${list.maxScore}`,
-    disciplines.length > 0 ? disciplines.join(", ") : null,
-    `${award.ruleMatchCount} pela regra`,
-    manual > 0 ? `${manual} à mão` : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
-};
-
 // Premiação de um evento/apresentação. Gestão monta os prêmios; os demais só veem os premiados depois da divulgação.
-const AwardsManageSection: React.FC<AwardsManageSectionProps> = ({ owner, canManage, headerAction, lockedHint, className }) => {
+const AwardsManageSection: React.FC<AwardsManageSectionProps> = ({
+  owner,
+  canManage,
+  headerAction,
+  lockedHint,
+  className,
+}) => {
   const { data: list, isLoading, isError } = useGetAwards(owner);
   const [editing, setEditing] = useState<Award | null | undefined>(undefined);
   const [deleting, setDeleting] = useState<Award | null>(null);
@@ -58,7 +62,10 @@ const AwardsManageSection: React.FC<AwardsManageSectionProps> = ({ owner, canMan
   const move = (index: number, delta: number) => {
     const ids = items.map((award) => award.id);
     [ids[index], ids[index + delta]] = [ids[index + delta], ids[index]];
-    reorderMutation.mutate({ ids }, { onError: (e) => error(e.message || "Não foi possível reordenar.") });
+    reorderMutation.mutate(
+      { ids },
+      { onError: (e) => error(e.message || "Não foi possível reordenar.") },
+    );
   };
 
   const confirmDelete = async () => {
@@ -68,14 +75,25 @@ const AwardsManageSection: React.FC<AwardsManageSectionProps> = ({ owner, canMan
       success(`"${deleting.name}" foi removida.`, "Premiação removida");
       setDeleting(null);
     } catch (e) {
-      error(e instanceof Error && e.message ? e.message : "Não foi possível remover a premiação.");
+      error(
+        e instanceof Error && e.message
+          ? e.message
+          : "Não foi possível remover a premiação.",
+      );
     }
   };
 
   const renderActions = (award: Award, index: number) =>
     editable ? (
       <>
-        <IconToggleButton icon={LuArrowUp} ariaLabel="Subir" size="xs" variant="ghost" disabled={index === 0} onClick={() => move(index, -1)} />
+        <IconToggleButton
+          icon={LuArrowUp}
+          ariaLabel="Subir"
+          size="xs"
+          variant="ghost"
+          disabled={index === 0}
+          onClick={() => move(index, -1)}
+        />
         <IconToggleButton
           icon={LuArrowDown}
           ariaLabel="Descer"
@@ -84,21 +102,41 @@ const AwardsManageSection: React.FC<AwardsManageSectionProps> = ({ owner, canMan
           disabled={index === items.length - 1}
           onClick={() => move(index, 1)}
         />
-        <IconToggleButton icon={LuPencil} ariaLabel="Editar premiação" size="xs" variant="ghost" onClick={() => setEditing(award)} />
-        <IconToggleButton icon={LuTrash2} ariaLabel="Remover premiação" size="xs" variant="ghost" onClick={() => setDeleting(award)} />
+        <IconToggleButton
+          icon={LuPencil}
+          ariaLabel="Editar premiação"
+          size="xs"
+          variant="ghost"
+          onClick={() => setEditing(award)}
+        />
+        <IconToggleButton
+          icon={LuTrash2}
+          ariaLabel="Remover premiação"
+          size="xs"
+          variant="ghost"
+          onClick={() => setDeleting(award)}
+        />
       </>
     ) : null;
 
   const renderBody = () => {
-    if (isError) return <p className={styles.muted}>Não foi possível carregar a premiação.</p>;
-    if (isLoading || !list) return <p className={styles.muted}>Carregando a premiação…</p>;
+    if (isError)
+      return (
+        <p className={styles.muted}>Não foi possível carregar a premiação.</p>
+      );
+    if (isLoading || !list)
+      return <p className={styles.muted}>Carregando a premiação…</p>;
     if (items.length === 0) {
       return (
         <EmptyStateFallback
           size="small"
           variant="minimal"
           icon={<LuAward size={22} />}
-          title={canManage ? "Nenhuma premiação criada" : "Nenhuma premiação divulgada"}
+          title={
+            canManage
+              ? "Nenhuma premiação criada"
+              : "Nenhuma premiação divulgada"
+          }
           description={
             canManage
               ? "Reconheça os projetos de destaque com prêmios definidos por nota mínima ou por escolha da organização. Após a divulgação, os premiados ficam visíveis aos participantes."
@@ -114,7 +152,7 @@ const AwardsManageSection: React.FC<AwardsManageSectionProps> = ({ owner, canMan
             key={award.id}
             award={award}
             maxScore={canManage ? list.maxScore : undefined}
-            meta={canManage ? ruleSummary(award, list) : undefined}
+            criteria={canManage ? describeAwardCriteria(award, list) : undefined}
             actions={renderActions(award, index)}
           />
         ))}
@@ -128,7 +166,8 @@ const AwardsManageSection: React.FC<AwardsManageSectionProps> = ({ owner, canMan
       description={
         canManage
           ? list?.published
-            ? lockedHint ?? "A premiação está divulgada. Retire a divulgação para editar."
+            ? (lockedHint ??
+              "A premiação está divulgada. Retire a divulgação para editar.")
             : "Prévia provisória: os premiados por nota acompanham as notas até a divulgação."
           : undefined
       }
@@ -138,7 +177,13 @@ const AwardsManageSection: React.FC<AwardsManageSectionProps> = ({ owner, canMan
         <div className={styles.headerActions}>
           {headerAction}
           {editable && items.length < MAX_AWARDS && (
-            <Button size="sm" variant="outline" scheme="neutral" leftIcon={LuPlus} onClick={() => setEditing(null)}>
+            <Button
+              size="sm"
+              variant="outline"
+              scheme="neutral"
+              leftIcon={LuPlus}
+              onClick={() => setEditing(null)}
+            >
               Nova premiação
             </Button>
           )}
@@ -164,7 +209,11 @@ const AwardsManageSection: React.FC<AwardsManageSectionProps> = ({ owner, canMan
         danger
         icon={LuTrash2}
         title="Remover premiação?"
-        description={deleting ? `"${deleting.name}" deixa de existir; os projetos não perdem nada além do prêmio.` : undefined}
+        description={
+          deleting
+            ? `"${deleting.name}" deixa de existir; os projetos não perdem nada além do prêmio.`
+            : undefined
+        }
         confirmText="Remover"
       />
     </ContentSection>

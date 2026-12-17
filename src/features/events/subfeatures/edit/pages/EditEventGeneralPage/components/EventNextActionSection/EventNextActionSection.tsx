@@ -12,6 +12,7 @@ const EventNextActionSection: React.FC<EventNextActionSectionProps> = ({
 }) => {
   const titleId = useId();
   const {
+    eyebrow = "Próxima ação",
     icon: Icon,
     tone,
     title,
@@ -33,7 +34,7 @@ const EventNextActionSection: React.FC<EventNextActionSectionProps> = ({
             <Icon size={26} />
           </span>
           <div className={styles.titleWrapper}>
-            <span className={styles.eyebrow}>Próxima ação</span>
+            <span className={styles.eyebrow}>{eyebrow}</span>
             <h3 id={titleId} className={styles.title}>
               {title}
             </h3>

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useLayoutEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 import styles from "./ProjectsSlider.module.scss";
@@ -37,7 +37,9 @@ const ProjectsSlider: React.FC<ProjectsSliderProps> = ({ label, children }) => {
     });
   }, []);
 
-  useEffect(() => {
+  // Layout effect: mede antes da primeira pintura. Com useEffect o trilho nascia sem dots (pages: 1) e eles surgiam
+  // um frame depois — a seção "pulava" de altura a cada troca de evento (o slider remonta por evento).
+  useLayoutEffect(() => {
     const track = trackRef.current;
     if (!track) return;
     sync();

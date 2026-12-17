@@ -6,6 +6,7 @@ import {
   LuCalendarClock,
   LuCalendarRange,
   LuChartBar,
+  LuCircleCheckBig,
   LuCopy,
   LuRotateCcw,
   LuFileText,
@@ -228,34 +229,48 @@ function resolveLiveAction(
   };
 }
 
-function resolveCompletedAction(
+// Terminado: falta divulgar os resultados → pós-evento; divulgados → jornada concluída (sem próxima ação).
+function resolveFinishedAction(
   input: NextActionInput,
   handlers: NextActionHandlers,
 ): EventNextAction {
+  const publishedAt = input.event.lifecycle?.resultsPublishedAt ?? null;
+  const ended = {
+    id: "ended",
+    icon: LuCalendarCheck,
+    label: "Encerrado em",
+    value: formatDateTime(resolveEventSchedule(input.event).endAt),
+  };
+
+  if (!publishedAt) {
+    return {
+      key: "publish_results",
+      tone: "brand",
+      icon: LuTrophy,
+      title: "Divulgar resultados",
+      description:
+        "O evento foi encerrado. Revise as notas e a premiação no pós-evento e divulgue os resultados.",
+      highlights: highlights(ended, ...structureHighlights(input)),
+      cta: { label: "Ir para o pós-evento", icon: LuChartBar, onClick: handlers.goToPostEvent },
+      pendingsTitle: null,
+      pendings: [],
+    };
+  }
+
   return {
-    key: "generate_reports",
+    key: "journey_completed",
+    eyebrow: "Tudo pronto",
     tone: "success",
-    icon: LuChartBar,
-    title: "Gerar relatórios",
+    icon: LuCircleCheckBig,
+    title: "Jornada concluída",
     description:
-      "O evento foi encerrado. Gere os relatórios com os resultados e o desempenho das avaliações.",
+      "O evento foi encerrado e os resultados estão divulgados. Veja no pós-evento as notas, a premiação, a participação e os relatórios.",
     highlights: highlights(
-      { id: "ended", icon: LuCalendarCheck, label: "Encerrado em", value: formatDateTime(resolveEventSchedule(input.event).endAt) },
-      {
-        id: "results",
-        icon: LuTrophy,
-        label: "Resultados",
-        value: input.event.lifecycle?.resultsPublishedAt ? "Divulgados" : "Ainda não divulgados",
-      },
+      ended,
+      { id: "results", icon: LuTrophy, label: "Resultados divulgados em", value: formatDateTime(publishedAt) },
       ...structureHighlights(input),
     ),
-    cta: {
-      label: "Gerar relatórios",
-      icon: LuFileText,
-      onClick: handlers.goToReports,
-      disabled: !input.permissions.canGenerateReports,
-      disabledReason: "Você não tem permissão para gerar relatórios",
-    },
+    cta: { label: "Ver pós-evento", icon: LuChartBar, onClick: handlers.goToPostEvent },
     pendingsTitle: null,
     pendings: [],
   };
@@ -309,7 +324,7 @@ export function resolveEventNextAction(
       return resolveCancelledAction(input, handlers);
     case "closed":
     case "completed":
-      return resolveCompletedAction(input, handlers);
+      return resolveFinishedAction(input, handlers);
     case "in_progress":
       return resolveLiveAction(input, handlers);
     case "upcoming":

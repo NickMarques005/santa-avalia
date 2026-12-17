@@ -8,42 +8,52 @@ import { formatEventScheduleDateTime } from "@/features/events/helpers/formatEve
 import type { usePostEventPublication } from "@/features/events/hooks/usePostEventPublication";
 import images from "@/shared/utils/ui/images/images";
 import type { PostEventResultSummary } from "@/features/events/types/event.postEvent.types";
+import { useGetAwards } from "@/features/awards/services/awards.api";
+import ResultPreviewIllustration from "./components/ResultPreviewIllustration";
+import { buildResultPreviewData } from "./helpers/resultPreviewData";
 import styles from "./PostEventResultCard.module.scss";
 
 interface PostEventResultCardProps {
+  eventId: string;
+  eventName: string;
   eventSlug: string;
+  /** `settings.evaluation.showGradesToPublic`. */
+  gradesPublic: boolean;
   result: PostEventResultSummary | null;
   publication: ReturnType<typeof usePostEventPublication>;
 }
 
-const ResultIllustration: React.FC = () => (
-  <img
-    className={styles.illustration}
-    src={images.event_images.illustrations.post_event_results_illustration}
-    alt=""
-    aria-hidden="true"
-    decoding="async"
-  />
-);
-
-// Prévia da tela de resultados (a imagem entra depois). No card estreito a ilustração sai da coluna do texto
-// e vem para cá, no recorte circular do canto inferior esquerdo da prévia.
-const ResultPreview: React.FC = () => (
-  <div className={styles.previewArea} aria-hidden="true">
-    <div className={styles.preview} />
-    <img
-      className={styles.previewIllustration}
-      src={images.event_images.illustrations.post_event_results_illustration}
-      alt=""
-      decoding="async"
-    />
+// Prévia da página pública de resultados, no topo do card. Sem nenhuma nota (ou sem acesso às notas) a prévia
+// fica em placeholder e ganha o recorte circular com o ícone 3D no canto inferior esquerdo.
+const ResultPreview: React.FC<{ notched: boolean; children: React.ReactNode }> = ({ notched, children }) => (
+  <div className={clsx(styles.previewArea, notched && styles.previewNotched)} aria-hidden="true">
+    <div className={styles.preview}>{children}</div>
+    {notched && (
+      <img
+        className={styles.previewIllustration}
+        src={images.event_images.illustrations.post_event_results_illustration}
+        alt=""
+        decoding="async"
+      />
+    )}
   </div>
 );
 
-const PostEventResultCard: React.FC<PostEventResultCardProps> = ({ eventSlug, result, publication }) => {
+const PostEventResultCard: React.FC<PostEventResultCardProps> = ({
+  eventId,
+  eventName,
+  eventSlug,
+  gradesPublic,
+  result,
+  publication,
+}) => {
   const openPublicPage = () => window.open(publicEventUrl(eventSlug), "_blank", "noopener,noreferrer");
   const hasGrades = (result?.gradedCount ?? 0) > 0;
   const isPublished = Boolean(result?.publishedAt);
+  // Mesma query da seção de premiação (cache compartilhado); quem não gerencia só a recebe depois da divulgação.
+  const { data: awardsList } = useGetAwards({ type: "event", id: eventId }, publication.canManage || isPublished);
+  // Sem nenhuma nota, notas e premiação ficam em placeholder. Quem não gerencia nunca recebe notas (só o prêmio).
+  const previewData = hasGrades ? buildResultPreviewData(awardsList) : { projects: [], awards: [] };
 
   const publishButton = (
     <Button
@@ -61,24 +71,38 @@ const PostEventResultCard: React.FC<PostEventResultCardProps> = ({ eventSlug, re
   const renderBody = () => {
     if (!result) return <p className={styles.muted}>Carregando o resultado…</p>;
 
-    if (result.visibility === "hidden") {
+    const hidden = result.visibility === "hidden";
+    const preview = (
+      <ResultPreview notched={hidden || !publication.canManage || (!hasGrades && !isPublished)}>
+        <ResultPreviewIllustration
+          eventName={eventName}
+          status={isPublished ? "published" : "ready"}
+          audience={publication.canManage ? "management" : "participant"}
+          gradesPublic={gradesPublic}
+          maxScore={result.maxScore}
+          projects={previewData.projects}
+          awards={previewData.awards}
+        />
+      </ResultPreview>
+    );
+
+    if (hidden) {
       return (
-        <div className={styles.split}>
+        <div className={styles.stack}>
+          {preview}
           <div className={styles.text}>
-            <ResultIllustration />
             <h4>Os organizadores ainda não divulgaram o resultado</h4>
             <p>{publication.blockedReason ?? "A premiação e as notas ficam ocultas até a divulgação oficial."}</p>
             {publication.canManage && <div className={styles.actions}>{publishButton}</div>}
           </div>
-          <ResultPreview />
         </div>
       );
     }
 
     return (
-      <div className={styles.split}>
+      <div className={styles.stack}>
+        {preview}
         <div className={styles.text}>
-          <ResultIllustration />
           <h4>
             {!hasGrades && !isPublished
               ? "Nenhum projeto recebeu nota"
@@ -115,7 +139,6 @@ const PostEventResultCard: React.FC<PostEventResultCardProps> = ({ eventSlug, re
             )}
           </div>
         </div>
-        <ResultPreview />
       </div>
     );
   };

@@ -1,0 +1,367 @@
+// Cores da prévia (framboesa do app, simplificadas para fins visuais).
+$rose: #e11d48;
+$rose-soft: #fde8ec;
+$rose-track: #fde4e8;
+$ink: #1f2329;
+$muted: #6b7079;
+$line: #f0ecee;
+
+// Ritmo da entrada: linhas em cascata, barras crescendo, premiação por último.
+$row-step: 0.08s;
+$awards-delay: 0.5s;
+
+// Abaixo disso o pill vira só cadeado + "Prévia".
+$pill-full: 440px;
+
+// Tudo com teto: valor fluido pela largura do contêiner (cqi), preso entre mínimo e máximo em px.
+$row-font: clamp(12px, 2.6cqi, 14px);
+$row-height: clamp(36px, 7.6cqi, 44px);
+$gutter: clamp(14px, 3.6cqi, 22px);
+
+.frame {
+  container: result-preview / inline-size;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+// Ancorado no topo, centralizado e com largura máxima (fundo cinza ao redor em áreas largas). Quantas linhas
+// aparecem depende da altura disponível: o excedente é cortado e some num fade, sem cálculo em JS.
+.panel {
+  position: absolute;
+  inset: 12px 12px 0;
+  max-width: 560px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px 12px 0 0;
+  background: #ffffff;
+  box-shadow:
+    0 1px 2px rgba(31, 35, 41, 0.04),
+    0 8px 24px -14px rgba(200, 30, 74, 0.28);
+  overflow: hidden;
+  $fade: linear-gradient(to bottom, #000 calc(100% - 36px), transparent);
+  -webkit-mask-image: $fade;
+  mask-image: $fade;
+}
+
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  min-height: clamp(56px, 12cqi, 76px);
+  padding: 8px $gutter;
+  color: #ffffff;
+  background: linear-gradient(110deg, #c81e4a 0%, #d92a50 48%, #f2575f 78%, #ff6f6b 100%);
+  overflow: hidden;
+
+  // Curva clara à direita, como na página pública.
+  &::before {
+    content: "";
+    position: absolute;
+    right: -15%;
+    top: -120%;
+    width: 55%;
+    height: 260%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.bannerTitles {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.eventName {
+  overflow: hidden;
+  font-size: clamp(16px, 3.4cqi, 20px);
+  font-weight: 500;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bannerSubtitle {
+  font-size: clamp(11px, 2.4cqi, 13px);
+  opacity: 0.9;
+}
+
+// Nunca corta: não encolhe; no estreito vira só cadeado + "Prévia".
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  height: clamp(26px, 5.6cqi, 30px);
+  padding: 0 clamp(10px, 2.2cqi, 12px);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #3d434b;
+  background: #ffffff;
+
+  small {
+    font-size: 12px;
+    font-weight: 400;
+    color: $muted;
+  }
+}
+
+.pillDivider {
+  width: 1px;
+  height: 12px;
+  margin: 0 2px;
+  background: #d9d5d7;
+}
+
+.pillPublished {
+  color: #15803d;
+  background: #e7f6ec;
+}
+
+.wideOnly {
+  display: none;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(10px, 2.4cqi, 14px) $gutter 0;
+}
+
+.sectionTitle {
+  margin-bottom: 2px;
+  font-size: clamp(13px, 2.8cqi, 15px);
+  font-weight: 500;
+  color: $muted;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, clamp(5.5rem, 24cqi, 8rem)) minmax(24px, 1fr) auto;
+  align-items: center;
+  gap: clamp(10px, 2.4cqi, 14px);
+  height: $row-height;
+  border-bottom: 1px solid $line;
+  animation: rowIn 0.4s ease-out both;
+  animation-delay: calc(var(--i, 0) * #{$row-step});
+}
+
+.folder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(26px, 5.6cqi, 30px);
+  aspect-ratio: 1;
+  border-radius: 7px;
+  color: $rose;
+  background: $rose-soft;
+}
+
+.projectName {
+  overflow: hidden;
+  font-size: $row-font;
+  color: $ink;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: $rose-track;
+  overflow: hidden;
+}
+
+// Todas as barras na mesma cor: não é ranking.
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: $rose;
+  transform: scaleX(var(--value, 0));
+  transform-origin: left center;
+  animation: barGrow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  // --i é herdado da linha: a barra cresce logo depois dela aparecer.
+  animation-delay: calc(0.12s + var(--i, 0) * #{$row-step});
+}
+
+.value {
+  min-width: 2.2em;
+  font-size: $row-font;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: $ink;
+}
+
+.rowPlaceholder {
+  .folder {
+    color: #c9c4c6;
+    background: #f5f2f3;
+  }
+
+  .track {
+    background: #f3f0f1;
+  }
+
+  .value {
+    font-size: 12px;
+    color: #a3a7ae;
+  }
+}
+
+.nameSkeleton {
+  width: 80%;
+  height: 8px;
+  border-radius: 999px;
+  background: #eeeaeb;
+}
+
+// Destaque da premiação depois das linhas; aparece se sobrar altura (o resto cai no fade).
+.awardSection {
+  display: flex;
+  flex-direction: column;
+  margin-top: clamp(10px, 2.4cqi, 14px);
+}
+
+.award {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(8px, 2cqi, 12px) clamp(12px, 2.6cqi, 16px);
+  border-radius: 10px;
+  border: 1px solid #fbdde3;
+  background: #fff4f6;
+  animation: rowIn 0.45s ease-out both;
+  animation-delay: $awards-delay;
+}
+
+.awardIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: $rose;
+}
+
+.awardDivider {
+  flex-shrink: 0;
+  width: 1px;
+  align-self: stretch;
+  background: #f6c3cd;
+}
+
+.awardTexts {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+
+  > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.awardName {
+  font-size: 12px;
+  font-weight: 500;
+  color: $rose;
+}
+
+.awardProject {
+  font-size: clamp(14px, 3cqi, 16px);
+  font-weight: 500;
+  color: $ink;
+}
+
+.awardDiscipline {
+  font-size: 12px;
+  color: $muted;
+}
+
+.awardPlaceholder {
+  border-style: dashed;
+  border-color: #e7dfe1;
+  background: #fbfafa;
+
+  .awardIcon {
+    color: #c9c4c6;
+  }
+
+  .awardDivider {
+    background: #e7dfe1;
+  }
+}
+
+.awardEmpty {
+  font-size: $row-font;
+  color: #a3a7ae;
+}
+
+@container result-preview (min-width: #{$pill-full}) {
+  .wideOnly {
+    display: revert;
+  }
+
+  .narrowOnly {
+    display: none;
+  }
+
+  .pillDivider.wideOnly {
+    display: block;
+  }
+}
+
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .fill,
+  .award {
+    animation: none;
+  }
+}
+
+.sectionTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 500;
+  vertical-align: middle;
+  color: #6b7079;
+  background: #f1eff0;
+}

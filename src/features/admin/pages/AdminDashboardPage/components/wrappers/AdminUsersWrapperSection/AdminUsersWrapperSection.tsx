@@ -6,8 +6,8 @@ import AdminUsersSection from "../../sections/AdminUsersSection";
 import styles from "./AdminUsersWrapperSection.module.scss";
 import EvaluationActivitySection from "../../sections/EvaluationActivitySection";
 import AdminEventsAttentionSection from "../../sections/AdminEventsAttentionSection";
-import PendingProjectsSection from "../../sections/PendingProjectsSection";
-import FormsActivitySection from "../../sections/FormsActivitySection";
+import ProjectsOverviewSection from "../../sections/ProjectsOverviewSection";
+import FormsOverviewSection from "../../sections/FormsOverviewSection";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
 
 const AdminUsersWrapperSection: React.FC = () => {
@@ -36,10 +36,10 @@ const AdminUsersWrapperSection: React.FC = () => {
         </DashboardGridItem>
         <DashboardGrid columns="1fr 1fr" gap="md" className={styles.miniRow}>
           <DashboardGridItem>
-            <FormsActivitySection />
+            <FormsOverviewSection />
           </DashboardGridItem>
           <DashboardGridItem>
-            <PendingProjectsSection />
+            <ProjectsOverviewSection />
           </DashboardGridItem>
         </DashboardGrid>
         <DashboardGridItem>

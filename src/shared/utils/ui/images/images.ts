@@ -239,12 +239,6 @@ const event_images = {
       "https://ik.imagekit.io/ogsugi6fx/santa-avalia/post-event-archive-event-illustration.avif?updatedAt=1794166964296",
     post_event_results_illustration:
       "https://ik.imagekit.io/ogsugi6fx/santa-avalia/post-event-results-illustration.avif?updatedAt=1794183568054",
-    event_medal_gold_illustration:
-      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/event-medal-gold-illustration.avif?updatedAt=1794272163294",
-    event_medal_silver_illustration:
-      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/event-medal-silver-illustration.avif?updatedAt=1794272163283",
-    event_medal_copper_illustration:
-      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/event-medal-copper-illustration.avif?updatedAt=1794272163145",
     live_event_countdown_banner_illustration:
       "https://ik.imagekit.io/ogsugi6fx/santa-avalia/live-event-countdown-banner-illustration.avif?updatedAt=1794082618515",
     event_project_folder_illustration:
@@ -309,12 +303,10 @@ const main_images = {
       "https://ik.imagekit.io/ogsugi6fx/santa-avalia/public-project-background-illustration.webp?updatedAt=1794407749535",
     public_projects_awards_header_illustration:
       "https://ik.imagekit.io/ogsugi6fx/santa-avalia/public-project-top-10-illustration.avif?updatedAt=1794489447603",
-    project_gold_medal_illustration:
-      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/project-main-gold-medal-illustration.avif?updatedAt=1794425309997",
-    project_silver_medal_illustration:
-      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/project-main-silver-medal-illustration.avif?updatedAt=1794425309890",
-    project_copper_medal_illustration:
-      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/project-main-copper-medal-illustration.avif?updatedAt=1794425309965",
+    // Fundo da capa dos cards de premiados sem avatar (16:9; centro calmo pro ícone de pasta).
+    award_project_fallback_background_illustration:
+      "https://ik.imagekit.io/ogsugi6fx/santa-avalia/award-project-fallback-background-illustration.avif?updatedAt=1797455711670",
+    // Medalha de participação dos cards de premiados (a mesma para todos; não é colocação).
     project_common_medal_illustration:
       "https://ik.imagekit.io/ogsugi6fx/santa-avalia/project-main-common-medal-illustration.avif?updatedAt=1794425310078",
   },

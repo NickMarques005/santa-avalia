@@ -15,7 +15,7 @@ Dá para criar as premiações a qualquer momento (até antes de terminar), com 
 
 Cada premiação tem nome, descrição opcional, um ícone e uma regra:
 
-- **Escolhidos à mão:** você seleciona os projetos.
+- **Seleção manual:** você seleciona os projetos um a um, sem nota de corte.
 - **Nota mínima:** entram os projetos com nota igual ou maior que o valor digitado (na escala do evento ou da apresentação). Dá para limitar a regra a uma ou mais **disciplinas**.
 
 Por cima da regra, você pode **incluir** projetos à mão (inclusive projetos sem nota) e **excluir** projetos que a regra pegou. Um projeto pode receber mais de uma premiação. A ordem das premiações é a que aparece para o público.

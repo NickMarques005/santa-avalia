@@ -4,9 +4,9 @@ import type { IconType } from "react-icons";
 import {
   LuCheck,
   LuCheckCheck,
+  LuCircleAlert,
   LuCircleDashed,
   LuFolder,
-  LuHourglass,
   LuStar,
   LuUsers,
 } from "react-icons/lu";
@@ -209,13 +209,14 @@ const ScoreDistributionChart: React.FC<{ distribution: number[]; maxScore: numbe
   );
 };
 
-// Ícone no centro do anel conforme o estado: completo, em parte, nada feito.
+// Ícone no centro do anel conforme o estado: completo, em parte, nada feito. O evento já terminou, então
+// "em parte" é incompleto de vez (alerta), não "em andamento".
 type RingState = "done" | "partial" | "none";
 const ringStateOf = (pct: number): RingState =>
   pct >= 100 ? "done" : pct > 0 ? "partial" : "none";
 const RING_STATE_ICON: Record<RingState, IconType> = {
   done: LuCheckCheck,
-  partial: LuHourglass,
+  partial: LuCircleAlert,
   none: LuCircleDashed,
 };
 

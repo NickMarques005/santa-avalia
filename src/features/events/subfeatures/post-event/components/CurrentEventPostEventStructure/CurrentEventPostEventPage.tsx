@@ -58,7 +58,14 @@ const CurrentEventPostEventPage: React.FC<CurrentEventPostEventPageProps> = ({ e
             showHint={canViewAll}
             evaluators={overview?.engagement?.evaluators ?? null}
           />
-          <PostEventResultCard eventSlug={event.slug} result={overview?.result ?? null} publication={publication} />
+          <PostEventResultCard
+            eventId={event.id}
+            eventName={event.name}
+            eventSlug={event.slug}
+            gradesPublic={event.settings?.evaluation?.showGradesToPublic === true}
+            result={overview?.result ?? null}
+            publication={publication}
+          />
         </div>
       </PageSectionCard>
 

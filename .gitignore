@@ -28,3 +28,6 @@ progress
 *.njsproj
 *.sln
 *.sw?
+
+# Referências locais dos playgrounds (não versionar)
+public/__dev/

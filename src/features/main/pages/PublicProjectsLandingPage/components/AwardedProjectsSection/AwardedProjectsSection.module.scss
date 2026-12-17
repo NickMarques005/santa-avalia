@@ -44,37 +44,52 @@ $brand: #a31534;
 .tabsBar {
   display: flex;
   min-width: 0;
-  margin: 0 0 20px;
+  margin: 0 0 12px;
 }
 
 .tabs {
   display: flex;
   gap: 8px;
-  // Folga para o contorno de foco não ser cortado pelo overflow do slider.
-  padding: 3px;
+  // Folga para o contorno de foco e o brilho da aba ativa não serem cortados pelo overflow do slider.
+  padding: 4px 4px 12px;
 }
 
+// Pill de vidro: fundo translúcido + desfoque, borda clara por dentro e um fio vinho bem leve por fora.
 .tab {
+  position: relative;
+  isolation: isolate;
   flex-shrink: 0;
   max-width: 260px;
-  padding: 7px 14px;
-  border: 1px solid #ecd9e0;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.7);
-  color: #373e51;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.46) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow:
+    0 0 0 1px rgba(163, 21, 52, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 6px 16px -10px rgba(163, 21, 52, 0.35);
+  color: #4a2a33;
   font: inherit;
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 
   &:hover {
-    border-color: $brand;
     color: $brand;
+    background-color: rgba(255, 255, 255, 0.5);
+    box-shadow:
+      0 0 0 1px rgba(163, 21, 52, 0.22),
+      inset 0 1px 0 #fff,
+      0 8px 18px -10px rgba(163, 21, 52, 0.45);
+    transform: translateY(-1px);
   }
 
   &:focus-visible {
@@ -83,11 +98,35 @@ $brand: #a31534;
   }
 }
 
+.tabLabel {
+  position: relative;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 .tabActive,
 .tabActive:hover {
-  border-color: $brand;
-  background: $brand;
   color: #fff;
+  transform: none;
+}
+
+// Vidro vinho da aba ativa; desliza entre as abas (layoutId) e cobre a borda da pill. O brilho do vidro é um degradê
+// vertical na pill inteira (nada de reflexo menor por cima, que lia como "pill dentro de pill").
+.tabIndicator {
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(135deg, #c42a40 0%, #a31534 60%, #8f1430 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 6px 14px -8px rgba(163, 21, 52, 0.55);
 }
 
 .header {
@@ -187,35 +226,29 @@ $brand: #a31534;
   list-style: none;
 }
 
+// Contadores do evento: pills secundárias de vidro com contorno (não competem com as abas de evento).
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 4px 14px 4px 4px;
+  border: 1px solid rgba(163, 21, 52, 0.18);
   border-radius: 999px;
-  background: var(--chip-bg);
-  color: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 4px 12px -8px rgba(163, 21, 52, 0.25);
+  color: #5b3a43;
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 6px 14px -8px var(--chip-shadow);
 
   strong {
     font-weight: 700;
-    color: #fff;
+    color: $brand;
   }
-}
-
-.chipBrand {
-  --chip-bg: #{$brand};
-  --chip-shadow: rgba(163, 21, 52, 0.45);
-}
-
-.chipInk {
-  --chip-bg: #d54856;
-  --chip-shadow: rgba(144, 43, 77, 0.4);
 }
 
 .chipIcon {
@@ -225,8 +258,8 @@ $brand: #a31534;
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
+  background: rgba(163, 21, 52, 0.08);
+  color: $brand;
 
   svg {
     width: 14px;
@@ -234,12 +267,22 @@ $brand: #a31534;
   }
 }
 
+// Cabeçalho + cards do evento; o troféu fica aqui (fora do palco que desliza) para não trocar junto.
+.stageArea {
+  position: relative;
+}
+
+// Cada card do trilho ocupa a altura toda do slide (os cards de um mesmo trilho ficam alinhados).
+.cardMotion {
+  height: 100%;
+}
+
 .illustration {
   position: absolute;
-  flex-shrink: 0;
   width: 182px;
   height: auto;
-  // Presa ao header (não ao painel) para descer junto quando as abas de evento aparecem.
+  // Presa à área do evento (não ao painel) para descer junto quando as abas de evento aparecem.
+  animation: trophyFloat 6s ease-in-out infinite;
   right: 4px;
   top: -13px;
   margin: -16px -12px -12px 0;
@@ -252,6 +295,28 @@ $brand: #a31534;
   object-fit: contain;
   object-position: right center;
   opacity: 0.45;
+}
+
+// Flutuação lenta do troféu (bem sutil, só pra dar vida ao painel).
+@keyframes trophyFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-6px) rotate(-1.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .illustration {
+    animation: none;
+  }
+
+  .tab {
+    transition: none;
+  }
 }
 
 

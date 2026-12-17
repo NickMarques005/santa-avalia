@@ -35,7 +35,7 @@ interface AwardFormFloatingPanelProps {
 }
 
 const RULE_OPTIONS: { value: AwardRuleType; label: string; description: string }[] = [
-  { value: "manual", label: "Escolher os projetos", description: "Você marca quem recebe" },
+  { value: "manual", label: "Seleção manual", description: "Você escolhe quem recebe" },
   { value: "minGrade", label: "Nota mínima", description: "Entra quem atingir a nota" },
 ];
 

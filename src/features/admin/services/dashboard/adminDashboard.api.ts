@@ -7,8 +7,8 @@ import type {
   AdminAttentionEvent,
   AdminDashboardStats,
   AdminEvaluationsTimeline,
-  AdminFormsActivity,
-  AdminPendingProjects,
+  AdminFormsOverview,
+  AdminProjectsOverview,
   AdminUserActivity,
 } from "@/features/admin/types/adminDashboard.types";
 
@@ -33,11 +33,11 @@ export const useGetAdminEvaluationsTimeline = (period: TimelinePeriodKey) =>
 export const useGetAdminUserActivity = (period: TimelinePeriodKey) =>
   useDashboardQuery<AdminUserActivity>("user-activity", ADMIN_ENDPOINTS.GET_DASHBOARD_USER_ACTIVITY, { period });
 
-export const useGetAdminFormsActivity = () =>
-  useDashboardQuery<AdminFormsActivity>("forms-activity", ADMIN_ENDPOINTS.GET_DASHBOARD_FORMS_ACTIVITY);
+export const useGetAdminFormsOverview = () =>
+  useDashboardQuery<AdminFormsOverview>("forms-overview", ADMIN_ENDPOINTS.GET_DASHBOARD_FORMS_OVERVIEW);
 
-export const useGetAdminPendingProjects = () =>
-  useDashboardQuery<AdminPendingProjects>("pending-projects", ADMIN_ENDPOINTS.GET_DASHBOARD_PENDING_PROJECTS);
+export const useGetAdminProjectsOverview = () =>
+  useDashboardQuery<AdminProjectsOverview>("projects-overview", ADMIN_ENDPOINTS.GET_DASHBOARD_PROJECTS_OVERVIEW);
 
 export const useGetAdminEventsAttention = () =>
   useDashboardQuery<AdminAttentionEvent[]>("events-attention", ADMIN_ENDPOINTS.GET_DASHBOARD_EVENTS_ATTENTION);

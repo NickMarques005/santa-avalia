@@ -3,8 +3,8 @@ import { useEditEventPublication } from "@/features/events/subfeatures/edit/cont
 import { useEventManagementPermissions } from "@/features/events/hooks/useEventManagementPermissions";
 import useNow from "@/shared/hooks/time/now/useNow";
 import { useEventProjectCount } from "@/features/events/hooks/useEventProjectCount";
-import { useOpenGenerateReport } from "@/features/reports/hooks/useOpenGenerateReport";
-import { eventReportOrigin } from "@/features/reports/helpers/reportOrigin.helpers";
+import { useNavigate } from "react-router-dom";
+import { getEventPostEventPath } from "@/shared/constants/paths/app/event/eventPaths";
 import type { AcademicEvent } from "@/shared/types/event/event.types";
 import { useGeneralPageNavigation } from "../../../hooks/useGeneralPageNavigation";
 import { resolveEventNextAction } from "../helpers/resolveEventNextAction";
@@ -18,7 +18,7 @@ export function useEventNextAction(event: AcademicEvent): EventNextAction {
   const { requestDuplicate, isDuplicating, requestReopen, isReopening } = useEditEventLifecycle();
   const permissions = useEventManagementPermissions(event);
   const navigation = useGeneralPageNavigation(event.id);
-  const openGenerateReport = useOpenGenerateReport();
+  const navigate = useNavigate();
   const now = useNow();
   const { count: projectCount } = useEventProjectCount(event.id);
 
@@ -30,7 +30,6 @@ export function useEventNextAction(event: AcademicEvent): EventNextAction {
       permissions: {
         canPublish: permissions.canPublish,
         canManageResources: permissions.canManageResources,
-        canGenerateReports: permissions.canGenerateReports,
         canDuplicate: permissions.canDuplicate,
       },
       publication: {
@@ -46,7 +45,7 @@ export function useEventNextAction(event: AcademicEvent): EventNextAction {
       duplicate: requestDuplicate,
       reopen: requestReopen,
       goToResources: () => navigation.toResource("OVERVIEW"),
-      goToReports: () => openGenerateReport(eventReportOrigin(event)),
+      goToPostEvent: () => navigate(getEventPostEventPath(event.id)),
       goToLive: navigation.toLive,
       goToReadinessFix: navigation.toReadinessFix,
     },

@@ -15,7 +15,8 @@ export type NextActionKey =
   | "manage_resources"
   | "follow_evaluations"
   | "close_event"
-  | "generate_reports"
+  | "publish_results"
+  | "journey_completed"
   | "duplicate_event"
   | "reopen_event";
 
@@ -51,6 +52,8 @@ export interface NextActionHighlight {
 
 export interface EventNextAction {
   key: NextActionKey;
+  // Rótulo acima do título; padrão "Próxima ação" (a jornada concluída não tem próxima ação).
+  eyebrow?: string;
   tone: NextActionTone;
   icon: IconType;
   title: string;
@@ -71,7 +74,6 @@ export interface NextActionInput {
   permissions: {
     canPublish: boolean;
     canManageResources: boolean;
-    canGenerateReports: boolean;
     canDuplicate: boolean;
   };
   publication: {
@@ -92,7 +94,7 @@ export interface NextActionHandlers {
   duplicate: () => void;
   reopen: () => void;
   goToResources: () => void;
-  goToReports: () => void;
+  goToPostEvent: () => void;
   goToLive: () => void;
   goToReadinessFix: (target: EventReadinessFixTarget) => void;
 }

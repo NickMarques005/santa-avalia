@@ -84,8 +84,8 @@ export const ADMIN_ENDPOINTS = {
   GET_DASHBOARD_STATS: "admin/dashboard/stats",
   GET_DASHBOARD_EVALUATIONS_TIMELINE: "admin/dashboard/evaluations-timeline",
   GET_DASHBOARD_USER_ACTIVITY: "admin/dashboard/user-activity",
-  GET_DASHBOARD_FORMS_ACTIVITY: "admin/dashboard/forms-activity",
-  GET_DASHBOARD_PENDING_PROJECTS: "admin/dashboard/pending-projects",
+  GET_DASHBOARD_FORMS_OVERVIEW: "admin/dashboard/forms-overview",
+  GET_DASHBOARD_PROJECTS_OVERVIEW: "admin/dashboard/projects-overview",
   GET_DASHBOARD_EVENTS_ATTENTION: "admin/dashboard/events-attention",
   GET_DASHBOARD_REPORTS_OVERVIEW: "admin/dashboard/reports-overview",
 

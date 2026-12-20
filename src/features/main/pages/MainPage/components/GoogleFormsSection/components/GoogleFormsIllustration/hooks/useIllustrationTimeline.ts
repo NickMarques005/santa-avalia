@@ -45,7 +45,6 @@ interface IllustrationTimelineOptions {
   arcLift: number;
   jumperRotation: number;
   isVisible: boolean;
-  paused: boolean;
 }
 
 // Duração do loop e momentos-chave (s)
@@ -92,7 +91,6 @@ export const useIllustrationTimeline = ({
   arcLift,
   jumperRotation,
   isVisible,
-  paused,
 }: IllustrationTimelineOptions) => {
   const loopRef = useRef<gsap.core.Timeline | null>(null);
   const visibleRef = useRef(isVisible);
@@ -181,8 +179,8 @@ export const useIllustrationTimeline = ({
         (context) => {
           setRest();
 
-          // Playground (comparar com a referência) e menos movimento: estado final parado
-          if (paused || context.conditions?.reduce) {
+          // Menos movimento: estado final parado
+          if (context.conditions?.reduce) {
             setFilled();
             return;
           }
@@ -266,7 +264,7 @@ export const useIllustrationTimeline = ({
         loopRef.current = null;
       };
     },
-    { scope: refs.root, dependencies: [size.w, size.h, arcLift, jumperRotation, paused], revertOnUpdate: true },
+    { scope: refs.root, dependencies: [size.w, size.h, arcLift, jumperRotation], revertOnUpdate: true },
   );
 
   // Só toca com a section na tela

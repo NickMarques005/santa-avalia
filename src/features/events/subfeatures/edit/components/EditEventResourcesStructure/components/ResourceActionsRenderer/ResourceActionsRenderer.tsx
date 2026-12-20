@@ -127,7 +127,7 @@ const ResourceActionsRenderer: React.FC<ResourceActionsRendererProps> = ({
 
   if (activeTab === "forms") {
     return (
-      <EventPermissionGate require="canManageResources">
+      <EventPermissionGate require="canManageForms">
         <ActionDropdown
           label="Novo formulário"
           icon={LuPlus}

@@ -42,7 +42,7 @@ const ITEMS: ResultsItem[] = [
 const REST: ArtifactId = "result";
 const RETURN_DELAY = 250;
 
-const ResultsSection = ({ id, stageConfig = STAGE_CONFIG, forcedActive }: ResultsSectionProps) => {
+const ResultsSection = ({ id }: ResultsSectionProps) => {
   const reveal = useReveal();
   const [active, setActive] = useState<ArtifactId>(REST);
   // Toque e teclado fixam a escolha (não há hover para segurar)
@@ -88,7 +88,6 @@ const ResultsSection = ({ id, stageConfig = STAGE_CONFIG, forcedActive }: Result
     show(target);
   };
 
-  const current = forcedActive ?? active;
 
   return (
     <section {...reveal} id={id} className={styles.section} aria-labelledby="results-title">
@@ -108,7 +107,7 @@ const ResultsSection = ({ id, stageConfig = STAGE_CONFIG, forcedActive }: Result
               className={styles.item}
               style={{ "--i": index } as CSSProperties}
               data-pinned={pinned === itemId || undefined}
-              aria-pressed={current === itemId}
+              aria-pressed={active === itemId}
               onPointerEnter={handlePointerEnter(itemId)}
               onPointerLeave={handlePointerLeave}
               onFocus={handleFocus(itemId)}
@@ -132,7 +131,7 @@ const ResultsSection = ({ id, stageConfig = STAGE_CONFIG, forcedActive }: Result
       </div>
 
       <div className={styles.stageCol}>
-        <ResultsStage active={current} config={stageConfig} onSelect={handleStageSelect} />
+        <ResultsStage active={active} config={STAGE_CONFIG} onSelect={handleStageSelect} />
       </div>
     </section>
   );

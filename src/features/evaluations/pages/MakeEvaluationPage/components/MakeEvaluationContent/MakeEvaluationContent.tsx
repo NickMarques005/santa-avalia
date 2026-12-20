@@ -23,7 +23,6 @@ import { EvaluationVideoPlaybackProvider } from "@/app/contexts/local/response-f
 import type { EvaluationAttachment } from "@/shared/types/evaluation/evaluation.types";
 import { EvaluationStateNotice } from "@/features/evaluations/components/_shared/EvaluationStateNotice";
 import { resolveEvaluationLoadError } from "@/features/evaluations/helpers/evaluationStateView";
-import { isScreenshotMock } from "@/features/evaluations/helpers/screenshotMock"; // TEMP screenshot
 
 // Identidade estável: um `[]` novo a cada render refaria o valor do contexto de anexos.
 const NO_ATTACHMENTS: EvaluationAttachment[] = [];
@@ -71,7 +70,7 @@ const MakeEvaluationContent: React.FC = () => {
   const sections = bundle?.form.sections;
   const handleAutoSave = useCallback(
     (responses: FormResponses, scoringData?: FormScoringData) => {
-      if (!evaluationId || !sections || isScreenshotMock()) return Promise.resolve(); // TEMP screenshot
+      if (!evaluationId || !sections) return Promise.resolve();
       return autoSaveEvaluation({ evaluationId, sections, responses, scoringData });
     },
     [evaluationId, sections, autoSaveEvaluation],

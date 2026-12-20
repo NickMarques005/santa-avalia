@@ -14,7 +14,7 @@ import {
 
 const MASCOT_SRC = images.main_images.illustration.main_page_cta_illustration;
 
-const CTASection = ({ handleStartApp, tuning }: CTASectionProps) => {
+const CTASection = ({ handleStartApp }: CTASectionProps) => {
   const {
     sectionRef,
     typedText,
@@ -26,7 +26,6 @@ const CTASection = ({ handleStartApp, tuning }: CTASectionProps) => {
 
   // Fora da tela o marquee para
   const isOnScreen = useInView(sectionRef);
-  const isFrozen = tuning?.frozenTime !== undefined;
 
   return (
     <motion.section
@@ -36,14 +35,13 @@ const CTASection = ({ handleStartApp, tuning }: CTASectionProps) => {
       animate={controls}
       variants={sectionVariants}
       data-inview={isOnScreen}
-      data-frozen={isFrozen}
     >
       {/* L0 a L3: profundidade e bolhas */}
       <CTABackground />
 
       {/* Superfície do mar: fora da rampa de máscara do fundo; sangra acima
           da section (por baixo dos Resultados, que têm z-index maior) */}
-      <CtaWaterSurface tuning={tuning?.water} layout={tuning?.waterLayout} frozenTime={tuning?.frozenTime} />
+      <CtaWaterSurface />
 
       {/* Pulse no hover do botão — fica no background para não interferir
           com os textos nem criar stacking context acima deles */}

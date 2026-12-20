@@ -17,7 +17,7 @@ const CHECKLIST = [
   "Estrutura e questões preservadas",
 ];
 
-const GoogleFormsSection = ({ id, illustrationConfig, paused }: GoogleFormsSectionProps) => {
+const GoogleFormsSection = ({ id }: GoogleFormsSectionProps) => {
   const reveal = useReveal();
 
   return (
@@ -52,7 +52,7 @@ const GoogleFormsSection = ({ id, illustrationConfig, paused }: GoogleFormsSecti
 
       <div className={styles.illustrationCol}>
         <Suspense fallback={<div className={styles.illustrationFallback} />}>
-          <GoogleFormsIllustration config={illustrationConfig} paused={paused} />
+          <GoogleFormsIllustration />
         </Suspense>
       </div>
     </section>

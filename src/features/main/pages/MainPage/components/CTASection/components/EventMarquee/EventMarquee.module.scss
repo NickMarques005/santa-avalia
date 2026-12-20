@@ -113,11 +113,10 @@ $marquee-mask: linear-gradient(
   }
 }
 
-// Pausa no hover da fileira, com foco por teclado, fora da tela e no playground congelado
+// Pausa no hover da fileira, com foco por teclado e fora da tela
 .row:hover .track,
 .marquee:focus-within .track,
-[data-inview="false"] .track,
-[data-frozen="true"] .track {
+[data-inview="false"] .track {
   animation-play-state: paused;
 }
 

@@ -1,6 +1,5 @@
 import { WATER_FRAGMENT_SHADER, WATER_VERTEX_SHADER } from "./waterShader";
-import { WATER_FRONT_COLOR } from "./constants";
-import type { WaterTuning } from "./types";
+import { WATER_DEFAULTS, WATER_FRONT_COLOR } from "./constants";
 
 const MAX_DPR = 1.5;
 const MOBILE_SCALE = 0.75;
@@ -27,9 +26,6 @@ interface WaterRendererCallbacks {
 }
 
 export interface WaterRenderer {
-  setTuning: (tuning: WaterTuning) => void;
-  setFrozenTime: (time: number | undefined) => void;
-  setFadeX: (px: number | undefined) => void;
   destroy: () => void;
 }
 
@@ -66,7 +62,6 @@ const createProgram = (gl: WebGL2RenderingContext) => {
 // apenas enquanto anima, então pausar e voltar não dá salto
 export const createWaterRenderer = (
   canvas: HTMLCanvasElement,
-  initialTuning: WaterTuning,
   { onReady, onFail }: WaterRendererCallbacks,
 ): WaterRenderer | null => {
   const gl = canvas.getContext("webgl2", {
@@ -99,8 +94,7 @@ export const createWaterRenderer = (
   gl.useProgram(program);
   gl.uniform3fv(uniforms.front, hexToRgb(WATER_FRONT_COLOR));
 
-  let tuning = initialTuning;
-  let frozenTime: number | undefined;
+  const tuning = WATER_DEFAULTS;
   let shaderTime = 0;
   let quality = 1;
   let isInView = false;
@@ -112,7 +106,6 @@ export const createWaterRenderer = (
   let frameTimes: number[] = [];
   let pixelRatio = 1;
   let cssWidth = 1;
-  let fadeXOverride: number | undefined;
 
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
@@ -136,8 +129,8 @@ export const createWaterRenderer = (
     gl.uniform1f(uniforms.pixelRatio, pixelRatio);
     // A caixa de mídia sobe a sangria acima da .surface (top negativo)
     gl.uniform1f(uniforms.bleed, Math.max(0, -(canvas.parentElement?.offsetTop ?? 0)));
-    gl.uniform1f(uniforms.fadeX, fadeXOverride ?? clamp(cssWidth * FADE_X_RATIO, FADE_X_MIN, FADE_X_MAX));
-    gl.uniform1f(uniforms.time, frozenTime !== undefined ? frozenTime * tuning.speed : shaderTime);
+    gl.uniform1f(uniforms.fadeX, clamp(cssWidth * FADE_X_RATIO, FADE_X_MIN, FADE_X_MAX));
+    gl.uniform1f(uniforms.time, shaderTime);
     gl.uniform1f(uniforms.scale, tuning.scale * clamp(cssWidth / SCALE_REF_WIDTH, SCALE_FLOOR, 1));
     gl.uniform1f(uniforms.intensity, tuning.intensity);
     gl.uniform3fv(uniforms.mid, hexToRgb(tuning.color));
@@ -168,7 +161,7 @@ export const createWaterRenderer = (
   };
 
   const update = () => {
-    const shouldRun = isInView && isPageVisible && frozenTime === undefined && !isStopped;
+    const shouldRun = isInView && isPageVisible && !isStopped;
     if (shouldRun && !rafId) {
       lastNow = performance.now();
       frameTimes = [];
@@ -177,7 +170,7 @@ export const createWaterRenderer = (
       cancelAnimationFrame(rafId);
       rafId = 0;
     }
-    // Parado mas visível (congelado ou sem orçamento): um frame estático
+    // Parado mas visível (sem orçamento): um frame estático
     if (!rafId && isInView) draw();
   };
 
@@ -205,18 +198,6 @@ export const createWaterRenderer = (
   canvas.addEventListener("webglcontextlost", handleContextLost);
 
   return {
-    setTuning: (next) => {
-      tuning = next;
-      if (!rafId && isInView) draw();
-    },
-    setFrozenTime: (time) => {
-      frozenTime = time;
-      update();
-    },
-    setFadeX: (px) => {
-      fadeXOverride = px;
-      if (!rafId && isInView) draw();
-    },
     destroy: () => {
       cancelAnimationFrame(rafId);
       rafId = 0;

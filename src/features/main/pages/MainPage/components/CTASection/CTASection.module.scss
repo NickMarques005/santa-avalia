@@ -100,10 +100,6 @@
   animation:
     mascotBob 7s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate,
     mascotSway 9.2s cubic-bezier(0.37, 0, 0.63, 1) -2.3s infinite alternate;
-
-  [data-frozen="true"] & {
-    animation-play-state: paused;
-  }
 }
 
 @keyframes mascotBob {

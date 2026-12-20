@@ -32,14 +32,19 @@ import MuiTooltip from "@/shared/mui/components/tooltip/MuiTooltip";
 import BuilderSearchInputBar from "@/features/form-builder/components/BuilderSearchInputBar";
 import SaveAndVersionStatus from "@/features/form-builder/components/SaveAndVersionStatus";
 import { useFormBuilderSaveStatus } from "@/app/stores/form-builder/hooks/useFormBuilderStore";
-import { useAppNavigation } from "@/shared/hooks/navigation/nav-types/useAppNavigation";
+import { useUser } from "@/app/contexts/global/user/UserContext";
+import { isFormEditorRole } from "@/shared/utils/permissions/formEditorRole";
+import { useExitFormBuilder } from "@/features/form-builder/hooks/navigation/useExitFormBuilder";
 import { MdSend } from "react-icons/md";
 import { LuUndo2, LuRedo2, LuPalette, LuEye, LuArrowLeft, LuCheck, LuCircleHelp } from "react-icons/lu";
 import HelpDrawer from "@/features/documentation/components/HelpDrawer";
 
 const FormBuilderWorkspaceHeader: FC = () => {
   const { isMobileLargeDown, isTabletDown, isLaptopDown } = useResponsive();
-  const { navigateToFormBuilder } = useAppNavigation();
+  const exitFormBuilder = useExitFormBuilder();
+  // Avaliador só lê: sem renomear, desfazer, tema, publicar, menu de ações nem as abas de edição
+  const { user } = useUser();
+  const isReadOnlyRole = !isFormEditorRole(user?.role);
   const { status: saveStatus, lastSavedAt: lastSavedAtLabel } =
     useFormBuilderSaveStatus();
   const { currentForm, updateFormTitle, isLoading } = useCurrentBuildForm();
@@ -183,7 +188,7 @@ const FormBuilderWorkspaceHeader: FC = () => {
             iconSize={20}
             ariaLabel="Sair do formulário"
             title="Sair do formulário"
-            onClick={navigateToFormBuilder}
+            onClick={exitFormBuilder}
             variant={"ghost"}
             scheme={"neutral"}
             radius="circle"
@@ -205,6 +210,7 @@ const FormBuilderWorkspaceHeader: FC = () => {
                   onChange={onTitleChange}
                   onFocus={onTitleFocus}
                   onBlur={onTitleBlur}
+                  readOnly={isReadOnlyRole}
                   placeholder="Nome do formulário"
                   minWidth={Math.min(160, titleMaxWidth)}
                   maxWidth={titleMaxWidth}
@@ -216,7 +222,7 @@ const FormBuilderWorkspaceHeader: FC = () => {
         </div>
 
         <div className={styles.rightContainer}>
-          {!isLaptopDown && (
+          {!isLaptopDown && !isReadOnlyRole && (
             <SaveAndVersionStatus
               status={saveStatus}
               lastSavedAt={lastSavedAtLabel}
@@ -231,6 +237,18 @@ const FormBuilderWorkspaceHeader: FC = () => {
           ) : (
             // Desktop: mostra Ações do formulário
             <div className={styles.actionsContainer}>
+              {isReadOnlyRole ? (
+                <IconToggleButton
+                  icon={LuEye}
+                  iconSize={24}
+                  ariaLabel="Preview"
+                  onClick={handlePreview}
+                  variant={"ghost"}
+                  scheme={"neutral"}
+                  radius="circle"
+                />
+              ) : (
+              <>
               <IconToggleButton
                 icon={LuUndo2}
                 iconSize={20}
@@ -276,6 +294,8 @@ const FormBuilderWorkspaceHeader: FC = () => {
                   />
                 </>
               )}
+              </>
+              )}
               {!isMobileLargeDown && (
                 <>
                   <IconToggleButton
@@ -295,7 +315,7 @@ const FormBuilderWorkspaceHeader: FC = () => {
                   />
                 </>
               )}
-              {!isMobileLargeDown ? (
+              {!isReadOnlyRole && (!isMobileLargeDown ? (
                 <Button
                   leftIcon={isPublished ? LuCheck : MdSend}
                   onClick={handlePublish}
@@ -316,16 +336,18 @@ const FormBuilderWorkspaceHeader: FC = () => {
                   scheme={isPublished ? "success" : "primary"}
                   radius="circle"
                 />
-              )}
+              ))}
 
-              <ActionDropdown
-                actions={dropdownOptions}
-                onSelect={handleActionSelect}
-                iconSize={20}
-                ariaLabel="Mais opções"
-                showChevron={false}
-                buttonVariant={"ghost"}
-              />
+              {!isReadOnlyRole && (
+                <ActionDropdown
+                  actions={dropdownOptions}
+                  onSelect={handleActionSelect}
+                  iconSize={20}
+                  ariaLabel="Mais opções"
+                  showChevron={false}
+                  buttonVariant={"ghost"}
+                />
+              )}
             </div>
           )}
         </div>
@@ -338,11 +360,13 @@ const FormBuilderWorkspaceHeader: FC = () => {
               value={formTitle}
               onChange={onTitleChange}
               onBlur={onTitleBlur}
+              readOnly={isReadOnlyRole}
               placeholder="Nome do formulário"
               minWidth={titleMaxWidth}
               maxWidth={titleMaxWidth}
             />
           </div>
+          {!isReadOnlyRole && (
           <div className={styles.tabDropdownWrapper}>
             <TabNavigationDropdown
               tabs={buildFormTabOptions}
@@ -354,10 +378,11 @@ const FormBuilderWorkspaceHeader: FC = () => {
               triggerIconSize={20}
             />
           </div>
+          )}
         </div>
       )}
 
-      {!isMobileLargeDown && (
+      {!isMobileLargeDown && !isReadOnlyRole && (
         <div className={styles.bottomSection}>
           <FormBuilderTabBar />
         </div>

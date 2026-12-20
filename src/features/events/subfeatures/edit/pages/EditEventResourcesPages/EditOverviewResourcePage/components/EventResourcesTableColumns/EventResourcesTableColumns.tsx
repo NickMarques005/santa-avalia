@@ -20,6 +20,7 @@ interface EventResourcesColumnsHandlers extends ResourceItemActionHandlers {
   isPageFullySelected?: boolean;
   // gate de editar/duplicar/excluir na linha (ver getResourceItemActions)
   canManageResources?: boolean;
+  canManageForms?: boolean;
 }
 
 export const getEventResourcesColumns = (
@@ -82,6 +83,7 @@ export const getEventResourcesColumns = (
           actions={getResourceItemActions(
             params.row,
             !!handlers?.canManageResources,
+            !!handlers?.canManageForms,
           )}
           onSelect={(value) =>
             handleResourceItemAction(value, params.row, handlers)

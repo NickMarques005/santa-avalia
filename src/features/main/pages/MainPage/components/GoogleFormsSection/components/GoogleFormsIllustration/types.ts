@@ -41,9 +41,3 @@ export interface IllustrationConfig {
   layout: IllustrationLayout;
 }
 
-export interface GoogleFormsIllustrationProps {
-  // Só o playground de desenvolvimento troca a config
-  config?: IllustrationConfig;
-  // Desliga o loop e mostra um momento fixo (playground)
-  paused?: boolean;
-}

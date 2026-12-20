@@ -5,7 +5,7 @@ import type { Response } from "@/shared/types/api/response.types";
 import type { PublicEventItem, PublicEventsLanding } from "@/features/events/types/event.public.types";
 import { publicEventKeys } from "@/features/events/services/public/publicEvent.keys";
 import type { ShowcaseEvent } from "../components/EventMarquee/types";
-import { SHOWCASE_LIMIT, SHOWCASE_MOCK } from "../constants/showcaseEvents";
+import { SHOWCASE_LIMIT } from "../constants/showcaseEvents";
 
 // Já realizados primeiro, depois em andamento e próximos; sem repetir
 const pickShowcase = (landing: PublicEventsLanding | undefined): ShowcaseEvent[] => {
@@ -19,9 +19,9 @@ const pickShowcase = (landing: PublicEventsLanding | undefined): ShowcaseEvent[]
 
 // Eventos das fileiras da CTA. A chamada vai SEM cookie (`credentials: "omit"`):
 // a API pública responde como anônimo e só manda eventos de visibilidade
-// pública, mesmo com alguém logado. Vazio ou erro caem no mock local.
-// `events` null = ainda carregando
-export const useShowcaseEvents = (enabled: boolean): { events: ShowcaseEvent[] | null; isMock: boolean } => {
+// pública, mesmo com alguém logado. Só eventos reais: vazio ou erro = nenhum (as fileiras não aparecem).
+// `null` = ainda carregando
+export const useShowcaseEvents = (enabled: boolean): ShowcaseEvent[] | null => {
   const query = useRequestQuery<Response<PublicEventsLanding>, ShowcaseEvent[]>(
     [...publicEventKeys.all, "cta-showcase"],
     { endpoint: PUBLIC_EVENT_ENDPOINTS.LANDING, credentials: "omit" },
@@ -34,8 +34,6 @@ export const useShowcaseEvents = (enabled: boolean): { events: ShowcaseEvent[] |
     },
   );
 
-  if (query.isError || (query.isSuccess && query.data.length === 0)) {
-    return { events: SHOWCASE_MOCK, isMock: true };
-  }
-  return { events: query.data ?? null, isMock: false };
+  if (query.isError) return [];
+  return query.data ?? null;
 };

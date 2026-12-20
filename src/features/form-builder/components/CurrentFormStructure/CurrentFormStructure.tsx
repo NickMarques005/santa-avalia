@@ -14,6 +14,8 @@ import {
 } from "@/shared/hooks/collaboration/CollaborationEnabledContext";
 import { isPresenceEnabled } from "@/features/events/helpers/presenceSetting.helper";
 import { setEventDefaultQuestionsRequiredOverride } from "@/app/stores/form-builder/helpers/formGlobalSettingsCache.helpers";
+import { useMarkFormBuilderEntry } from "@/features/form-builder/hooks/navigation/useExitFormBuilder";
+import { isFormEditorRole } from "@/shared/utils/permissions/formEditorRole";
 
 // Só deixa o editor (BuilderWorkspaceRoutes) e o preview real
 // (FormPreviewRoutes) abrirem pro dono do form. Quem não é dono nunca edita
@@ -45,16 +47,17 @@ const CurrentFormAccessGate = () => {
   // conta esse form como "sendo editado agora" enquanto o dono está em
   // qualquer sub-rota (editor, templates, settings, preview real) dentro
   // dele. Quem só está em ViewFormStructure (não-dono) nunca anuncia: ver
-  // essa tela não é "construir".
+  // essa tela não é "construir". O Avaliador também não: ele só lê o form do evento.
   const formId = currentForm?.id;
+  const announcesPresence = isOwner && isFormEditorRole(user?.role);
   useEffect(() => {
-    if (!socket || !isOwner || !formId) return;
+    if (!socket || !announcesPresence || !formId) return;
 
     socket.emit("form:join", { formId, showPresence });
     return () => {
       socket.emit("form:leave", { formId });
     };
-  }, [socket, isOwner, formId, showPresence]);
+  }, [socket, announcesPresence, formId, showPresence]);
 
   return isOwner ? <Outlet /> : <ViewFormStructure />;
 };
@@ -79,6 +82,8 @@ const BuilderEventSettingsGate = ({ children }: { children: React.ReactNode }) =
 
 // Estrutura base do formulário atual compartilhada entre Workspace e Preview
 const CurrentFormStructure = () => {
+  // Tela de onde o form foi aberto: destino do botão de sair (useExitFormBuilder)
+  useMarkFormBuilderEntry();
   return (
     <CurrentBuildFormProvider>
       <BuilderEventSettingsGate>

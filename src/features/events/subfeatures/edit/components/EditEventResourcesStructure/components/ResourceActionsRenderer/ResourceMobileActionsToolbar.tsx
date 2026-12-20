@@ -34,7 +34,7 @@ const ResourceMobileActionsToolbar: React.FC<ResourceActionsRendererProps> = ({
   onImportResources,
 }) => {
   const { currentEvent } = useCurrentEditEvent();
-  const { canManageResources } = useEventManagementPermissions(
+  const { canManageResources, canManageForms } = useEventManagementPermissions(
     currentEvent?.event,
   );
   const { open: openCreateForm } = useEditEventCreateForm();
@@ -42,6 +42,7 @@ const ResourceMobileActionsToolbar: React.FC<ResourceActionsRendererProps> = ({
 
   const actions = getMobileResourceActions(activeTab, {
     canManageResources,
+    canManageForms,
     onCreateResource,
     onAddDisciplineTemplates,
     onImportResources,
@@ -63,6 +64,7 @@ function getMobileResourceActions(
   activeTab: EditResourceTabType,
   handlers: {
     canManageResources: boolean;
+    canManageForms: boolean;
     onCreateResource: ResourceActionsRendererProps["onCreateResource"];
     onAddDisciplineTemplates?: () => void;
     onImportResources?: ResourceActionsRendererProps["onImportResources"];
@@ -72,6 +74,7 @@ function getMobileResourceActions(
 ): FloatingToolbarAction[] {
   const {
     canManageResources,
+    canManageForms,
     onCreateResource,
     onAddDisciplineTemplates,
     onImportResources,
@@ -81,7 +84,9 @@ function getMobileResourceActions(
 
   if (activeTab === "overview") {
     if (!canManageResources) return [];
-    return eventResourceActionDropdownOptions.map((opt) => ({
+    return eventResourceActionDropdownOptions
+      .filter((opt) => opt.value !== "form" || canManageForms)
+      .map((opt) => ({
       value: `create-${opt.value}`,
       label: `Criar ${opt.label}`,
       icon: opt.icon ?? LuPlus,
@@ -138,7 +143,7 @@ function getMobileResourceActions(
   }
 
   if (activeTab === "forms") {
-    if (!canManageResources) return [];
+    if (!canManageForms) return [];
     return [
       {
         value: "create-form-blank",

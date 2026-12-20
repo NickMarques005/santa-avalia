@@ -5,6 +5,8 @@ import { EventResourceActionType } from "@/features/events/constants/eventResour
 import { CreateResourceTypePopoverProps } from "./types";
 import { CREATE_RESOURCE_TYPE_CARDS } from "./constants";
 import styles from "./CreateResourceTypePopover.module.scss";
+import { useCurrentEditEvent } from "@/features/events/subfeatures/edit/contexts/CurrentEditEventContext";
+import { useEventManagementPermissions } from "@/features/events/hooks/useEventManagementPermissions";
 
 const CARD_GRADIENT_CLASS: Record<EventResourceActionType, string> = {
   project: styles.projectCard,
@@ -19,6 +21,11 @@ const CreateResourceTypePopover: React.FC<CreateResourceTypePopoverProps> = ({
   triggerRef,
   onSelect,
 }) => {
+  // "Formulário" só para quem edita formulários (Gerente ou acima)
+  const { currentEvent } = useCurrentEditEvent();
+  const { canManageForms } = useEventManagementPermissions(currentEvent?.event);
+  const cards = CREATE_RESOURCE_TYPE_CARDS.filter((card) => card.type !== "form" || canManageForms);
+
   return (
     <BasePopover
       isOpen={isOpen}
@@ -28,7 +35,7 @@ const CreateResourceTypePopover: React.FC<CreateResourceTypePopoverProps> = ({
     >
       <div className={styles.panel}>
         <div className={styles.cardsGrid}>
-          {CREATE_RESOURCE_TYPE_CARDS.map(({ type, label, description, icon: Icon }) => (
+          {cards.map(({ type, label, description, icon: Icon }) => (
             <button
               key={type}
               type="button"

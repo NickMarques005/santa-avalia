@@ -49,7 +49,8 @@ const EditFormResourcePage: React.FC = () => {
   const navigate = useNavigate();
   const { currentEvent } = useCurrentEditEvent();
   const eventId = currentEvent?.event?.id ?? null;
-  const { canManageResources } = useEventManagementPermissions(
+  // Tudo nesta página mexe em formulários: vale a permissão de formulários (recursos + cargo de Gerente ou acima)
+  const { canManageForms: canManageResources } = useEventManagementPermissions(
     currentEvent?.event,
   );
 
@@ -418,7 +419,7 @@ const EditFormResourcePage: React.FC = () => {
               {...formActionHandlers}
             />
 
-            <EventPermissionGate require="canManageResources">
+            <EventPermissionGate require="canManageForms">
               <SuggestedFormTemplatesRow
                 templates={suggestedTemplates}
                 onSelectTemplate={handleSelectSuggestedTemplate}

@@ -1,9 +1,9 @@
-// Evento mostrado nas fileiras; `slug` null = mock (card não clicável)
+// Evento público mostrado nas fileiras (sempre leva à página dele)
 export interface ShowcaseEvent {
   id: string;
   name: string;
   imageUrl: string | null;
-  slug: string | null;
+  slug: string;
 }
 
 export type ShowcaseSlot =

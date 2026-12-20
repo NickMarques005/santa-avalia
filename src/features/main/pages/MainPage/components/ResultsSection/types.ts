@@ -64,9 +64,6 @@ export interface ResultsEvent {
 
 export interface ResultsSectionProps {
   id?: string;
-  // Só o playground de desenvolvimento troca a config e fixa o estado
-  stageConfig?: StageConfig;
-  forcedActive?: ArtifactId;
 }
 
 export interface ResultsStageProps {

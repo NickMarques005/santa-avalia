@@ -9,7 +9,7 @@ import { useCurrentBuildForm } from "@/features/form-builder/contexts/CurrentBui
 import EmptyStateFallback from "@/shared/components/feedback/empty-state/EmptyStateFallback";
 import images from "@/shared/utils/ui/images/images";
 import { useResponsive } from "@/app/contexts/global/ui/ResponsiveContext";
-import { useAppNavigation } from "@/shared/hooks/navigation/nav-types/useAppNavigation";
+import { useExitFormBuilder } from "@/features/form-builder/hooks/navigation/useExitFormBuilder";
 import { useFormInfoPopovers } from "@/features/form-builder/hooks/ui/useFormInfoPopovers";
 import BuilderPanelsGroup from "../../BuilderPanelsGroup";
 import BuilderThemeSidebar from "../../BuilderThemeSidebar";
@@ -22,7 +22,7 @@ const FormBuilderWorkspaceLayout = () => {
   const { singleFormPopover, eventFormPopover, editFormInfoPanel, formData } =
     useFormInfoPopovers();
   const { isTabletLargeDown } = useResponsive();
-  const { navigateToFormBuilder } = useAppNavigation();
+  const exitFormBuilder = useExitFormBuilder();
   const { isLoading, isLoadingRelated } = useCurrentBuildForm();
 
   // Captura de screenshot (thumbnail) não depende mais de um hook React —
@@ -53,8 +53,8 @@ const FormBuilderWorkspaceLayout = () => {
           illustrationAlt={"Imagem de ilustração de formulário não encontrado"}
           size={"medium"}
           cta={
-            <Button leftIcon={LuFiles} onClick={navigateToFormBuilder}>
-              {"Voltar aos Formulários"}
+            <Button leftIcon={LuFiles} onClick={exitFormBuilder}>
+              {"Voltar"}
             </Button>
           }
         />

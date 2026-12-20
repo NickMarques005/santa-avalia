@@ -3,7 +3,7 @@ import { useInView } from "framer-motion";
 import { LuCheck } from "react-icons/lu";
 import fibersSrc from "@/assets/landing/google-forms-fibers.webp";
 import styles from "./GoogleFormsIllustration.module.scss";
-import { GoogleFormsIllustrationProps, PlacedItem } from "./types";
+import { PlacedItem } from "./types";
 import { ILLUSTRATION_CONFIG } from "./constants/illustrationConfig";
 import { useIllustrationTimeline } from "./hooks/useIllustrationTimeline";
 import { GooglePanel, SantaPanel } from "./IllustrationPanels";
@@ -39,7 +39,9 @@ const REFERENCE_WIDTH = 765;
 const useRefs = <T,>(count: number) =>
   useMemo(() => Array.from({ length: count }, () => createRef<T>()), [count]);
 
-const GoogleFormsIllustration = ({ config = ILLUSTRATION_CONFIG, paused = false }: GoogleFormsIllustrationProps) => {
+const config = ILLUSTRATION_CONFIG;
+
+const GoogleFormsIllustration = () => {
   const { layout } = config;
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -95,7 +97,6 @@ const GoogleFormsIllustration = ({ config = ILLUSTRATION_CONFIG, paused = false 
     arcLift: config.arcLift * Math.min(1, size.w / REFERENCE_WIDTH),
     jumperRotation: layout.jumper.rotateZ,
     isVisible,
-    paused,
   });
 
   const { fibers, googlePanel, santaPanel } = layout;

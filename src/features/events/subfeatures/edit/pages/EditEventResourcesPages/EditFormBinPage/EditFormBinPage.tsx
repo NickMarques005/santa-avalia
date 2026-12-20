@@ -9,16 +9,16 @@ import IconTile from "@/shared/components/primitives/icon/IconTile";
 import FormBinPage from "@/features/form/pages/FormBinPage";
 import styles from "./EditFormBinPage.module.scss";
 
-// Lixeira de formulários do evento: só para quem gerencia recursos (mesma regra das rotas do backend). Cabeçalho
+// Lixeira de formulários do evento: só para quem gerencia recursos e tem cargo de Gerente ou acima (mesma regra do backend). Cabeçalho
 // compacto, no padrão das páginas de recursos (abaixo do título "Formulários do Evento", nunca competindo com ele).
 const EditFormBinPage: React.FC = () => {
   const { currentEvent } = useCurrentEditEvent();
   const event = currentEvent?.event;
-  const { canManageResources } = useEventManagementPermissions(event);
+  const { canManageForms } = useEventManagementPermissions(event);
 
   if (!event) return null;
   const formsPath = getCompleteResourcePath(event.id, "FORMS");
-  if (!canManageResources) return <Navigate to={formsPath} replace />;
+  if (!canManageForms) return <Navigate to={formsPath} replace />;
 
   return (
     <FormBinPage

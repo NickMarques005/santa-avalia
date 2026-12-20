@@ -46,7 +46,7 @@
   display: block;
   transition: transform 0.6s ease;
 
-  // Capas sem imagem (evento sem avatar ou mock)
+  // Capas sem imagem (evento sem avatar)
   &[data-tone="0"] { background: linear-gradient(135deg, #7a1c36, #2b0a16); }
   &[data-tone="1"] { background: linear-gradient(135deg, #a3364f, #3a0d1d); }
   &[data-tone="2"] { background: linear-gradient(135deg, #5b1430, #1f0710); }

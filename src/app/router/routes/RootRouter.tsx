@@ -6,7 +6,6 @@ import NotFoundErrorPage from "@/features/error/pages/NotFoundPage";
 import GenericErrorPage from "@/features/error/pages/GenericErrorPage";
 import AppRoutes from "./app/AppRoutes";
 import AccessRoutes from "./access/AccessRoutes";
-import DevRoutes from "./dev/DevRoutes";
 import RouteLoadingFallback from "../route-components/RouteLoadingFallback";
 import RouteProgressBar from "../route-components/RouteProgressBar";
 
@@ -26,7 +25,6 @@ export const router = createBrowserRouter([
       ...MainRoutes,
       ...ErrorRoutes,
       ...AccessRoutes,
-      ...DevRoutes,
       {
         path: "*",
         element: <NotFoundErrorPage />,

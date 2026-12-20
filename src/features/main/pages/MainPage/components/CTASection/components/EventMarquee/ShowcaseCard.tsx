@@ -33,9 +33,6 @@ const ShowcaseCard = ({ event, tone, focusable }: ShowcaseCardProps) => {
     </>
   );
 
-  // Mock (sem slug) não tem página pública: card só visual
-  if (!event.slug) return <div className={styles.card}>{content}</div>;
-
   return (
     <Link
       className={styles.card}

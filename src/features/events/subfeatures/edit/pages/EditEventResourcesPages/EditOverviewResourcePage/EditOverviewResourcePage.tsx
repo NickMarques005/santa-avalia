@@ -46,7 +46,7 @@ const EditOverviewResourcePage: React.FC = () => {
   const { handleDownload: downloadReport } = useReportActions();
   const { currentEvent } = useCurrentEditEvent();
   const eventId = currentEvent?.event?.id ?? null;
-  const { canManageResources } = useEventManagementPermissions(currentEvent?.event);
+  const { canManageResources, canManageForms } = useEventManagementPermissions(currentEvent?.event);
 
   const outerColumns = isLaptopDown ? "1fr" : "1fr 380px";
 
@@ -220,6 +220,7 @@ const EditOverviewResourcePage: React.FC = () => {
         onTogglePageSelection: () => togglePageSelection(pageItems),
         isPageFullySelected: isPageFullySelected(pageItems),
         canManageResources,
+        canManageForms,
       }),
     [
       resourceActionHandlers,
@@ -229,6 +230,7 @@ const EditOverviewResourcePage: React.FC = () => {
       isPageFullySelected,
       pageItems,
       canManageResources,
+      canManageForms,
     ],
   );
 

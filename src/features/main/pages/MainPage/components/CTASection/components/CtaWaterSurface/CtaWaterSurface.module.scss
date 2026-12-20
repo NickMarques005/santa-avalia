@@ -22,11 +22,6 @@
 .media {
   position: absolute;
   inset: calc(var(--surface-bleed-top) * -1) 0 0;
-
-  [data-outline="true"] > & {
-    outline: 1px dashed rgba(255, 255, 255, 0.7);
-    outline-offset: -1px;
-  }
 }
 
 // Degradê estático: aparece enquanto o shader carrega e como fallback.

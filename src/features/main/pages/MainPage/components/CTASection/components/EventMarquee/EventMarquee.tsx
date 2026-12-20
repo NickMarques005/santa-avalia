@@ -10,15 +10,15 @@ import { buildShowcaseRows } from "../../helpers/buildShowcaseRows";
 const DIRECTIONS: MarqueeDirection[] = ["left", "right", "left"];
 
 // L4: fileiras de eventos atrás do mascote. Busca a ~1 viewport de distância
-// e só aparece quando há o que mostrar (real ou mock)
+// e só aparece quando há eventos públicos reais para mostrar
 const EventMarquee = ({ onStart }: EventMarqueeProps) => {
   const regionRef = useRef<HTMLDivElement>(null);
   const isNear = useInView(regionRef, { once: true, margin: "100% 0px 100% 0px" });
   const { isMobile } = useResponsive();
-  const { events } = useShowcaseEvents(isNear);
+  const events = useShowcaseEvents(isNear);
 
   const rows = useMemo(
-    () => (events ? buildShowcaseRows(events, isMobile ? 2 : 3) : []),
+    () => (events?.length ? buildShowcaseRows(events, isMobile ? 2 : 3) : []),
     [events, isMobile],
   );
 

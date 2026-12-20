@@ -6,6 +6,7 @@ import { getEffectiveEventPermission } from "@/shared/utils/permissions/getEffec
 import type { AcademicEvent } from "@/shared/types/event/event.types";
 import type { EventRole } from "@/shared/types/event/event.structure.types";
 import { isEventClosedStatus, isEventStartedStatus } from "@/features/events/helpers/eventStatusHandler";
+import { isFormEditorRole } from "@/shared/utils/permissions/formEditorRole";
 
 export interface UseEventManagementPermissionsResult {
   isOrganizer: boolean;
@@ -17,6 +18,7 @@ export interface UseEventManagementPermissionsResult {
   canManageSettings: boolean;
   canManageMembers: boolean;
   canManageResources: boolean;
+  canManageForms: boolean;
   canInviteGuests: boolean;
   canExportData: boolean;
   canManageSessions: boolean;
@@ -76,6 +78,10 @@ export function useEventManagementPermissions(
         eventRoleOverrides: event?.settings?.roles,
       });
 
+    // Formulários: além de gerenciar recursos, exige cargo de Gerente ou acima (mesma regra do back). O Avaliador
+    // só lê os formulários, mesmo com "gerenciar recursos" no preset Aberto.
+    const canManageForms = canManageResources && isFormEditorRole(user?.role);
+
     const canInviteGuests = getEffectiveEventPermission(role, "canInviteGuests", {
       isOrganizer,
       eventRoleOverrides: event?.settings?.roles,
@@ -112,6 +118,7 @@ export function useEventManagementPermissions(
       canManageSettings,
       canManageMembers,
       canManageResources,
+      canManageForms,
       canInviteGuests,
       canExportData,
       canManageSessions,
